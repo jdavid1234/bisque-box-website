@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קופסת הביסק | כלי ביסק לסטודיואים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@300;400;500&family=Gveret+Levin&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:oklch(0.985 0.012 92); --sand:oklch(0.925 0.03 80); --tan:oklch(0.63 0.055 65);
+  --ink:oklch(0.29 0.025 60); --soft:oklch(0.5 0.03 62); --line:oklch(0.84 0.03 75);
+  --g:clamp(18px,4.5vw,64px); --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:300 17px/1.65 Assistant,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+h1,h2{font-weight:300;line-height:1.2}
+
+.top{position:sticky;top:0;z-index:10;background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--g);border-bottom:1px solid var(--line)}
+.logo{font:400 23px Bellefair;color:var(--tan);letter-spacing:.02em}
+.logo span{color:var(--ink)}
+.top nav{display:flex;gap:clamp(16px,2.6vw,38px);font-size:15px;font-weight:400}
+.top nav a{padding:4px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.top nav a:hover{border-color:var(--ink)}
+.acts{display:flex;gap:18px;justify-content:flex-end;font-size:15px;font-weight:400}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(74vh,640px);background:var(--sand)}
+.hero .ph{overflow:hidden}
+.hero .txt{display:grid;align-content:center;justify-items:start;padding:var(--g) clamp(28px,7vw,110px) calc(var(--g) + 40px)}
+.hero h1{font-size:clamp(30px,3.6vw,54px)}
+.hero p{margin:16px 0 28px;max-width:25em;font-size:17px}
+.btn{display:inline-block;padding:12px 30px;border:1px solid var(--ink);font-size:14px;font-weight:400;letter-spacing:.08em;transition:background .35s,color .35s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+.ribbon{height:120px;margin-top:-64px;position:relative;z-index:2;pointer-events:none}
+.ribbon svg{width:100%;height:100%;overflow:visible;display:block}
+.ribbon text{font:400 20px Assistant;fill:var(--paper);letter-spacing:.14em}
+.ribbon text[direction=rtl]{letter-spacing:.04em}
+
+.shop{padding:clamp(40px,6vw,80px) var(--g) clamp(50px,8vw,110px)}
+.shop h2{text-align:center;font-size:clamp(24px,2.6vw,36px);letter-spacing:.06em}
+.cats{display:flex;justify-content:center;gap:26px;margin:18px 0 44px;font-size:15px;font-weight:400;flex-wrap:wrap}
+.cats button{padding:4px 0;border-bottom:1px solid transparent;color:var(--soft)}
+.cats button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,3.4vw,54px) clamp(14px,2vw,32px)}
+.p .ph{aspect-ratio:1;overflow:hidden;background:var(--sand)}
+.p img{transform:scale(1.42);filter:sepia(.28) saturate(.85) brightness(1.03);transition:transform 1.1s var(--ease)}
+.p:hover img{transform:scale(1.5)}
+.p h3{font-weight:400;font-size:15px;letter-spacing:.04em;margin-top:14px}
+.p .pr{font-size:14px;color:var(--soft);margin:2px 0 12px}
+.p button{width:100%;padding:9px;border:1px solid var(--tan);font-size:13px;font-weight:400;letter-spacing:.1em;transition:background .3s,color .3s,border-color .3s}
+.p button:hover,.p button.ok{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+.split{display:grid;grid-template-columns:1fr 1fr;background:var(--sand)}
+.split .txt{display:grid;align-content:center;justify-items:start;padding:clamp(40px,7vw,110px)}
+.split h2{font-size:clamp(26px,3vw,44px)}
+.split p{margin:14px 0 26px;max-width:26em}
+.split .ph{min-height:clamp(320px,44vw,560px);overflow:hidden}
+.split.flip .txt{order:2}
+.tiers{width:100%;margin:0 0 28px;border-top:1px solid var(--line)}
+.tiers div{display:grid;grid-template-columns:4.6em 1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tiers dt{font-weight:600}
+.tiers dd:last-child{font:400 22px Bellefair}
+
+.says{padding:clamp(50px,8vw,110px) var(--g);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px)}
+.says blockquote{font-size:18px;line-height:1.7}
+.says cite{display:block;margin-top:12px;font-style:normal;font-weight:600;font-size:14px;color:var(--tan)}
+footer{border-top:1px solid var(--line);padding:26px var(--g);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+
+.veil{position:fixed;inset:0;background:oklch(0.29 0.025 60/.35);opacity:0;pointer-events:none;transition:opacity .35s;z-index:30}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(400px,100%);background:var(--paper);z-index:40;padding:26px;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .5s var(--ease);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer header{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.items{flex:1;overflow:auto;padding:16px 0;display:grid;gap:14px;align-content:start}
+.ci{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;font-size:15px}
+.ci .ph{width:60px;height:60px;overflow:hidden}
+.ci img{transform:scale(1.42)}
+.ci small{display:block;color:var(--soft)}
+.sum{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.sum div{display:flex;justify-content:space-between;font-size:19px}
+.sum .btn{text-align:center;background:var(--ink);color:var(--paper)}
+.sum .btn:disabled{opacity:.35;cursor:default}
+.sum small{color:var(--soft);text-align:center;line-height:1.5}
+.done{background:var(--sand);padding:16px;font-size:15px}
+
+@media(max-width:860px){
+  .top{grid-template-columns:1fr auto}.top nav{display:none}
+  .hero,.split{grid-template-columns:1fr}
+  .hero .ph{height:46vh}.split.flip .txt{order:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .says{grid-template-columns:1fr}
+  .ribbon{height:76px;margin-top:-40px}.ribbon text{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{transition:none!important}}
+
+/* ---- round + luxe pass ---- */
+h1,h2{font-family:Bellefair,serif;font-weight:400}
+.top nav a{border:0}
+#cartBtn{border:1px solid var(--line);border-radius:999px;padding:5px 16px;transition:background .3s,color .3s}
+#cartBtn:hover{background:var(--ink);color:var(--paper)}
+.btn{border-radius:999px;padding:13px 32px}
+.hero{background:var(--paper);padding:clamp(18px,2.4vw,34px) var(--g) 0;gap:clamp(18px,2.4vw,34px);min-height:0}
+.hero .ph{height:min(72vh,640px);border-radius:clamp(140px,24vw,330px) clamp(140px,24vw,330px) 36px 36px}
+.hero .txt{background:var(--sand);border-radius:36px;padding:clamp(28px,5vw,80px)}
+.hero h1{font-size:clamp(40px,5.2vw,80px);line-height:1.04}
+.hero h1 span{display:inline-block}
+.hero p{font-size:18px}
+.ribbon{margin-top:-34px}
+.shop h2{font-size:clamp(34px,4vw,56px);letter-spacing:0}
+.cats{gap:10px}
+.cats button{padding:7px 18px;border:1px solid var(--line);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.p .ph{border-radius:26px}
+.p button{border-radius:999px}
+.p h3{font-size:16px}
+.rv{transition-delay:calc(var(--i,0)*90ms)}
+.split{background:var(--paper);padding:clamp(18px,2.4vw,34px) var(--g) 0;gap:clamp(18px,2.4vw,34px)}
+.split .txt{background:var(--sand);border-radius:36px}
+.split .ph{border-radius:36px}
+.split h2{font-size:clamp(32px,3.8vw,56px);line-height:1.08}
+.says{gap:clamp(18px,2.4vw,34px)}
+.says blockquote{background:var(--sand);border-radius:28px;padding:30px}
+.drawer{border-radius:0 32px 32px 0}
+.ci .ph{border-radius:14px}
+.sum .btn{border-radius:999px}
+.done{border-radius:18px}
+@media(max-width:860px){
+  .hero .ph{height:46vh;border-radius:150px 150px 28px 28px}
+  .hero .txt,.split .txt,.split .ph{border-radius:28px}
+  .ribbon{margin-top:-22px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .js .top{animation:drop .9s var(--ease) both}
+  .js .hero .ph{animation:open 1.5s var(--ease) both}
+  .js .hero .ph img{animation:settle 2s var(--ease) both}
+  .js .hero .txt{animation:panel 1.1s .1s var(--ease) both}
+  .js .hero h1 span,.js .hero p,.js .hero .btn{animation:rise 1.1s var(--ease) both}
+  .js .hero h1 span:nth-of-type(1){animation-delay:.35s}
+  .js .hero h1 span:nth-of-type(2){animation-delay:.5s}
+  .js .hero p{animation-delay:.68s}
+  .js .hero .btn{animation-delay:.82s}
+  .js .ribbon{animation:fade 1.4s .9s both}
+  @keyframes drop{from{opacity:0;transform:translateY(-16px)}}
+  @keyframes open{from{clip-path:inset(14% 14% 14% 14% round 330px);opacity:0}to{clip-path:inset(0 round 0)}}
+  @keyframes settle{from{transform:scale(1.2)}}
+  @keyframes panel{from{opacity:0;transform:translateY(26px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}}
+  @keyframes fade{from{opacity:0}}
+}
+
+/* ---- type + copy pass ---- */
+h1,h2{font-family:"Frank Ruhl Libre",serif;font-weight:300;letter-spacing:-.01em}
+.logo{font-family:"Frank Ruhl Libre",serif;font-weight:400}
+.script{font-family:"Gveret Levin","Frank Ruhl Libre",cursive;color:var(--tan);font-size:1.22em;line-height:1;font-weight:400;letter-spacing:0}
+.hero h1{font-size:clamp(42px,5.4vw,84px);line-height:1.02}
+.hero p{max-width:27em;line-height:1.75}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--tan);border-color:var(--tan)}
+.note{display:block;margin-top:16px;font-size:14px;color:var(--soft);max-width:26em}
+.shop h2,.split h2{font-weight:300}
+.says blockquote{font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:20px;line-height:1.6}
+.says cite{font-family:Assistant,sans-serif}
+@media(prefers-reduced-motion:no-preference){.js .hero .note{animation:rise 1.1s .95s var(--ease) both}}
+
+/* ---- clean product photos: no crop needed ---- */
+.p img{transform:none;filter:sepia(.14) saturate(.95)}
+.p:hover img{transform:scale(1.05)}
+.ci img{transform:none}
+
+/* ---- new shapes band ---- */
+.new{margin:0 var(--g);background:var(--ink);color:var(--paper);border-radius:36px;padding:clamp(34px,6vw,96px);display:grid;grid-template-columns:1.25fr 1fr;gap:var(--g);align-items:center;overflow:hidden}
+.new h2{font-size:clamp(34px,4.4vw,66px);line-height:1.06}
+.new .script{color:var(--sand)}
+.new p{margin:18px 0 28px;max-width:26em;color:oklch(0.88 0.02 80)}
+.new .btn{border-color:var(--paper)}
+.new .btn:hover{background:var(--paper);color:var(--ink)}
+.dial{position:relative;width:min(100%,330px);aspect-ratio:1;justify-self:center;display:grid;place-items:center;text-align:center;color:var(--tan)}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial b{display:block;font:300 clamp(34px,4vw,54px)/1.05 "Frank Ruhl Libre",serif;color:var(--paper);max-width:5.2em;margin:10px auto}
+.dial span{font-size:15px;color:var(--sand);letter-spacing:.04em}
+@media(max-width:860px){.new{grid-template-columns:1fr;border-radius:28px}.dial{width:230px}}
+@media(prefers-reduced-motion:no-preference){.dial svg{animation:spin 36s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+
+/* ---- member area, orders, language ---- */
+.view[hidden],.pane[hidden]{display:none}
+#langBtn{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;letter-spacing:.06em;transition:background .3s,color .3s}
+#langBtn:hover{background:var(--ink);color:var(--paper)}
+.acts{align-items:center}
+.pr s{margin-inline-end:6px;opacity:.55}
+.member{padding:clamp(20px,3vw,40px) var(--g) clamp(50px,8vw,100px)}
+.member>div,.pane{display:grid;gap:clamp(18px,2.4vw,34px)}
+.login{display:grid;place-items:center;min-height:62vh}
+.lg-card{background:var(--sand);border-radius:36px;padding:clamp(32px,6vw,80px);max-width:580px;text-align:center;display:grid;gap:16px;justify-items:center}
+.lg-card h2{font-size:clamp(32px,4vw,54px)}
+.lg-card .note{margin:0}
+.subnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.subnav a,.subnav button{padding:8px 20px;border:1px solid var(--line);border-radius:999px;font-weight:400;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.subnav a[aria-current=page]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subnav button{margin-inline-start:auto;color:var(--soft)}
+.acc-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(18px,2.4vw,34px)}
+.tier{background:var(--ink);color:var(--paper);border-radius:36px;padding:clamp(28px,4vw,56px)}
+.tier small{color:var(--sand);font-size:15px}
+.tier h2{font-size:clamp(40px,5vw,74px);margin:6px 0 4px}
+.tier .script{color:var(--sand)}
+.bar{height:8px;border-radius:99px;background:oklch(1 0 0/.14);margin:26px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--sand);transition:width 1.4s var(--ease)}
+.tier .sm{font-size:15px;color:oklch(0.88 0.02 80)}
+.stats{display:grid;gap:clamp(18px,2.4vw,34px)}
+.stats div{background:var(--sand);border-radius:28px;padding:20px 28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.stats b{font:300 clamp(28px,3vw,42px) "Frank Ruhl Libre",serif;font-variant-numeric:tabular-nums}
+.stats span{color:var(--soft);font-size:15px}
+.acc-sec h3,.panel h3{font:400 clamp(24px,2.4vw,32px) "Frank Ruhl Libre",serif;margin-bottom:14px}
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
+.deals article{border:1px solid var(--line);border-radius:28px;padding:26px;display:grid;gap:10px;align-content:start;justify-items:start}
+.deals b{font:400 22px "Frank Ruhl Libre",serif}
+.deals p{font-size:16px}
+.deals .btn,.oact .btn{padding:10px 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,34px)}
+.panel{background:var(--sand);border-radius:36px;padding:clamp(24px,3vw,44px);display:grid;gap:14px;align-content:start;justify-items:start}
+.mini{display:grid;gap:10px;width:100%}
+.mini div{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;font-size:16px}
+.mini .ph{width:52px;height:52px;border-radius:12px;overflow:hidden}
+.mini small{color:var(--soft)}
+.biz{width:100%}
+.biz div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.biz dt{color:var(--soft)}
+.demo-note{font-size:14px;color:var(--soft);text-align:center}
+.ord header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ord h2{font-size:clamp(34px,4vw,58px)}
+.ord .cats{margin:0}
+.olist{display:grid;gap:14px}
+.order{border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.oh{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;width:100%;padding:20px 26px;text-align:start;font-size:16px}
+.oh b{font:400 21px "Frank Ruhl Libre",serif}
+.oh .sp{flex:1}
+.oh .tt{font-weight:600;font-variant-numeric:tabular-nums}
+.oh .tt small{font-weight:400;font-size:13px;color:var(--soft)}
+.osum{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.osum div{display:flex;justify-content:space-between;gap:16px}
+.osum dd{font-variant-numeric:tabular-nums}
+.osum .sum{color:var(--ink);font-weight:600}
+.pill{padding:3px 14px;border-radius:999px;font-size:13.5px;font-weight:400;white-space:nowrap}
+.pill.wait{background:oklch(0.92 0.07 85);color:oklch(0.42 0.09 70)}
+.pill.paid{background:oklch(0.92 0.05 150);color:oklch(0.38 0.08 150)}
+.pill.ship{background:var(--sand);color:var(--ink)}
+.chev{transition:transform .4s var(--ease);font-size:13px;color:var(--soft)}
+.oh[aria-expanded=true] .chev{transform:rotate(180deg)}
+.od{padding:4px 26px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,3vw,48px)}
+.od[hidden]{display:none}
+.steps{list-style:none;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:center;color:var(--soft);font-size:16px}
+.steps li::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.steps li.ok{color:var(--ink)}
+.steps li.ok::before{background:var(--tan);border-color:var(--tan)}
+.oact{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.omsg{font-size:14px;color:var(--soft);margin-top:10px}
+[dir=ltr] .drawer{border-radius:32px 0 0 32px;transform:translateX(102%)}
+[dir=ltr] .drawer.on{transform:none}
+[dir=ltr] .script{font-family:"Frank Ruhl Libre",serif;font-style:italic;font-size:1em}
+@media(max-width:860px){
+  .acc-grid,.deals,.two,.od{grid-template-columns:1fr}
+  .tier,.panel,.lg-card{border-radius:28px}
+  .oh{padding:16px 18px}.od{padding:4px 18px 20px}
+}
+
+/* ---- admin ---- */
+.adm-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.adm-h h2{font-size:clamp(36px,4.4vw,64px)}
+.adm-h p{color:var(--soft)}
+.adm-link{text-decoration:underline;text-underline-offset:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,34px)}
+.kpis div{background:var(--sand);border-radius:28px;padding:22px 26px;display:grid;gap:2px}
+.kpis b{font:300 clamp(30px,3.2vw,46px)/1.1 "Frank Ruhl Libre",serif;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--soft);font-size:15px}
+.kpis .alert{background:var(--ink);color:var(--paper)}
+.kpis .alert span{color:var(--sand)}
+.adm-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start}
+.side{display:grid;gap:clamp(18px,2.4vw,34px)}
+.panel.wide{background:var(--paper);border:1px solid var(--line);justify-items:stretch;min-width:0}
+.ph-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.ph-row h3{margin:0}.ph-row .cats{margin:0}
+.tw{overflow-x:auto;width:100%}
+.rank{width:100%;border-collapse:collapse;font-size:15.5px;min-width:660px}
+.rank th{text-align:start;font-weight:400;color:var(--soft);font-size:13.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rank td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rank tr{cursor:pointer;transition:background .25s}
+.rank tbody tr:hover{background:var(--sand)}
+.rank tr[aria-selected=true]{background:var(--sand)}
+.rank td small{display:block;color:var(--soft);font-size:13px}
+.rank .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.sc i{flex:0 0 64px;height:6px;border-radius:9px;background:var(--line);overflow:hidden;display:block}
+.sc i::after{content:"";display:block;height:100%;width:var(--w);background:var(--tan);border-radius:9px;transition:width .6s var(--ease)}
+.pill.t0{background:var(--sand);color:var(--ink)}.pill.t1{background:oklch(0.88 0.05 70);color:var(--ink)}.pill.t2{background:var(--ink);color:var(--paper)}
+.risk{color:oklch(0.5 0.14 30);font-weight:600}
+.wt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;font-size:15px;align-items:center}
+.wt input{grid-column:1/-1;width:100%;accent-color:var(--ink)}
+.wt output{font-variant-numeric:tabular-nums;color:var(--soft)}
+.sm2{font-size:14px;color:var(--soft)}
+#custCard{background:var(--ink);color:var(--paper)}
+#custCard h3{margin-bottom:0}
+#custCard .meta{color:var(--sand);font-size:15px}
+.brk{display:grid;gap:8px;width:100%}
+.brk div{display:grid;grid-template-columns:6.5em 1fr 2.5em;gap:10px;align-items:center;font-size:14.5px}
+.brk i{height:6px;border-radius:9px;background:oklch(1 0 0/.15);overflow:hidden;display:block}
+.brk i::after{content:"";display:block;height:100%;width:var(--w);background:var(--sand);border-radius:9px;transition:width .6s var(--ease)}
+.tops{display:flex;gap:8px}
+.tops .ph{width:54px;height:54px;border-radius:12px;overflow:hidden}
+#custCard select{font:inherit;color:var(--ink);background:var(--paper);border:0;border-radius:999px;padding:7px 14px}
+#custCard .btn{border-color:var(--paper)}
+#custCard .btn:hover{background:var(--paper);color:var(--ink)}
+.offer{background:oklch(1 0 0/.08);border-radius:18px;padding:14px 16px;font-size:15.5px;width:100%}
+.offer small{display:block;color:var(--sand);font-size:13px;margin-bottom:2px}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;flex-wrap:wrap}
+.qlist{display:grid;gap:10px;width:100%}
+.qlist>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border-radius:18px;padding:12px 16px;font-size:15.5px}
+.qlist .sp{flex:1}
+.qlist small{color:var(--soft)}
+.qlist button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;transition:background .3s,color .3s}
+.qlist button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.qlist button:disabled{color:var(--soft)}
+@media(max-width:980px){.adm-grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+
+@media(max-width:700px){
+  .tw{overflow:visible}
+  .rank{min-width:0;display:block}
+  .rank thead{display:none}
+  .rank tbody{display:grid;gap:12px}
+  .rank tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+  .rank tbody tr:hover{background:none}
+  .rank tr[aria-selected=true]{background:var(--sand);border-color:var(--tan)}
+  .rank td{padding:0;border:0}
+  .rank td::before{content:attr(data-l);display:block;color:var(--soft);font-size:12.5px;margin-bottom:2px;font-weight:400}
+  .rank td:first-child{display:none}
+  .rank td:nth-child(2),.rank td:last-child{grid-column:1/-1}
+  .rank td:nth-child(2) b{font:400 21px "Frank Ruhl Libre",serif}
+  .rank td:nth-child(2)::before{color:var(--tan);font-size:14px}
+  .panel.wide{padding:18px}
+}
+
+.rank td.det{display:none}
+@media(max-width:700px){
+  #custCard{display:none}
+  .rank td.det{display:grid;gap:14px;grid-column:1/-1;background:var(--ink);color:var(--paper);border-radius:18px;padding:18px;margin-top:4px;justify-items:start;cursor:default}
+  .rank td.det::before{display:none}
+  .det>div:first-child h3{display:none}
+  .det .meta{color:var(--sand);font-size:14px}
+  .det select{font:inherit;color:var(--ink);background:var(--paper);border:0;border-radius:999px;padding:7px 14px}
+  .det .btn{border-color:var(--paper);padding:11px 20px;width:100%;text-align:center}
+  .det .btn:hover:not(:disabled){background:var(--paper);color:var(--ink)}
+  .det .btn:disabled{opacity:.6}
+}
+.rank td.det small{color:var(--sand)}
+
+/* ---- product page ---- */
+.pl{display:block}
+.p .un{font-size:13px;color:var(--soft);margin-bottom:10px}
+.p .pr{margin-bottom:2px}
+.prod{padding:clamp(18px,2.4vw,34px) var(--g) clamp(40px,6vw,90px);display:grid;gap:clamp(18px,2.4vw,34px)}
+.back{font-size:15px;color:var(--soft);justify-self:start;border-bottom:1px solid transparent;transition:border-color .3s}
+.back:hover{border-color:var(--soft)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,34px);align-items:stretch}
+.pimg{border-radius:36px;overflow:hidden;background:var(--sand);aspect-ratio:1;position:relative}
+.pimg img{filter:sepia(.14) saturate(.95)}
+.badge{position:absolute;top:20px;inset-inline-start:20px;background:var(--paper);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:400}
+.badge b{font:400 20px "Frank Ruhl Libre",serif;margin-inline-end:4px}
+.pinfo{background:var(--sand);border-radius:36px;padding:clamp(28px,4.5vw,64px);display:grid;gap:16px;align-content:center;justify-items:start}
+.pinfo .catl{color:var(--tan);font-size:15px}
+.pinfo h1{font-size:clamp(38px,4.6vw,68px);line-height:1.04}
+.pinfo>p{max-width:30em;font-size:18px}
+.spec{width:100%;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.spec dt{color:var(--soft)}
+.spec dd{font-variant-numeric:tabular-nums}
+.spec s{opacity:.55;margin-inline-end:6px}
+.buy{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1px solid var(--ink);border-radius:999px}
+.qty button{width:42px;height:46px;font-size:20px}
+.qty span{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--soft)}
+.rel h2{font-size:clamp(28px,3vw,42px);margin:clamp(20px,3vw,40px) 0 22px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}.pimg,.pinfo{border-radius:28px}}
+@media(prefers-reduced-motion:no-preference){.pimg img{animation:settle 1.5s var(--ease) both}.pinfo>*{animation:rise .9s var(--ease) both}.pinfo>*:nth-child(2){animation-delay:.08s}.pinfo>*:nth-child(3){animation-delay:.16s}.pinfo>*:nth-child(4){animation-delay:.24s}.pinfo>*:nth-child(5){animation-delay:.32s}.pinfo>*:nth-child(6){animation-delay:.4s}}
+
+.pcol{display:grid;gap:12px;align-content:start}
+#mainShot{transition:opacity .25s}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumbs button{width:84px;height:84px;border-radius:18px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--sand);transition:border-color .3s,transform .4s var(--ease)}
+.thumbs button:hover{transform:translateY(-2px)}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{filter:sepia(.14) saturate(.95)}
+
+/* ---- about + contact ---- */
+.page{padding:clamp(18px,2.4vw,34px) var(--g) clamp(40px,6vw,90px);display:grid;gap:clamp(18px,2.4vw,34px)}
+.page .pimg{aspect-ratio:auto;min-height:clamp(320px,44vw,600px)}
+.page .pimg img{animation:none}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);padding:clamp(30px,5vw,70px) 0}
+.cols3 div{border-top:1px solid var(--ink);padding-top:20px}
+.cols3 h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:10px}
+.band{background:var(--ink);color:var(--paper);border-radius:36px;padding:clamp(30px,5vw,70px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px)}
+.band b{display:block;font:300 clamp(48px,6vw,92px)/1 "Frank Ruhl Libre",serif;color:var(--sand);font-variant-numeric:tabular-nums}
+.band span{font-size:16px;color:oklch(0.88 0.02 80)}
+.cp{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;margin-inline-start:8px;transition:background .3s,color .3s}
+.cp:hover{background:var(--ink);color:var(--paper)}
+.cform{border:1px solid var(--line);border-radius:36px;padding:clamp(26px,4vw,56px);display:grid;gap:16px;align-content:start}
+.cform h2{font-size:clamp(28px,3vw,42px)}
+.cform label{display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;width:100%;transition:border-color .3s}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
+.cform textarea{resize:vertical}
+.cform .btn{justify-self:start}
+.cmsg{font-size:15px;color:var(--soft);min-height:1.4em}
+.cmsg.err{color:oklch(0.5 0.14 30)}
+@media(max-width:860px){.cols3,.band{grid-template-columns:1fr}.band,.cform{border-radius:28px}.top .acts{gap:12px}}
+
+/* ---- faq ---- */
+.fgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,80px);align-items:start}
+.fside{display:grid;gap:clamp(20px,3vw,36px);position:sticky;top:92px}
+.fside .ckhead p{max-width:24em;font-size:18px}
+.fside .panel b{font:400 24px "Frank Ruhl Libre",serif}
+.flist{display:grid;gap:clamp(28px,4vw,52px);padding-top:clamp(10px,2vw,24px);min-width:0}
+.fgroup h2{font-size:15px;font-family:inherit;font-weight:400;color:var(--tan);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.fgroup details{border-bottom:1px solid var(--line)}
+.fgroup summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:300 clamp(21px,2vw,27px)/1.25 "Frank Ruhl Libre",serif}
+.fgroup summary::-webkit-details-marker{display:none}
+.fgroup summary::after{content:"+";flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:300 20px/1 Assistant,sans-serif;transition:transform .45s var(--ease),background .3s,color .3s}
+.fgroup details[open] summary::after{transform:rotate(45deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fgroup summary:hover::after{border-color:var(--ink)}
+.fgroup details p{max-width:36em;font-size:18px;color:var(--soft);padding-bottom:24px;animation:rise .5s var(--ease) both}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fside{position:static}.fside .panel{border-radius:28px}}
+@media(prefers-reduced-motion:reduce){.fgroup details p{animation:none}}
+
+/* ---- mobile menu ---- */
+#menuBtn,.top nav .m-only{display:none}
+@media(max-width:860px){
+  #menuBtn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;flex:none}
+  #menuBtn i{grid-area:1/1;display:block;width:16px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),opacity .2s}
+  #menuBtn i:nth-child(1){transform:translateY(-5px)}#menuBtn i:nth-child(3){transform:translateY(5px)}
+  .top.open #menuBtn i:nth-child(1){transform:rotate(45deg)}.top.open #menuBtn i:nth-child(2){opacity:0}.top.open #menuBtn i:nth-child(3){transform:rotate(-45deg)}
+  #accLink{display:none}
+  .top nav{display:grid;gap:0;position:absolute;top:100%;inset-inline:0;background:var(--paper);border-bottom:1px solid var(--line);border-radius:0 0 28px 28px;padding:4px var(--g) 14px;font-size:19px;box-shadow:0 28px 40px -28px oklch(0.29 0.025 60/.35);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .45s var(--ease),visibility .3s}
+  .top.open nav{opacity:1;visibility:visible;transform:none}
+  .top nav a{padding:15px 0;border-bottom:1px solid var(--line)}
+  .top nav a:last-child{border-bottom:0}
+  .top nav .m-only{display:block}#accLink2{color:var(--tan)}
+}
+@media(prefers-reduced-motion:reduce){.top nav,#menuBtn i{transition:none}}
+
+/* ---- cart + checkout ---- */
+.ckhead{display:grid;gap:12px;justify-items:start;padding-top:clamp(10px,2vw,24px)}
+.ckhead .catl{color:var(--tan);font-size:15px}
+.ckhead h1{font-size:clamp(38px,4.6vw,68px);line-height:1.04}
+.ckgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,2.4vw,34px);align-items:start}
+.ckcol{display:grid;gap:clamp(18px,2.4vw,34px);min-width:0}
+.ckbox{border:1px solid var(--line);border-radius:36px;padding:clamp(26px,4vw,56px);display:grid;gap:8px}
+.ckbox h2,.cksum h2{font-size:clamp(28px,3vw,42px)}
+.cki{display:grid;grid-template-columns:72px 1fr auto 6.5em auto;grid-template-areas:"ph nm qt tt rm";gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.cki:last-child{border-bottom:0}
+.cki .ph{grid-area:ph;width:72px;height:72px;border-radius:16px;overflow:hidden;background:var(--sand)}
+.cki .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cki .nm{grid-area:nm;min-width:0}.cki .nm small{display:block;color:var(--soft);font-size:14.5px}
+.cki .qty{grid-area:qt}.cki .qty button{width:38px;height:40px}
+.cki .tt{grid-area:tt;text-align:end;font-variant-numeric:tabular-nums}
+.cki .rm{grid-area:rm;width:36px;height:36px;border-radius:50%;color:var(--soft);transition:background .3s,color .3s}
+.cki .rm:hover{background:var(--ink);color:var(--paper)}
+.ckship{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.ckship legend{font-size:15px;color:var(--soft);padding:0;margin-bottom:6px}
+.cform .ckship label{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:17px;color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s}
+.cform .ckship label:has(:checked){border-color:var(--ink);background:var(--sand)}
+.cform .ckship input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--ink)}
+.cksum{background:var(--sand);border-radius:36px;padding:clamp(26px,3.4vw,48px);display:grid;gap:16px;position:sticky;top:92px}
+.cksum .spec .tot{font-size:23px;border-bottom:0;padding-top:16px}
+.cksum .spec dd{text-align:end}
+.cksum .btn{width:100%;text-align:center}
+.cksum .steps li{font-size:15.5px;align-items:start}.cksum .steps li::before{margin-top:6px}
+.cksum small{font-size:14px;color:var(--soft)}
+.paycard{border:1px solid var(--line);border-radius:36px;padding:clamp(28px,4.5vw,64px);display:grid;gap:14px;align-content:center;justify-items:start}
+.paycard>b{font:300 clamp(48px,6vw,88px)/1 "Frank Ruhl Libre",serif;font-variant-numeric:tabular-nums}
+.paycard .spec{margin-block:6px}
+.paycard small{color:var(--soft);font-size:14px}
+@media(max-width:860px){.ckgrid{grid-template-columns:1fr}.cksum{position:static}.ckbox,.cksum,.paycard{border-radius:28px}
+  .cki{grid-template-columns:60px 1fr auto;grid-template-areas:"ph nm rm" "ph qt tt";gap:8px 12px}.cki .ph{width:60px;height:60px;align-self:start}.cki .qty{justify-self:start}}
+
+/* ---- airy pass: capped width, calmer type, more space ---- */
+:root{--max:1240px}
+html{overflow-x:clip}
+.view{max-width:calc(var(--max) + 2*var(--g));margin-inline:auto}
+.top,footer{padding-inline:max(var(--g),calc((100% - var(--max))/2))}
+.ribbon{width:100vw;margin-inline:calc(50% - 50vw)}
+.hero .ph{height:min(64vh,540px)}
+.hero h1{font-size:clamp(36px,4.2vw,60px)}
+.hero .txt{padding:clamp(28px,4.4vw,64px)}
+.shop{padding-top:clamp(48px,6vw,88px)}
+.shop h2,.split h2{font-size:clamp(28px,3vw,42px)}
+.cats{margin-bottom:clamp(36px,4vw,56px)}
+.grid{gap:clamp(34px,4vw,60px) clamp(18px,2.4vw,36px)}
+.new{padding:clamp(34px,5vw,72px);margin-bottom:clamp(18px,2.4vw,34px)}
+.new h2{font-size:clamp(30px,3.4vw,48px)}
+.dial{width:min(100%,280px)}
+.dial b{font-size:clamp(30px,3vw,42px)}
+.split .txt{padding:clamp(36px,5.4vw,80px)}
+.split .ph{min-height:clamp(300px,36vw,460px)}
+.says{padding-block:clamp(48px,7vw,96px)}
+.says blockquote{font-size:18px;padding:34px}
+.tier h2{font-size:clamp(34px,3.8vw,52px)}
+.lg-card h2{font-size:clamp(28px,3.2vw,42px)}
+.ord h2{font-size:clamp(30px,3.2vw,44px)}
+.stats b,.kpis b{font-size:clamp(26px,2.4vw,34px)}
+.acc-sec h3,.panel h3{font-size:clamp(21px,2vw,26px)}
+.pinfo h1,.ckhead h1{font-size:clamp(34px,3.6vw,50px)}
+.pinfo{padding:clamp(28px,4vw,56px)}
+.page .pimg{min-height:clamp(300px,36vw,480px)}
+.band b,.paycard>b{font-size:clamp(40px,4.4vw,64px)}
+.ckbox h2,.cksum h2,.cform h2,.rel h2{font-size:clamp(24px,2.4vw,32px)}
+.fgroup summary{font-size:clamp(19px,1.6vw,22px)}
+.member>div,.pane,#v-admin{display:grid;gap:clamp(24px,3vw,44px)}
+#v-admin[hidden]{display:none}
+.adm-h h2{font-size:clamp(32px,3.4vw,46px)}
+.adm-h p{margin-top:6px}
+.kpis div{padding:26px 28px;gap:6px}
+@media(min-width:981px){.adm-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.panel{padding:clamp(26px,3vw,40px);gap:18px}
+.ph-row{margin-bottom:8px;gap:16px}
+.rank th{padding:10px 12px}
+.rank td{padding:18px 12px}
+.wt{gap:8px 12px}
+@media(max-width:860px){.hero .ph{height:42vh}}
+@media(max-width:700px){.rank td{padding:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.remove('js')},3400)</script>
+<header class="top">
+  <a class="logo" href="#home">Bisque<span>BOX</span></a>
+  <nav id="mainNav"><a href="#shop" data-cat="כלים שימושיים">כלים שימושיים</a><a href="#shop" data-cat="יודאיקה">יודאיקה</a><a href="#shop" data-cat="כלים לילדים">כלים לילדים</a><a href="#club">לקוחות קבועים</a><a href="#about">אודות</a><a href="#contact">צור קשר</a><a href="#faq" class="m-only">שאלות ותשובות</a><a href="#account" class="m-only" id="accLink2">כניסה</a></nav>
+  <div class="acts"><button id="langBtn" aria-label="Switch language">EN</button><a href="#account" id="accLink">כניסה</a><button id="cartBtn">סל (<span id="cartN">0</span>)</button><button id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><i></i><i></i><i></i></button></div>
+</header>
+
+<div id="v-home" class="view">
+<section class="hero">
+  <div class="ph"><img src="media/p3.webp" alt="שולחן סטודיו עם כלי ביסק לבנים, כד מצויר בפרחים, פלטת צבעים ומכחולים"></div>
+  <div class="txt">
+    <h1><span>ביסק בקרטונים</span><br><span class="script">לסטודיו שלכם</span></h1>
+    <p>כלי קרמיקה לבנים, מוכנים לצביעה, לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. בוחרים דגמים, מזמינים בקרטון, והמדף מלא לפני שהשולחנות מתמלאים.</p>
+    <a class="btn solid" href="#shop">לבחור כלים לסטודיו</a>
+    <small class="note">נמכר בקרטונים שלמים, לסטודיואים ולעסקים. לפני חגים הדגמים המבוקשים נגמרים מהר, כדאי להזמין מוקדם.</small>
+  </div>
+</section>
+<div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path id="wv" d="M-60 78 C 240 10, 480 118, 760 62 S 1220 6, 1500 70" fill="none" stroke="oklch(0.63 0.055 65)" stroke-width="40"/>
+    <text id="rbT" direction="rtl" dominant-baseline="middle"><textPath href="#wv" startOffset="99%">ביסק מוכן לצביעה   ·   נמכר בקרטונים   ·   לסטודיואים, לסדנאות ולחוגים   ·   ביסק מוכן לצביעה   ·   נמכר בקרטונים   ·   לסטודיואים, לסדנאות ולחוגים   ·   ביסק מוכן לצביעה   ·   נמכר בקרטונים   ·   לסטודיואים, לסדנאות ולחוגים</textPath></text>
+  </svg>
+</div>
+
+<section class="shop" id="shop">
+  <h2>מה חסר לכם על המדף?</h2>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="new" id="new">
+  <div class="rv">
+    <h2>יש לכם רעיון<br><span class="script">לדגם חדש?</span></h2>
+    <p>ספרו לנו מה חסר לכם על המדף. לא כל רעיון הופך לדגם, אבל כמה מהדגמים בקטלוג, כמו מחזיק המפיות, התחילו מבקשה של סטודיו.</p>
+    <a class="btn" href="#contact">לספר לנו על רעיון</a>
+  </div>
+  <div class="dial rv">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="100" cy="4" r="4" fill="currentColor"/></svg>
+    <div><span>הבאים בתור</span><b>צלחות וקערות</b><span>מגיעות בסוף השנה</span></div>
+  </div>
+</section>
+
+<section class="split flip">
+  <div class="txt rv">
+    <h2>כלי לבן אחד,<br><span class="script">ושעתיים של שקט</span></h2>
+    <p>בשביל זה הלקוחות שלכם באות: לשבת, לצייר, ולצאת עם משהו שהן עשו בעצמן. אנחנו דואגים שהכלי יגיע חלק, נקי ומוכן לצבע. אתם דואגים לאווירה.</p>
+    <a class="btn" href="#shop">לבחור כלים</a>
+  </div>
+  <div class="ph"><img loading="lazy" src="media/p1.webp" alt="קערת ביסק לבנה, חציה מצויר בעלים כחולים, לידה פלטה ומכחולים"></div>
+</section>
+
+<section class="split" id="club">
+  <div class="txt rv">
+    <h2>מי שחוזר, <span class="script">מזמין בלחיצה</span></h2>
+    <p>באזור האישי מחכות ההזמנות הקודמות שלכם, הזמנה חוזרת בלחיצה, ועדכון ראשון כשמגיע דגם חדש.</p>
+    <a class="btn" href="#">כניסה לאזור האישי</a>
+  </div>
+  <div class="ph"><img loading="lazy" src="media/p2.webp" alt="ידיים מציירות במכחול פסים כחולים ועלים ירוקים על ספל ביסק לבן"></div>
+</section>
+
+<section class="split flip">
+  <div class="txt rv">
+    <h2>מגיע בקרטון, ישר לסטודיו</h2>
+    <p>איסוף מבאר שבע או מבית שמש, או משלוח. אחרי ההזמנה נשלחת אליכם דרישת תשלום, ומשלמים בהעברה בנקאית, בביט, בפייבוקס או בכרטיס אשראי.</p>
+    <a class="btn" href="#contact">יצירת קשר</a>
+  </div>
+  <div class="ph"><img loading="lazy" src="media/v3/f_118.jpg" alt="קרטון פתוח על שולחן עץ ולידו שורת כלי ביסק לבנים"></div>
+</section>
+
+<section class="says">
+  <blockquote class="rv">איכות ושירות זה הכי חשוב עבורי, ואת שניהם קיבלתי מיוסי. הכלים מגוונים והוא תמיד זמין לשאלות.<cite>שירלי</cite></blockquote>
+  <blockquote class="rv">אנחנו בסטודיו מאוד מרוצים מהמבחר, מהאיכות ומהשירות.<cite>סטודיו ג׳ייקליי</cite></blockquote>
+  <blockquote class="rv">כלים איכותיים שמתאימים לסטודיו לצביעת קרמיקה וגם לקרמיקאים פרטיים. ממליצים בחום.<cite>ישראל</cite></blockquote>
+</section>
+</div>
+
+
+<div id="v-about" class="view page" hidden>
+  <section class="pgrid">
+    <div class="pinfo">
+      <span class="catl">אודות</span>
+      <h1>ביסק זה כל מה <span class="script">שאנחנו עושים</span></h1>
+      <p>קופסת הביסק מספקת כלי ביסק לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. הכלים מגיעים לבנים, חלקים ומוכנים לצבע, כדי שתוכלו להתרכז במה שקורה סביב השולחן.</p>
+      <div class="buy"><a class="btn solid" href="#shop">לקטלוג</a><a class="btn" href="#contact">דברו איתנו</a></div>
+    </div>
+    <div class="pimg"><img src="media/p2.webp" alt="ידיים מציירות במכחול על ספל ביסק לבן"></div>
+  </section>
+
+  <section class="cols3">
+    <div class="rv"><h2>מה אנחנו עושים</h2><p>מגשים, קופסאות, יודאיקה וכלים לילדים. כל דגם נמכר בקרטונים שלמים, ומגיע לבן ומוכן לצביעה ולשריפה. רק ביסק, בלי צבעים וגלזורות.</p></div>
+    <div class="rv"><h2>איך נולד דגם</h2><p>כל דגם חדש מתחיל במפרט שלנו. לפני הייצור מכינים ממנו דגם ניסיון, בעבודת יד בחימר או בהדפסת תלת-ממד, ורק אחרי שאישרנו אותו הוא נכנס לקטלוג.</p></div>
+    <div class="rv"><h2>איך אנחנו עובדים</h2><p>אנחנו מקשיבים למה שסטודיואים מבקשים, וחלק מהדגמים בקטלוג התחילו כך. עונים בוואטסאפ מהר, גם בערב. ולפני הזמנה גדולה אפשר לקבל כלי לדוגמה ולנסות אותו בתנור שלכם.</p></div>
+  </section>
+
+  <section class="band rv">
+    <div><b>20</b><span>יחידות בקרטון, ברוב הדגמים</span></div>
+    <div><b>2</b><span>נקודות איסוף: באר שבע ובית שמש</span></div>
+    <div><b>24</b><span>דגמים בקטלוג ההדגמה הזה</span></div>
+  </section>
+</div>
+
+<div id="v-contact" class="view page" hidden>
+  <section class="pgrid">
+    <div class="pinfo">
+      <span class="catl">צור קשר</span>
+      <h1>דברו <span class="script">איתנו</span></h1>
+      <p>הזמנה ראשונה, שאלה על כלי, או דגם שחסר לכם על המדף. נשמח לעזור.</p>
+      <dl class="spec">
+        <div><dt>טלפון ווואטסאפ</dt><dd><span dir="ltr">058-4301446</span> <button class="cp" data-copy="058-4301446">העתקה</button></dd></div>
+        <div><dt>מייל</dt><dd><span dir="ltr">biskimbezol@gmail.com</span> <button class="cp" data-copy="biskimbezol@gmail.com">העתקה</button></dd></div>
+        <div><dt>איסוף</dt><dd>באר שבע · בית שמש</dd></div>
+      </dl>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <h2>השאירו הודעה</h2>
+      <label for="cf-name">שם<input id="cf-name" name="name" autocomplete="name" required></label>
+      <label for="cf-studio">שם הסטודיו או העסק<input id="cf-studio" name="studio" autocomplete="organization"></label>
+      <label for="cf-phone">טלפון<input id="cf-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required></label>
+      <label for="cf-topic">במה אפשר לעזור?<select id="cf-topic" name="topic"><option>הזמנה ראשונה</option><option>שאלה על מוצר</option><option>דגם שחסר לי</option><option>משהו אחר</option></select></label>
+      <label for="cf-msg">הודעה<textarea id="cf-msg" name="msg" rows="4"></textarea></label>
+      <button class="btn solid" type="submit">שליחה</button>
+      <p class="cmsg" id="cmsg" role="status"></p>
+    </form>
+  </section>
+</div>
+
+<div id="v-checkout" class="view page" hidden>
+  <div class="ckhead" id="ckHead"></div>
+  <section class="ckgrid" id="ckMain">
+    <div class="ckcol">
+      <div class="ckbox"><h2>מה בסל</h2><div id="ckItems"></div></div>
+      <form class="cform" id="ckform" novalidate>
+        <h2>הפרטים שלכם</h2>
+        <label for="ck-name">שם<input id="ck-name" name="name" autocomplete="name" required></label>
+        <label for="ck-studio">שם הסטודיו או העסק<input id="ck-studio" name="studio" autocomplete="organization"></label>
+        <label for="ck-phone">טלפון<input id="ck-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required></label>
+        <label for="ck-email">מייל לחשבונית<input id="ck-email" name="email" type="email" autocomplete="email" dir="ltr"></label>
+        <fieldset class="ckship">
+          <legend>איך תקבלו את ההזמנה?</legend>
+          <label><input type="radio" name="ship" value="bs" checked><span>איסוף מבאר שבע</span></label>
+          <label><input type="radio" name="ship" value="sh"><span>איסוף מבית שמש</span></label>
+          <label><input type="radio" name="ship" value="del"><span>משלוח לסטודיו</span></label>
+        </fieldset>
+        <label for="ck-addr" id="ckAddrL" hidden>כתובת למשלוח<input id="ck-addr" name="address" autocomplete="street-address"></label>
+        <label for="ck-note">הערה להזמנה<textarea id="ck-note" name="note" rows="3"></textarea></label>
+      </form>
+    </div>
+    <aside class="cksum" id="ckSum" aria-live="polite"></aside>
+  </section>
+  <div id="ckDone" hidden></div>
+</div>
+
+<div id="v-faq" class="view page" hidden>
+  <section class="fgrid">
+    <div class="fside">
+      <div class="ckhead">
+        <span class="catl">שאלות ותשובות</span>
+        <h1>לפני <span class="script">שמזמינים</span></h1>
+        <p>התשובות לשאלות שסטודיואים שואלים אותנו לפני הזמנה ראשונה.</p>
+      </div>
+      <div class="panel">
+        <b>לא מצאתם תשובה?</b>
+        <p>כתבו לנו או התקשרו, ונחזור אליכם.</p>
+        <a class="btn solid" href="#contact">לעמוד צור קשר</a>
+      </div>
+    </div>
+    <div class="flist">
+    <div class="fgroup">
+      <h2>הכלים</h2>
+      <details name="faq"><summary>באילו צבעים צובעים את הכלים?</summary><p>הכלים מיועדים לצביעה בצבעי אנדרגלייז, כולל Mayco, שרוב הסטודיואים בארץ עובדים איתם.</p></details>
+      <details name="faq"><summary>אפשר לנסות כלי לפני שמזמינים כמות?</summary><p>כן, ואנחנו ממליצים על זה. בקשו מאיתנו כלי קטן לדוגמה, שרפו אותו בתנור שלכם, ורק אחר כך הזמינו קרטונים.</p></details>
+      <details name="faq"><summary>אפשר לקנות גם בלי תנור קרמיקה?</summary><p>הכלים מגיעים לא צבועים ולא מזוגגים, וכדי לסיים אותם צריך תנור קרמיקה. לכן הלקוחות שלנו הם סטודיואים, סדנאות, חוגים ומוסדות חינוך.</p></details>
+      <details name="faq"><summary>אתם מוכרים גם צבעים וגלזורות?</summary><p>לא. אנחנו מוכרים רק כלי ביסק.</p></details>
+      <details name="faq"><summary>חסר לי דגם. מה עושים?</summary><p>ספרו לנו בעמוד צור קשר. צלחות וקערות מגיעות בסוף השנה. רעיונות לדגמים חדשים אנחנו בודקים ברצינות, גם אם לא כל רעיון הופך לדגם.</p></details>
+    </div>
+    <div class="fgroup">
+      <h2>הזמנה ותשלום</h2>
+      <details name="faq"><summary>איך נמכרים הכלים?</summary><p>בקרטונים שלמים. המחיר באתר הוא לקרטון, ובכל עמוד מוצר כתוב כמה יחידות יש בו. בדגמים החדשים שמגיעים בסוף השנה יהיו גם קרטונים של 10 יחידות.</p></details>
+      <details name="faq"><summary>אפשר לערבב דגמים בקרטון אחד?</summary><p>לא. כל קרטון מגיע סגור, עם דגם אחד. אפשר כמובן להזמין קרטונים של דגמים שונים באותה הזמנה.</p></details>
+      <details name="faq"><summary>יש מינימום הזמנה?</summary><p>אין מינימום קבוע. זה תלוי באזור ובגודל ההזמנה: הזמנה קטנה לאזור רחוק אנחנו מצרפים למשלוח הבא לאותו אזור, ולא לכל מקום אפשר להביא הזמנה קטנה. כתבו לנו ונגיד לכם מה אפשרי.</p></details>
+      <details name="faq"><summary>המחירים כוללים מע״מ?</summary><p>לא. כל המחירים באתר הם לפני מע״מ. המע״מ מתווסף בדרישת התשלום, אחרי שנוספה עלות המשלוח.</p></details>
+      <details name="faq"><summary>איך משלמים?</summary><p>אחרי שליחת ההזמנה מגיעה אליכם דרישת תשלום עם הסכום הסופי. אפשר לשלם בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי. באתר עצמו לא מזינים פרטי תשלום.</p></details>
+      <details name="faq"><summary>מה מקבלים לקוחות קבועים?</summary><p>אזור אישי עם ההזמנות הקודמות, הזמנה חוזרת בלחיצה והצעות ששמורות רק לכם.</p></details>
+    </div>
+    <div class="fgroup">
+      <h2>איסוף ומשלוח</h2>
+      <details name="faq"><summary>איך מקבלים את ההזמנה?</summary><p>אוספים מבאר שבע או מבית שמש, או מקבלים משלוח לסטודיו. את עלות המשלוח מתאמים איתכם לפי היעד וגודל ההזמנה.</p></details>
+      <details name="faq"><summary>תוך כמה זמן ההזמנה מוכנה?</summary><p>הזמנות גדולות אנחנו משתדלים להכין תוך ימים ספורים. לפני חגים הדגמים המבוקשים נגמרים מהר, אז כדאי להזמין מוקדם.</p></details>
+      <details name="faq"><summary>מה קורה אם כלי הגיע שבור?</summary><p>קורה לפעמים שכלי או שניים נשברים בדרך. ספרו לנו. אם עוד לא שילמתם, נוריד את היחידות האלה מדרישת התשלום. אם כבר שילמתם, הסכום יקוזז מההזמנה הבאה.</p></details>
+    </div>
+    </div>
+  </section>
+</div>
+
+<div id="v-product" class="view prod" hidden></div>
+
+<div id="v-member" class="view member" hidden>
+  <section class="login" id="login">
+    <div class="lg-card">
+      <h2>כניסה לאזור האישי</h2>
+      <p>ההזמנות שלכם, מה ששמרנו בשבילכם, והזמנה חוזרת בלחיצה.</p>
+      <button class="btn solid" id="demoLogin">כניסה לחשבון הדגמה</button>
+      <small class="note">באתר האמיתי הכניסה תהיה עם קוד חד-פעמי לנייד.</small>
+    </div>
+  </section>
+
+  <div id="memberBody" hidden>
+    <nav class="subnav" aria-label="ניווט באזור האישי">
+      <a href="#account" data-sub="account">האזור האישי</a>
+      <a href="#orders" data-sub="orders">ההזמנות שלי</a>
+      <button id="logout">יציאה</button>
+    </nav>
+
+    <div id="pane-account" class="pane">
+      <section class="acc-grid">
+        <div class="tier">
+          <small>שלום, סטודיו לדוגמה</small>
+          <h2>טוב <span class="script">שחזרתם</span></h2>
+          <p>ההזמנות שלכם, ההזמנה החוזרת ומה ששמרנו בשבילכם, במקום אחד.</p>
+        </div>
+        <div class="stats">
+          <div><span>הזמנות השנה</span><b>14</b></div>
+          <div><span>נרכש השנה</span><b>14,300 ₪</b></div>
+          <div><span>קרטונים השנה</span><b>41</b></div>
+        </div>
+      </section>
+
+      <section class="acc-sec">
+        <h3>שמור בשבילכם</h3>
+        <div class="deals">
+          <article><b>חנוכיות לפני חנוכה</b><p>שמרנו לכם קרטון עד 20.11. מאשרים בלחיצה.</p><button class="btn" data-deal>לשמור לי</button></article>
+          <article><b>15% על קופסאות</b><p>הזמנתם קופסאות ארבע פעמים השנה. ההנחה בתוקף עד סוף החודש.</p><a class="btn" href="#shop">לקופסאות</a></article>
+          <article><b>צלחות וקערות</b><p>מגיעות בסוף השנה. לקוחות קבועים מזמינים ראשונים.</p><button class="btn" data-deal>עדכנו אותי</button></article>
+        </div>
+      </section>
+
+      <section class="two">
+        <div class="panel">
+          <h3>ההזמנה הקודמת</h3>
+          <div class="mini" id="lastOrder"></div>
+          <button class="btn solid" id="reorder">הזמנה חוזרת</button>
+        </div>
+        <div class="panel">
+          <h3>פרטי העסק</h3>
+          <dl class="biz">
+            <div><dt>שם העסק</dt><dd>סטודיו לדוגמה</dd></div>
+            <div><dt>איש קשר</dt><dd>דנה לדוגמה</dd></div>
+            <div><dt>טלפון</dt><dd dir="ltr">050-0000000</dd></div>
+            <div><dt>כתובת למשלוח</dt><dd>רחוב לדוגמה 1, ירושלים</dd></div>
+            <div><dt>מסמכים</dt><dd>חשבונית מס על שם העסק</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <div id="pane-orders" class="pane" hidden>
+      <section class="ord">
+        <header><h2>ההזמנות <span class="script">שלי</span></h2><div class="cats" id="ordFilter"></div></header>
+        <div class="olist" id="ordList"></div>
+      </section>
+    </div>
+
+    <p class="demo-note">כל הנתונים באזור הזה הם נתוני הדגמה.</p>
+  </div>
+</div>
+
+
+<div id="v-admin" class="view member" hidden>
+  <header class="adm-h">
+    <div><h2>ניהול <span class="script">לקוחות</span></h2><p>מסך פנימי של העסק. הלקוחות לא רואים אותו.</p></div>
+    <a class="btn" href="#home">חזרה לאתר</a>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="adm-grid">
+    <div class="panel wide">
+      <div class="ph-row"><h3>דירוג לקוחות</h3><div class="cats" id="admFilter"></div></div>
+      <div class="tw"><table class="rank"><thead><tr><th>#</th><th>לקוח</th><th>ציון</th><th>דרגה</th><th>12 חודשים</th><th>הזמנה אחרונה</th><th>הצעה מוצעת</th></tr></thead><tbody id="rank"></tbody></table></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>איך מחושב הציון</h3>
+        <label class="wt"><span>היקף רכישות</span><input type="range" id="wv" min="0" max="100" value="50"><output id="ov">50%</output></label>
+        <label class="wt"><span>תדירות הזמנות</span><input type="range" id="wf" min="0" max="100" value="30"><output id="of">30%</output></label>
+        <label class="wt"><span>עדכניות</span><input type="range" id="wr" min="0" max="100" value="20"><output id="or">20%</output></label>
+        <p class="sm2">הזיזו את המשקלים והדירוג מתעדכן מיד.</p>
+      </div>
+      <div class="panel" id="custCard"></div>
+    </div>
+  </section>
+  <section class="two">
+    <div class="panel"><h3>הזמנות לטיפול</h3><div class="qlist" id="queue"></div></div>
+    <div class="panel"><h3>ביקוש שמחכה למלאי</h3><div class="qlist" id="demand"></div></div>
+  </section>
+  <p class="demo-note">כל הלקוחות והמספרים במסך הזה הם נתוני הדגמה.</p>
+</div>
+
+<footer><span>קופסת הביסק · באר שבע, בית שמש</span><span><a href="#about" class="adm-link">אודות</a> · <a href="#contact" class="adm-link">צור קשר</a> · <a href="#faq" class="adm-link">שאלות ותשובות</a></span><span>058-4301446 · biskimbezol@gmail.com · <a href="#admin" class="adm-link">ניהול</a></span></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="סל הקניות">
+  <header><span>הסל שלכם</span><button id="closeCart" aria-label="סגירת הסל">✕</button></header>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div><span>סה״כ</span><span id="tot">0 ₪</span></div>
+    <button class="btn" id="send">לסל ולתשלום</button>
+    <small>דמו: לא נשלחת הזמנה אמיתית ואין חיוב.</small>
+  </div>
+</aside>
+
+<script src="data.js"></script>
+<script>
+const NOCLEAN=[];
+const PIMG=id=>{const f=id.replace('~','_');return (NOCLEAN.some(k=>id.includes(k))?'media/products/':'media/clean_jpg/')+f};
+const $=s=>document.querySelector(s);
+const ROOT=document.getElementById('root')||document.documentElement;
+const DISC=0, VAT=.18, vat=x=>Math.round(x*VAT);
+let lang='he', cat='הכל', cart={}, sent=false, member=false, ordF='all', openId=null;
+
+/* ---------- language ---------- */
+const NAMES_EN=['Oval tray','Napkin holder','Rectangular tray','Tealight holder','Tissue box','Rainbow money box','Large mezuzah','Heart tile','Round tile','Round box','Square box','Heart box','Gift box','Star oil burner with spoon','Washing cup','Monster truck money box','Plain oil burner with spoon','Tzedakah box','Small mezuzah','Hamsa','Fighter jet','Cat','Hanukkah menorah','Square tile 15×15'];
+const EN={
+ 'כלים שימושיים':'Functional ware','יודאיקה':'Judaica','כלים לילדים':'Kids','לקוחות קבועים':'Regular customers','כניסה':'Sign in','האזור שלי':'My account','סל (':'Cart (',
+ 'ביסק בקרטונים':'Bisque by the carton','לסטודיו שלכם':'for your studio','כלי קרמיקה לבנים, מוכנים לצביעה, לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. בוחרים דגמים, מזמינים בקרטון, והמדף מלא לפני שהשולחנות מתמלאים.':'White ceramic pieces, ready to paint, for paint-your-own-pottery studios, workshops and classes. Pick your shapes, order by the carton, and the shelf is full before the tables are.','נמכר בקרטונים שלמים, לסטודיואים ולעסקים. לפני חגים הדגמים המבוקשים נגמרים מהר, כדאי להזמין מוקדם.':'Sold in full cartons, to studios and businesses. Before the holidays the popular shapes sell out fast, so order early.','יש לכם רעיון':'Have an idea','לדגם חדש?':'for a new shape?','ספרו לנו מה חסר לכם על המדף. לא כל רעיון הופך לדגם, אבל כמה מהדגמים בקטלוג, כמו מחזיק המפיות, התחילו מבקשה של סטודיו.':'Tell us what is missing on your shelf. Not every idea becomes a shape, but some of the shapes in the catalogue, like the napkin holder, started as a studio’s request.','לספר לנו על רעיון':'Tell us your idea','הבאים בתור':'Coming next','מגיעות בסוף השנה':'arriving at the end of the year',
+ 'הלקוחות שלכם ישבו שעתיים, ציירו בסבלנות, והשאירו אצלכם כלי שהן מחכות לו. ביסק טוב הוא ההבדל בין חיוך באיסוף לבין שיחת התנצלות. בעלות סטודיו מספרות שעל הכלים שלנו הצבע נתפס היטב ולא מתקלף בשריפה.':'Your customers sat for two hours, painted patiently, and left you a piece they can’t wait to get back. Good bisque is the difference between a smile at pickup and an apology call. Studio owners tell us the paint takes well on our pieces and doesn’t peel in firing.',
+ 'לבחור כלים לסטודיו':'Choose pieces for your studio',
+ 'דגמים חדשים מצטרפים כל שנה. לפני חגים הדגמים המבוקשים נגמרים מהר, כדאי להזמין מוקדם.':'New shapes join every year. Before the holidays the popular shapes sell out fast, so order early.',
+ 'מה חסר לכם על המדף?':'What’s missing on your shelf?','הכל':'All','עוד דגמים':'More shapes','הוספה לסל':'Add to cart','נוסף לסל':'Added',
+ 'כל שנה מצטרפים':'Every year we add','דגמים חדשים':'new shapes',
+ 'אנחנו מוסיפים כ-20 דגמים בשנה, לפי מה שסטודיואים מבקשים מאיתנו. הבאים בתור: צלחות וקערות.':'We add about 20 shapes a year, based on what studios ask us for. Next in line: plates and bowls.',
+ 'עדכנו אותי כשהם מגיעים':'Tell me when they arrive','נרשמתם. נעדכן כשיגיעו':'You’re on the list','דגמים חדשים בשנה':'new shapes a year',
+ 'כלי לבן אחד,':'One white piece,','ושעתיים של שקט':'and two quiet hours',
+ 'בשביל זה הלקוחות שלכם באות: לשבת, לצייר, ולצאת עם משהו שהן עשו בעצמן. אנחנו דואגים שהכלי יגיע חלק, נקי ומוכן לצבע. אתם דואגים לאווירה.':'That is what your customers come for: to sit, paint, and leave with something they made themselves. We make sure the piece arrives smooth, clean and ready for colour. You take care of the atmosphere.',
+ 'לבחור כלים':'Choose pieces',
+ 'מי שחוזר,':'Come back,','מזמין בלחיצה':'reorder in one click',
+ 'באזור האישי מחכות ההזמנות הקודמות שלכם, הזמנה חוזרת בלחיצה, ועדכון ראשון כשמגיע דגם חדש.':'Your account holds your past orders, one-click reordering, and first word when a new shape arrives.',
+ 'חימר':'Clay','ביסק':'Bisque','גלזורה':'Glaze','כל לקוח חדש':'Every new customer','מחירון':'List price','מעל 5,000 ₪ בשנה':'Over 5,000 NIS a year','מעל 15,000 ₪ בשנה':'Over 15,000 NIS a year',
+ 'כניסה לאזור האישי':'Sign in to your account',
+ 'מגיע בקרטון, ישר לסטודיו':'By the carton, straight to your studio',
+ 'איסוף מבאר שבע או מבית שמש, או משלוח. אחרי ההזמנה נשלחת אליכם דרישת תשלום, ומשלמים בהעברה בנקאית, בביט, בפייבוקס או בכרטיס אשראי.':'Pick up in Be’er Sheva or Beit Shemesh, or have it delivered. After you order, a payment request is sent to you, and you pay by bank transfer, Bit, PayBox or card.',
+ 'יצירת קשר':'Contact us',
+ 'איכות ושירות זה הכי חשוב עבורי, ואת שניהם קיבלתי מיוסי. הכלים מגוונים והוא תמיד זמין לשאלות.':'Quality and service matter most to me, and I got both. The range is varied and they are always available for questions.',
+ 'אנחנו בסטודיו מאוד מרוצים מהמבחר, מהאיכות ומהשירות.':'At our studio we are very happy with the selection, the quality and the service.',
+ 'כלים איכותיים שמתאימים לסטודיו לצביעת קרמיקה וגם לקרמיקאים פרטיים. ממליצים בחום.':'Quality pieces that suit a pottery painting studio as well as private ceramicists. Warmly recommended.',
+ 'שירלי':'Shirley','סטודיו ג׳ייקליי':'JClay Studio','ישראל':'Israel',
+ 'קופסת הביסק · באר שבע, בית שמש':'Bisquebox · Be’er Sheva, Beit Shemesh',
+ 'הסל שלכם':'Your cart','סה״כ':'Total','שליחת הזמנה':'Place order','דמו: לא נשלחת הזמנה אמיתית ואין חיוב.':'Demo: no real order is sent and nothing is charged.','הסל ריק.':'Your cart is empty.',
+ 'ההזמנה התקבלה. דרישת תשלום מ-Sumit נשלחת אליכם במייל ובוואטסאפ, ואחרי התשלום תקבלו חשבונית.':'Order received. A payment request from Sumit is on its way by email and WhatsApp, and you will get an invoice once it is paid.',
+ 'המחירון שלכם, ההזמנות שלכם, והזמנה חוזרת בלחיצה.':'Your price list, your orders, and one-click reordering.','כניסה לחשבון הדגמה':'Enter the demo account','באתר האמיתי הכניסה תהיה עם קוד חד-פעמי לנייד.':'On the real site you will sign in with a one-time code sent to your phone.',
+ 'האזור האישי':'My account','ההזמנות שלי':'My orders','יציאה':'Sign out',
+ 'שלום, סטודיו לדוגמה':'Hello, Sample Studio','טוב':'Good to have you','שחזרתם':'back','ההזמנות שלכם, ההזמנה החוזרת ומה ששמרנו בשבילכם, במקום אחד.':'Your orders, your reorder and what we saved for you, in one place.','ההזמנות שלכם, מה ששמרנו בשבילכם, והזמנה חוזרת בלחיצה.':'Your orders, what we saved for you, and one-click reordering.','עוד 1,840 ₪ בהזמנות עד דרגת גלזורה (12%)':'1,840 NIS more in orders to reach Glaze level (12%)',
+ 'הזמנות השנה':'Orders this year','נרכש השנה':'Bought this year','קרטונים השנה':'Cartons this year',
+ 'שמור בשבילכם':'Reserved for you','חנוכיות לפני חנוכה':'Menorahs before Hanukkah','שמרנו לכם קרטון עד 20.11. מאשרים בלחיצה.':'We are holding a carton for you until 20.11. Confirm with one click.','לשמור לי':'Hold it for me','נשמר לכם':'Held for you',
+ '15% על קופסאות':'15% off boxes','הזמנתם קופסאות ארבע פעמים השנה. ההנחה בתוקף עד סוף החודש.':'You ordered boxes four times this year. The discount is valid until the end of the month.','לקופסאות':'See boxes',
+ 'צלחות וקערות':'Plates and bowls','מגיעות בסוף השנה. לקוחות קבועים מזמינים ראשונים.':'Arriving at the end of the year. Regular customers order first.','עדכנו אותי':'Keep me posted',
+ 'ההזמנה הקודמת':'Your last order','הזמנה חוזרת':'Reorder','פרטי העסק':'Business details','שם העסק':'Business name','סטודיו לדוגמה':'Sample Studio','איש קשר':'Contact','דנה לדוגמה':'Dana Sample','טלפון':'Phone','כתובת למשלוח':'Delivery address','רחוב לדוגמה 1, ירושלים':'1 Sample St, Jerusalem','מסמכים':'Documents','חשבונית מס על שם העסק':'Tax invoice in the business name',
+ 'ההזמנות':'My','שלי':'orders','כל הנתונים באזור הזה הם נתוני הדגמה.':'All the data in this area is sample data.',
+ 'הכול':'All','ממתין לתשלום':'Awaiting payment','שולם':'Paid','בהכנה':'Being packed','נשלח':'Shipped','נמסר':'Delivered',
+ 'ההזמנה התקבלה':'Order received','דרישת תשלום נשלחה מ-Sumit':'Payment request sent from Sumit','התשלום התקבל':'Payment received','יצא למשלוח':'Out for delivery',
+ 'לתשלום ב-Sumit':'Pay with Sumit','חשבונית':'Invoice','בהדגמה אין מסמך אמיתי להורדה.':'There is no real document to download in this demo.','אין הזמנות בסינון הזה.':'No orders match this filter.',
+ 'ניהול':'Admin','לקוחות':'customers','מסך פנימי של העסק. הלקוחות לא רואים אותו.':'Internal screen for the business. Customers never see it.','חזרה לאתר':'Back to the site',
+ 'דירוג לקוחות':'Customer ranking','לקוח':'Customer','ציון':'Score','דרגה':'Level','12 חודשים':'12 months','הזמנה אחרונה':'Last order','הצעה מוצעת':'Suggested offer',
+ 'איך מחושב הציון':'How the score works','היקף רכישות':'Purchase volume','תדירות הזמנות':'Order frequency','עדכניות':'Recency','הזיזו את המשקלים והדירוג מתעדכן מיד.':'Move the weights and the ranking updates right away.',
+ 'הזמנות לטיפול':'Orders to handle','ביקוש שמחכה למלאי':'Demand waiting for stock','כל הלקוחות והמספרים במסך הזה הם נתוני הדגמה.':'All customers and numbers on this screen are sample data.',
+ 'אודות':'About','צור קשר':'Contact','ביסק זה כל מה':'Bisque is all','שאנחנו עושים':'we do',
+ 'קופסת הביסק מספקת כלי ביסק לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. הכלים מגיעים לבנים, חלקים ומוכנים לצבע, כדי שתוכלו להתרכז במה שקורה סביב השולחן.':'Bisquebox supplies bisque to pottery painting studios, workshops and classes. The pieces arrive white, smooth and ready for colour, so you can focus on what happens around the table.',
+ 'לקטלוג':'See the catalogue','דברו איתנו':'Talk to us',
+ 'מה אנחנו עושים':'What we do','מגשים, קופסאות, יודאיקה וכלים לילדים. כל כלי נמכר בקרטון, ומגיע נקי ומוכן לצביעה ולשריפה.':'Trays, boxes, Judaica and kids’ pieces. Every piece is sold by the carton and arrives clean and ready to paint and fire.',
+ 'למה זה חשוב לנו':'Why it matters to us','סטודיו נמדד ברגע שהלקוחה מקבלת את הכלי שלה בחזרה מהתנור. אנחנו כאן כדי שהרגע הזה יצליח: כלים שהצבע נתפס עליהם, במחיר הוגן.':'A studio is judged at the moment a customer gets her piece back from the kiln. We are here to make that moment work: pieces the paint takes to, at a fair price.',
+ 'לאן אנחנו הולכים':'Where we are heading','הקטלוג גדל כל שנה, לפי מה שאתם מבקשים. חסר לכם דגם? ספרו לנו, ונבדוק אם אפשר לייצר אותו.':'The catalogue grows every year, based on what you ask for. Missing a shape? Tell us and we will check whether we can make it.',
+ 'כ-20':'About 20','דגמים חדשים בכל שנה':'new shapes every year','נקודות איסוף: באר שבע ובית שמש':'pickup points: Be’er Sheva and Beit Shemesh','דגמים בקטלוג ההדגמה הזה':'shapes in this demo catalogue',
+ 'דברו':'Talk','איתנו':'to us','הזמנה ראשונה, שאלה על כלי, או דגם שחסר לכם על המדף. נשמח לעזור.':'A first order, a question about a piece, or a shape missing from your shelf. We are glad to help.',
+ 'טלפון ווואטסאפ':'Phone and WhatsApp','מייל':'Email','איסוף':'Pickup','באר שבע · בית שמש':'Be’er Sheva · Beit Shemesh','העתקה':'Copy','הועתק':'Copied',
+ 'השאירו הודעה':'Leave a message','שם':'Name','שם הסטודיו או העסק':'Studio or business name','במה אפשר לעזור?':'How can we help?','הזמנה ראשונה':'A first order','שאלה על מוצר':'A question about a product','דגם שחסר לי':'A shape I am missing','משהו אחר':'Something else','הודעה':'Message','שליחה':'Send',
+ 'בהדגמה ההודעה לא נשלחת. באתר האמיתי היא תגיע אלינו ונחזור אליכם.':'In this demo the message is not sent. On the real site it will reach us and we will get back to you.','חסרים שם וטלפון.':'Please add a name and a phone number.',
+ 'לסל ולתשלום':'Cart and checkout','מה בסל':'In your cart','הפרטים שלכם':'Your details','טלפון':'Phone','מייל לחשבונית':'Email for the invoice','איך תקבלו את ההזמנה?':'How will you get your order?','איסוף מבאר שבע':'Pickup in Be’er Sheva','איסוף מבית שמש':'Pickup in Beit Shemesh','משלוח לסטודיו':'Delivery to the studio','כתובת למשלוח':'Delivery address','הערה להזמנה':'Order note',
+ 'הכלים':'The pieces','באילו צבעים צובעים את הכלים?':'Which paints work on the pieces?','הכלים מיועדים לצביעה בצבעי אנדרגלייז, כולל Mayco, שרוב הסטודיואים בארץ עובדים איתם.':'The pieces are made to be painted with underglaze, including Mayco, which most studios in Israel work with.','אפשר לנסות כלי לפני שמזמינים כמות?':'Can I try a piece before ordering in bulk?','כן, ואנחנו ממליצים על זה. בקשו מאיתנו כלי קטן לדוגמה, שרפו אותו בתנור שלכם, ורק אחר כך הזמינו קרטונים.':'Yes, and we recommend it. Ask us for a small sample piece, fire it in your own kiln, and only then order cartons.','אפשר לקנות גם בלי תנור קרמיקה?':'Can I buy without a kiln?','הכלים מגיעים לא צבועים ולא מזוגגים, וכדי לסיים אותם צריך תנור קרמיקה. לכן הלקוחות שלנו הם סטודיואים, סדנאות, חוגים ומוסדות חינוך.':'The pieces arrive unpainted and unglazed, and finishing them takes a kiln. That is why our customers are studios, workshops, classes and schools.','אתם מוכרים גם צבעים וגלזורות?':'Do you also sell paints and glazes?','לא. אנחנו מוכרים רק כלי ביסק.':'No. We sell bisque pieces only.','חסר לי דגם. מה עושים?':'A shape I need is missing. What now?','ספרו לנו בעמוד צור קשר. צלחות וקערות מגיעות בסוף השנה. רעיונות לדגמים חדשים אנחנו בודקים ברצינות, גם אם לא כל רעיון הופך לדגם.':'Tell us on the contact page. Plates and bowls arrive at the end of this year. We look seriously at ideas for new shapes, even though not every idea becomes one.','הזמנה ותשלום':'Ordering and payment','איך נמכרים הכלים?':'How are the pieces sold?','בקרטונים שלמים. המחיר באתר הוא לקרטון, ובכל עמוד מוצר כתוב כמה יחידות יש בו. בדגמים החדשים שמגיעים בסוף השנה יהיו גם קרטונים של 10 יחידות.':'In full cartons. The price on the site is per carton, and every product page says how many units are in it. The new shapes arriving at the end of this year will also come in cartons of 10.','אפשר לערבב דגמים בקרטון אחד?':'Can I mix shapes in one carton?','לא. כל קרטון מגיע סגור, עם דגם אחד. אפשר כמובן להזמין קרטונים של דגמים שונים באותה הזמנה.':'No. Every carton arrives sealed, with one shape. You can of course order cartons of different shapes in the same order.','יש מינימום הזמנה?':'Is there a minimum order?','אין מינימום קבוע. זה תלוי באזור ובגודל ההזמנה: הזמנה קטנה לאזור רחוק אנחנו מצרפים למשלוח הבא לאותו אזור, ולא לכל מקום אפשר להביא הזמנה קטנה. כתבו לנו ונגיד לכם מה אפשרי.':'There is no fixed minimum. It depends on your area and the size of the order: a small order to a distant area joins our next delivery there, and a small order cannot reach every place. Write to us and we will tell you what is possible.','המחירים כוללים מע״מ?':'Do the prices include VAT?','לא. כל המחירים באתר הם לפני מע״מ. המע״מ מתווסף בדרישת התשלום, אחרי שנוספה עלות המשלוח.':'No. All prices on the site are before VAT. VAT is added on the payment request, after the delivery cost is added.','איך משלמים?':'How do I pay?','אחרי שליחת ההזמנה מגיעה אליכם דרישת תשלום עם הסכום הסופי. אפשר לשלם בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי. באתר עצמו לא מזינים פרטי תשלום.':'After you send the order you get a payment request with the final amount. You can pay by bank transfer, Bit or PayBox, and also by card. No payment details are entered on the site itself.','מה מקבלים לקוחות קבועים?':'What do regular customers get?','אזור אישי עם ההזמנות הקודמות, הזמנה חוזרת בלחיצה והצעות ששמורות רק לכם.':'A personal area with your past orders, one-click reordering and offers reserved just for you.','איסוף ומשלוח':'Pickup and delivery','איך מקבלים את ההזמנה?':'How do I get my order?','אוספים מבאר שבע או מבית שמש, או מקבלים משלוח לסטודיו. את עלות המשלוח מתאמים איתכם לפי היעד וגודל ההזמנה.':'Pick it up in Be’er Sheva or Beit Shemesh, or have it delivered to your studio. The delivery cost is agreed with you by destination and order size.','תוך כמה זמן ההזמנה מוכנה?':'How soon is the order ready?','הזמנות גדולות אנחנו משתדלים להכין תוך ימים ספורים. לפני חגים הדגמים המבוקשים נגמרים מהר, אז כדאי להזמין מוקדם.':'We try to have large orders ready within a few days. Before holidays the popular shapes sell out fast, so it pays to order early.','מה קורה אם כלי הגיע שבור?':'What if a piece arrives broken?','קורה לפעמים שכלי או שניים נשברים בדרך. ספרו לנו. אם עוד לא שילמתם, נוריד את היחידות האלה מדרישת התשלום. אם כבר שילמתם, הסכום יקוזז מההזמנה הבאה.':'Now and then a piece or two breaks on the way. Tell us. If you have not paid yet, we take those units off the payment request. If you already paid, the amount comes off your next order.','יחידות בקרטון, ברוב הדגמים':'units per carton, for most shapes','מגשים, קופסאות, יודאיקה וכלים לילדים. כל דגם נמכר בקרטונים שלמים, ומגיע לבן ומוכן לצביעה ולשריפה. רק ביסק, בלי צבעים וגלזורות.':'Trays, boxes, Judaica and pieces for kids. Every shape is sold in full cartons and arrives white and ready to paint and fire. Bisque only, no paints or glazes.','איך נולד דגם':'How a shape is born','כל דגם חדש מתחיל במפרט שלנו. לפני הייצור מכינים ממנו דגם ניסיון, בעבודת יד בחימר או בהדפסת תלת-ממד, ורק אחרי שאישרנו אותו הוא נכנס לקטלוג.':'Every new shape starts with our own specification. Before production a sample is made, hand-built in clay or 3D printed, and only once we approve it does it enter the catalogue.','איך אנחנו עובדים':'How we work','אנחנו מקשיבים למה שסטודיואים מבקשים, וחלק מהדגמים בקטלוג התחילו כך. עונים בוואטסאפ מהר, גם בערב. ולפני הזמנה גדולה אפשר לקבל כלי לדוגמה ולנסות אותו בתנור שלכם.':'We listen to what studios ask for, and some of the shapes in the catalogue started that way. We answer WhatsApp quickly, evenings too. And before a large order you can get a sample piece and try it in your own kiln.','שאלות ותשובות':'Questions and answers','לפני':'Before','שמזמינים':'you order','התשובות לשאלות שסטודיואים שואלים אותנו לפני הזמנה ראשונה.':'Answers to what studios ask us before a first order.','לא מצאתם תשובה?':'Did not find your answer?','כתבו לנו או התקשרו, ונחזור אליכם.':'Write or call, and we will get back to you.','לעמוד צור קשר':'To the contact page',
+ 'לקרטון':'per carton','קרטונים':'cartons','קרטון':'carton'
+};
+const t=s=>lang==='en'&&EN[s]||s;
+const pname=p=>lang==='en'?NAMES_EN[p.id]:p.name;
+const cur=n=>lang==='en'?Math.round(n).toLocaleString('en-US')+' NIS':Math.round(n).toLocaleString('he-IL')+' ₪';
+function applyStatic(){
+  const w=document.createTreeWalker(ROOT,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTPATH)$/i.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n; while(n=w.nextNode()){
+    if(lang==='en'){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(k&&EN[k]){if(n._he===undefined)n._he=n.nodeValue;n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),EN[k])}}
+    else if(n._he!==undefined){n.nodeValue=n._he;n._he=undefined}
+  }
+}
+function setLang(l){
+  if(lang==='en'){lang='he';applyStatic()}
+  lang=l; ROOT.setAttribute('dir',l==='en'?'ltr':'rtl'); ROOT.setAttribute('lang',l);{const r=$('#rbT'),tp=r.firstElementChild;if(!tp._he)tp._he=tp.textContent;r.setAttribute('direction',l==='en'?'ltr':'rtl');tp.setAttribute('startOffset',l==='en'?'20':'99%');tp.textContent=l==='en'?'BISQUE READY TO PAINT   ·   SOLD BY THE CARTON   ·   FOR STUDIOS, WORKSHOPS AND CLASSES   ·   BISQUE READY TO PAINT   ·   SOLD BY THE CARTON   ·   FOR STUDIOS, WORKSHOPS AND CLASSES   ·   BISQUE READY TO PAINT   ·   SOLD BY THE CARTON   ·   FOR STUDIOS, WORKSHOPS AND CLASSES':tp._he}
+  $('#langBtn').textContent=l==='en'?'עב':'EN';
+  renderAll(); applyStatic();
+}
+
+/* ---------- product details (units read from the photo labels, descriptions are drafts) ---------- */
+const UNITS=[20,20,25,50,20,20,50,50,50,20,20,20,20,20,20,20,20,20,50,50,40,20,20,50];
+const DESC=[
+ ['מגש אליפסה חלק עם שוליים מורמים. משטח גדול ונקי לציור חופשי.','A smooth oval tray with a raised rim. A large, clean surface for free painting.'],
+ ['מחזיק מפיות עומד, עם שתי דפנות חלקות לציור.','A standing napkin holder with two smooth sides to paint.'],
+ ['מגש מלבני שטוח עם פינות מורמות. מתאים לדוגמאות ארוכות ולכיתוב.','A flat rectangular tray with lifted corners. Good for long patterns and lettering.'],
+ ['בית נר עגול ונמוך לנרון. קטן, מהיר לצביעה, ומתאים לקבוצות.','A low round holder for a tealight. Small, quick to paint, and good for groups.'],
+ ['קופסת טישו מלבנית עם מכסה. ארבע דפנות ומכסה לציור.','A rectangular tissue box with a lid. Four sides and a lid to paint.'],
+ ['קופת חיסכון בצורת קשת בענן עם עננים. מתאימה לפעילות ילדים.','A rainbow-shaped money box with clouds. Made for kids’ sessions.'],
+ ['בית מזוזה מוארך וחלק, בגודל הגדול.','A long, smooth mezuzah case, the large size.'],
+ ['אריח בצורת לב עם חור לתלייה.','A heart-shaped tile with a hole for hanging.'],
+ ['אריח עגול ושטוח עם חור לתלייה.','A flat round tile with a hole for hanging.'],
+ ['קופסה עגולה עם מכסה. מתאימה לתכשיטים ולמתנות קטנות.','A round box with a lid. Good for jewellery and small gifts.'],
+ ['קופסה מרובעת עם מכסה, דפנות ישרות וחלקות.','A square box with a lid and straight, smooth sides.'],
+ ['קופסה בצורת לב עם מכסה.','A heart-shaped box with a lid.'],
+ ['קופסה בצורת מתנה, עם סרט מפוסל וכוכבים בתבליט.','A gift-shaped box with a sculpted bow and raised stars.'],
+ ['מבער שמן עם חיתוכי כוכבים. מגיע עם כף תואמת.','An oil burner with star cut-outs. Comes with a matching spoon.'],
+ ['נטלה לנטילת ידיים, חלקה ומוכנה לציור.','A washing cup, smooth and ready to paint.'],
+ ['קופת חיסכון בצורת ג׳יפ עם גלגלים גדולים. מתאימה לפעילות ילדים.','A money box shaped like a monster truck with big wheels. Made for kids’ sessions.'],
+ ['מבער שמן חלק עם פתח קשתי. מגיע עם כף תואמת.','A plain oil burner with an arched opening. Comes with a matching spoon.'],
+ ['קופת צדקה מרובעת וחלקה עם חריץ למטבעות.','A smooth square tzedakah box with a coin slot.'],
+ ['בית מזוזה מוארך וחלק, בגודל הקטן.','A long, smooth mezuzah case, the small size.'],
+ ['חמסה שטוחה עם חור לתלייה.','A flat hamsa with a hole for hanging.'],
+ ['מטוס קרב קטן עם פרטים בתבליט. מתאים לפעילות ילדים.','A small fighter jet with raised details. Made for kids’ sessions.'],
+ ['פסלון חתולה קטן. מתאים לפעילות ילדים.','A small cat figurine. Made for kids’ sessions.'],
+ ['חנוכייה ארוכה עם שמונה קנים ושמש מוגבה.','A long Hanukkah menorah with eight holders and a raised shamash.'],
+ ['אריח מרובע ושטוח, 15 על 15 ס״מ.','A flat square tile, 15 by 15 cm.']
+];
+let curP=null, pq=1, gi=0;
+const GAL={1:'fa46850db03a46ad9ab9bda11ed2b08c',4:'cca07384299a429cb265be6ce02d06f3',5:'264b7a036715424d8c71270165f7a970',6:'091d55829dcb4845b0a1dc5350c9d2d0',9:'a55016201b094e159deb74c7c4023b0e',10:'16fecb2a8b9046ccadf4586895d5a6bb',11:'ace15119ab6243258fad9a71163ab24c',14:'5cc38e9938e141e69614f644f89a1894',17:'8788a34e663d414f9fe1f6595e96e801',18:'c3733710e09a4db8a62fe7427bff38be'};
+const shots=p=>[PIMG(p.img)].concat(GAL[p.id]?['media/extra/ad3059_'+GAL[p.id]+'_mv2.jpg']:[]);
+const unitsTxt=p=>`${UNITS[p.id]} ${L('יח׳ בקרטון','per carton')}`;
+const card=(p,i)=>`<article class="p rv" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}"></div><h3>${pname(p)}</h3></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}">${t('הוספה לסל')}</button></article>`;
+function drawProduct(){
+  if(curP===null)return; const p=P[curP], u=UNITS[p.id], pr=price(p), sh=shots(p);
+  const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  $('#v-product').innerHTML=`<a class="back" href="#shop">${L('→ חזרה לקטלוג','← Back to the catalogue')}</a>
+  <section class="pgrid">
+    <div class="pcol"><div class="pimg"><img id="mainShot" src="${sh[gi]||sh[0]}" alt="${pname(p)}"><span class="badge"><b>${u}</b>${L('יחידות בקרטון','units per carton')}</span></div>${sh.length>1?`<div class="thumbs" role="group" aria-label="${L('תמונות נוספות','More photos')}">${sh.map((x,k)=>`<button data-shot="${k}" aria-pressed="${k===gi}" aria-label="${L('תמונה','Photo')} ${k+1}"><img src="${x}" alt="" onerror="this.closest('.thumbs').hidden=true"></button>`).join('')}</div>`:''}</div>
+    <div class="pinfo">
+      <span class="catl">${t(p.cat)} · ${p.sku}</span>
+      <h1>${pname(p)}</h1>
+      <p>${L(...DESC[p.id])}</p>
+      <dl class="spec">
+        <div><dt>${L('יחידות בקרטון','Units per carton')}</dt><dd>${u}</dd></div>
+        <div><dt>${L('מחיר לקרטון, לפני מע״מ','Price per carton, before VAT')}</dt><dd>${cur(pr)}</dd></div>
+        <div><dt>${L('יוצא ליחידה','Works out per unit')}</dt><dd>${(pr/u).toFixed(2)} ${L('₪','NIS')}</dd></div>
+        <div><dt>${L('החומר','Material')}</dt><dd>${L('ביסק לבן, שרוף פעם אחת','White bisque, fired once')}</dd></div>
+      </dl>
+      <div class="buy"><div class="qty"><button data-pq="-1" aria-label="${L('פחות','Less')}">−</button><span>${pq}</span><button data-pq="1" aria-label="${L('עוד','More')}">+</button></div><button class="btn solid" data-addq>${L('הוספה לסל','Add to cart')}</button></div>
+      <span class="sub">${pq} ${L(pq===1?'קרטון':'קרטונים',pq===1?'carton':'cartons')} · ${pq*u} ${L('יחידות','units')} · ${cur(pr*pq)}</span>
+    </div>
+  </section>
+  ${rel.length?`<section class="rel"><h2>${L('עוד מאותה קטגוריה','More from this category')}</h2><div class="grid">${rel.map(card).join('')}</div></section>`:''}`;
+  watch();
+}
+/* ---------- catalogue + cart ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+const price=p=>member?p.price*(1-DISC):p.price;
+function draw(){
+  $('#cats').innerHTML=['הכל',U,J,K].map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${t(c)}</button>`).join('');
+  const list=P.filter(p=>cat==='הכל'||p.cat===cat);
+  $('#grid').innerHTML=list.map(card).join('');
+  watch();
+}
+function drawCart(){
+  const ids=Object.keys(cart), total=ids.reduce((s,i)=>s+price(P[i])*cart[i],0);
+  $('#cartN').textContent=ids.reduce((s,i)=>s+cart[i],0);
+  $('#tot').textContent=cur(total);
+  $('#send').disabled=!ids.length;
+  $('#items').innerHTML=sent?`<p class="done">${t('ההזמנה התקבלה. דרישת תשלום מ-Sumit נשלחת אליכם במייל ובוואטסאפ, ואחרי התשלום תקבלו חשבונית.')}</p>`
+    :ids.length?ids.map(i=>`<div class="ci"><div class="ph"><img src="${PIMG(P[i].img)}" alt=""></div><div>${pname(P[i])}<small>${cart[i]} × ${cur(price(P[i]))}</small></div><button data-rm="${i}" aria-label="remove">✕</button></div>`).join('')
+    :`<p style="color:var(--soft)">${t('הסל ריק.')}</p>`;
+  drawCheckout();
+}
+const openCart=o=>{$('#drawer').classList.toggle('on',o);$('#veil').classList.toggle('on',o)};
+
+/* ---------- member: account + orders (sample data) ---------- */
+let orders=[
+ {id:1043,date:'10.11.2026',items:[[12,2],[9,1],[4,2]],pay:'wait',ship:'new'},
+ {id:1031,date:'14.10.2026',items:[[0,2],[2,1]],pay:'paid',ship:'sent'},
+ {id:1017,date:'21.09.2026',items:[[22,3],[18,2],[6,1]],pay:'paid',ship:'done'},
+ {id:1002,date:'30.08.2026',items:[[5,2],[15,1]],pay:'paid',ship:'done'}
+];
+const oTotal=o=>o.items.reduce((s,[i,q])=>s+P[i].price*(1-DISC)*q,0);
+const oQty=o=>o.items.reduce((s,[,q])=>s+q,0);
+const SHIP={new:'בהכנה',sent:'נשלח',done:'נמסר'};
+const stage=o=>o.pay==='wait'?2:o.ship==='new'?3:o.ship==='sent'?4:5;
+const miniRows=o=>o.items.map(([i,q])=>`<div><div class="ph"><img src="${PIMG(P[i].img)}" alt=""></div><span>${pname(P[i])}</span><small>${q} × ${cur(P[i].price*(1-DISC))}</small></div>`).join('');
+function drawAccount(){
+  const last=orders.find(o=>o.pay==='paid')||orders[0];
+  $('#lastOrder').innerHTML=miniRows(last);
+  $('#reorder').dataset.re=last.id;
+}
+function drawOrders(){
+  const F=[['all','הכול'],['wait','ממתין לתשלום'],['paid','שולם'],['sent','נשלח']];
+  $('#ordFilter').innerHTML=F.map(([k,l])=>`<button aria-pressed="${k===ordF}" data-of="${k}">${t(l)}</button>`).join('');
+  const list=orders.filter(o=>ordF==='all'||(ordF==='wait'?o.pay==='wait':ordF==='paid'?o.pay==='paid':o.ship==='sent'));
+  const steps=['ההזמנה התקבלה','דרישת תשלום נשלחה מ-Sumit','התשלום התקבל','יצא למשלוח','נמסר'];
+  $('#ordList').innerHTML=list.length?list.map(o=>{const on=o.id===openId, st=stage(o), q=oQty(o);
+    return `<article class="order"><button class="oh" data-oid="${o.id}" aria-expanded="${on}"><b>#${o.id}</b><span>${o.date}</span><span>${q} ${t(q===1?'קרטון':'קרטונים')}</span><span class="sp"></span><span class="tt">${cur(oTotal(o)+vat(oTotal(o)))} <small>${L('כולל מע״מ','incl. VAT')}</small></span><span class="pill ${o.pay}">${t(o.pay==='wait'?'ממתין לתשלום':'שולם')}</span><span class="pill ship">${t(SHIP[o.ship])}</span><span class="chev">▾</span></button>
+    <div class="od" ${on?'':'hidden'}><div><div class="mini">${miniRows(o)}</div><dl class="osum"><div><dt>${L('קרטונים, לפני מע״מ','Cartons, before VAT')}</dt><dd>${cur(oTotal(o))}</dd></div><div><dt>${L('מע״מ 18%','VAT 18%')}</dt><dd>${cur(vat(oTotal(o)))}</dd></div><div class="sum"><dt>${L('סה״כ כולל מע״מ','Total incl. VAT')}</dt><dd>${cur(oTotal(o)+vat(oTotal(o)))}</dd></div></dl></div><div><ol class="steps">${steps.map((x,k)=>`<li class="${k<st?'ok':''}">${t(x)}</li>`).join('')}</ol>
+    <div class="oact">${o.pay==='wait'?`<button class="btn solid" data-pay="${o.id}">${t('לתשלום ב-Sumit')}</button>`:`<button class="btn" data-inv="${o.id}">${t('חשבונית')}</button>`}<button class="btn" data-re="${o.id}">${t('הזמנה חוזרת')}</button></div><p class="omsg" id="msg${o.id}"></p></div></div></article>`}).join('')
+    :`<p class="demo-note">${t('אין הזמנות בסינון הזה.')}</p>`;
+}
+function renderAll(){draw();drawCart();drawAccount();drawOrders();drawAdmin();drawProduct();$('#accLink').textContent=$('#accLink2').textContent=t(member?'האזור שלי':'כניסה')}
+
+/* ---------- admin: customer ranking (sample data) ---------- */
+const L=(he,en)=>lang==='en'?en:he;
+const TY={s:['סטודיו לצביעה','Painting studio'],w:['סדנאות וחוגים','Workshops and classes'],g:['בתי ספר וגופים','Schools and organisations']};
+const CUST=[
+ {he:'סטודיו א׳',en:'Studio A',ty:'s',city:['ירושלים','Jerusalem'],vol:34200,ord:22,days:4,top:[12,9,4]},
+ {he:'סטודיו ב׳',en:'Studio B',ty:'s',city:['תל אביב','Tel Aviv'],vol:18400,ord:14,days:9,top:[0,2,13]},
+ {he:'סטודיו ג׳',en:'Studio C',ty:'s',city:['חיפה','Haifa'],vol:13900,ord:11,days:16,top:[5,15,21]},
+ {he:'סדנה ד׳',en:'Workshop D',ty:'w',city:['מודיעין','Modiin'],vol:9150,ord:9,days:12,top:[22,18,19]},
+ {he:'סטודיו ה׳',en:'Studio E',ty:'s',city:['באר שבע','Be’er Sheva'],vol:7300,ord:6,days:38,top:[9,10,11]},
+ {he:'סטודיו ח׳',en:'Studio H',ty:'s',city:['נתניה','Netanya'],vol:6100,ord:4,days:74,top:[3,16,1]},
+ {he:'סדנה ו׳',en:'Workshop F',ty:'w',city:['רעננה','Ra’anana'],vol:4700,ord:5,days:21,top:[7,8,23]},
+ {he:'בית ספר ז׳',en:'School G',ty:'g',city:['בית שמש','Beit Shemesh'],vol:3900,ord:2,days:55,top:[21,20,5]},
+ {he:'סדנה ט׳',en:'Workshop I',ty:'w',city:['אשדוד','Ashdod'],vol:2100,ord:2,days:92,top:[17,14,6]},
+ {he:'מתנ״ס י׳',en:'Community centre J',ty:'g',city:['ירושלים','Jerusalem'],vol:640,ord:1,days:31,top:[21,7,8]}
+].map((c,i)=>({...c,i,over:null,sent:false}));
+const TIERS=[['חימר','Clay'],['ביסק','Bisque'],['גלזורה','Glaze']];
+let W={v:50,f:30,r:20}, admF='all', sel=0, detOpen=false;
+const maxV=Math.max(...CUST.map(c=>c.vol)), maxO=Math.max(...CUST.map(c=>c.ord));
+const parts=c=>({v:c.vol/maxV,f:c.ord/maxO,r:Math.max(0,1-c.days/120)});
+const score=c=>{const p=parts(c),sum=W.v+W.f+W.r||1;return Math.round(100*(W.v*p.v+W.f*p.f+W.r*p.r)/sum)};
+const autoTier=c=>c.vol>=15000?2:c.vol>=5000?1:0;
+const tierOf=c=>c.over===null?autoTier(c):c.over;
+const atRisk=c=>c.days>60;
+function offer(c){
+  if(atRisk(c))return L('הצעת חזרה: 10% על ההזמנה הבאה','Win-back: 10% off the next order');
+  const tr=tierOf(c);
+  if(tr===2)return L('גישה מוקדמת לצלחות ולקערות','Early access to plates and bowls');
+  if(c.vol>=11000&&c.vol<15000)return L(`עוד ${cur(15000-c.vol)} לדרגת גלזורה`,`${cur(15000-c.vol)} more to reach Glaze`);
+  if(c.vol>=3500&&c.vol<5000)return L(`עוד ${cur(5000-c.vol)} לדרגת ביסק`,`${cur(5000-c.vol)} more to reach Bisque`);
+  if(c.vol<1500)return L('קרטון היכרות במחיר מיוחד','Intro carton at a special price');
+  return L('משלוח חינם בהזמנה הבאה','Free delivery on the next order');
+}
+const ago=d=>L(`לפני ${d} ימים`,`${d} days ago`);
+const QUEUE=[
+ {c:0,id:2217,sum:2340,st:'wait',done:false},{c:3,id:2216,sum:1180,st:'pack',done:false},{c:1,id:2214,sum:1765,st:'wait',done:false},{c:6,id:2213,sum:800,st:'pack',done:false}
+];
+const DEMAND=[
+ {he:'צלחות וקערות',en:'Plates and bowls',n:7,note:['מגיעות בסוף השנה','Arriving at the end of the year'],done:false},
+ {he:'חנוכיה',en:'Hanukkah menorah',n:5,note:['אזל לפני חנוכה','Sold out before Hanukkah'],done:false},
+ {he:'מגש מלבני',en:'Rectangular tray',n:2,note:['במלאי נמוך','Low stock'],done:false}
+];
+function detOf(c){const p=parts(c);return `<div><h3>${L(c.he,c.en)}</h3><span class="meta">${L(...TY[c.ty])} · ${L(...c.city)} · ${c.ord} ${L('הזמנות בשנה','orders a year')}</span></div>
+   <div class="brk"><div><span>${L('היקף','Volume')}</span><i style="--w:${Math.round(p.v*100)}%"></i><span>${Math.round(p.v*100)}</span></div><div><span>${L('תדירות','Frequency')}</span><i style="--w:${Math.round(p.f*100)}%"></i><span>${Math.round(p.f*100)}</span></div><div><span>${L('עדכניות','Recency')}</span><i style="--w:${Math.round(p.r*100)}%"></i><span>${Math.round(p.r*100)}</span></div></div>
+   <div><small class="meta">${L('קונה הכי הרבה','Buys most')}</small><div class="tops">${c.top.map(i=>`<div class="ph"><img src="${PIMG(P[i].img)}" alt="${pname(P[i])}" title="${pname(P[i])}"></div>`).join('')}</div></div>
+   <div class="row2"><label>${L('דרגה','Level')}</label><select class="tierSel"><option value="">${L('אוטומטי','Automatic')} (${L(...TIERS[autoTier(c)])})</option>${TIERS.map((x,k)=>`<option value="${k}" ${c.over===k?'selected':''}>${L(...x)}</option>`).join('')}</select></div>
+   <div class="offer"><small>${L('הצעה מוצעת','Suggested offer')}</small>${offer(c)}</div>
+   <button class="btn" data-send="${c.i}" ${c.sent?'disabled':''}>${c.sent?L('ההצעה נשלחה','Offer sent'):L('שליחת ההצעה בוואטסאפ','Send the offer by WhatsApp')}</button>`}
+function drawAdmin(){
+  const ranked=[...CUST].sort((a,b)=>score(b)-score(a));
+  const act=CUST.filter(c=>!atRisk(c)).length, risk=CUST.length-act;
+  const wait=QUEUE.filter(q=>q.st==='wait'&&!q.done).reduce((s,q)=>s+q.sum,0);
+  $('#kpis').innerHTML=`<div><b>${act}</b><span>${L('לקוחות פעילים','Active customers')}</span></div><div><b>${cur(CUST.reduce((s,c)=>s+c.vol,0))}</b><span>${L('מכירות ב-12 חודשים','Sales, last 12 months')}</span></div><div><b>${cur(wait)}</b><span>${L('ממתין לתשלום','Awaiting payment')}</span></div><div class="alert"><b>${risk}</b><span>${L('בסיכון נטישה, מעל 60 יום בלי הזמנה','At risk: over 60 days without an order')}</span></div>`;
+  const F=[['all',L('הכול','All')],['2',L('גלזורה','Glaze')],['1',L('ביסק','Bisque')],['0',L('חימר','Clay')],['risk',L('בסיכון','At risk')]];
+  $('#admFilter').innerHTML=F.map(([k,l])=>`<button aria-pressed="${k===admF}" data-af="${k}">${l}</button>`).join('');
+  const list=ranked.filter(c=>admF==='all'||(admF==='risk'?atRisk(c):tierOf(c)===+admF));
+  $('#rank').innerHTML=list.map(c=>{const sc=score(c),tr=tierOf(c);return `<tr data-cust="${c.i}" aria-selected="${c.i===sel}" tabindex="0"><td class="num">${ranked.indexOf(c)+1}</td><td data-l="#${ranked.indexOf(c)+1}"><b>${L(c.he,c.en)}</b><small>${L(...TY[c.ty])} · ${L(...c.city)}</small></td><td data-l="${L('ציון','Score')}"><div class="sc"><i style="--w:${sc}%"></i>${sc}</div></td><td data-l="${L('דרגה','Level')}"><span class="pill t${tr}">${L(...TIERS[tr])}</span>${c.over!==null?' *':''}</td><td class="num" data-l="${L('12 חודשים','12 months')}">${cur(c.vol)}</td><td class="num${atRisk(c)?' risk':''}" data-l="${L('הזמנה אחרונה','Last order')}">${ago(c.days)}</td><td data-l="${L('הצעה מוצעת','Suggested offer')}">${offer(c)}</td>${c.i===sel&&detOpen?`<td class="det" colspan="7">${detOf(c)}</td>`:''}</tr>`}).join('')||`<tr><td colspan="7">${L('אין לקוחות בסינון הזה.','No customers match this filter.')}</td></tr>`;
+  $('#custCard').innerHTML=detOf(CUST[sel]);
+  $('#queue').innerHTML=QUEUE.map((q,k)=>{const cu=CUST[q.c];return `<div><b>#${q.id}</b><span>${L(cu.he,cu.en)}</span><span class="sp"></span><span class="num">${cur(q.sum)}</span><span class="pill ${q.st==='wait'?'wait':'paid'}">${q.st==='wait'?L('ממתין לתשלום','Awaiting payment'):L('שולם, לארוז','Paid, to pack')}</span><button data-q="${k}" ${q.done?'disabled':''}>${q.done?(q.st==='wait'?L('תזכורת נשלחה','Reminder sent'):L('סומן כנשלח','Marked shipped')):(q.st==='wait'?L('תזכורת תשלום','Payment reminder'):L('סימון כנשלח','Mark shipped'))}</button></div>`}).join('');
+  $('#demand').innerHTML=DEMAND.map((d,k)=>`<div><b>${L(d.he,d.en)}</b><small>${L(...d.note)}</small><span class="sp"></span><span>${d.n} ${L('לקוחות מחכים','customers waiting')}</span><button data-dm="${k}" ${d.done?'disabled':''}>${d.done?L('הלקוחות עודכנו','Customers notified'):L('עדכון כשמגיע','Notify on arrival')}</button></div>`).join('');
+  ['v','f','r'].forEach(k=>{const sum=W.v+W.f+W.r||1;$('#o'+k).textContent=Math.round(100*W[k]/sum)+'%'});
+}
+
+/* ---------- cart + checkout page ---------- */
+let placed=null, ckErr='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shipV=()=>(document.querySelector('#ckform [name=ship]:checked')||{}).value||'bs';
+const shipTxt=v=>v==='del'?L('משלוח לסטודיו','Delivery to the studio'):v==='sh'?L('איסוף מבית שמש','Pickup in Beit Shemesh'):L('איסוף מבאר שבע','Pickup in Be’er Sheva');
+const ctn=n=>`${n} ${L(n===1?'קרטון':'קרטונים',n===1?'carton':'cartons')}`;
+function drawCheckout(){
+  const ids=Object.keys(cart), n=ids.reduce((s,i)=>s+cart[i],0), units=ids.reduce((s,i)=>s+cart[i]*UNITS[i],0);
+  const full=ids.reduce((s,i)=>s+P[i].price*cart[i],0), total=ids.reduce((s,i)=>s+price(P[i])*cart[i],0), ship=shipV();
+  $('#ckMain').hidden=!!placed||!ids.length; $('#ckDone').hidden=!placed;
+  $('#ckHead').innerHTML=placed?'':`<span class="catl">${L('סל ותשלום','Cart and checkout')}</span><h1>${L('הסל <span class="script">שלכם</span>','Your <span class="script">cart</span>')}</h1>`
+    +(ids.length?'':`<p>${L('הסל עדיין ריק. בחרו כלים מהקטלוג והם יחכו לכם כאן.','Your cart is still empty. Pick pieces from the catalogue and they will wait for you here.')}</p><a class="btn solid" href="#shop">${L('לקטלוג','To the catalogue')}</a>`);
+  if(placed){const o=placed, steps=[L('ההזמנה התקבלה','Order received'),L('דרישת תשלום נשלחה מ-Sumit','Payment request sent from Sumit'),L('התשלום התקבל','Payment received'),L('יצא למשלוח','Out for delivery'),L('נמסר','Delivered')], st=o.paid?3:2;
+    const to=`<span dir="ltr">${esc(o.phone)}</span>`+(o.email?` ${L('ולמייל','and by email to')} <span dir="ltr">${esc(o.email)}</span>`:'');
+    $('#ckDone').innerHTML=`<section class="pgrid"><div class="pinfo"><span class="catl">${L('הזמנה','Order')} #${o.id}</span>
+      <h1>${L('ההזמנה <span class="script">התקבלה</span>','Order <span class="script">received</span>')}</h1>
+      <p>${L('דרישת תשלום על סך','A payment request for')} ${cur(o.total)} ${L('כולל מע״מ','incl. VAT')} ${L('נשלחת בוואטסאפ למספר','is sent by WhatsApp to')} ${to}. ${L('אחרי התשלום תקבלו חשבונית, ונתחיל להכין את ההזמנה.','Once you pay you get an invoice and we start preparing your order.')}</p>
+      <ol class="steps">${steps.map((x,k)=>`<li class="${k<st?'ok':''}">${x}</li>`).join('')}</ol>
+      <div class="oact">${member?`<a class="btn solid" href="#orders">${L('למעקב אחרי ההזמנה','Track the order')}</a>`:''}<a class="btn" href="#shop">${L('חזרה לקטלוג','Back to the catalogue')}</a></div></div>
+      <div class="paycard"><span class="pill ship">${L('הדמיה של דרישת התשלום','Preview of the payment request')}</span>
+      <small>Sumit · ${L('דרישת תשלום','Payment request')}</small><b>${cur(o.total)}</b>
+      <dl class="spec"><div><dt>${L('הזמנה','Order')}</dt><dd>#${o.id} · ${ctn(o.n)}</dd></div><div><dt>${L('אספקה','Fulfilment')}</dt><dd>${shipTxt(o.ship)}</dd></div><div><dt>${L('אפשר לשלם ב','Ways to pay')}</dt><dd>${L('העברה בנקאית · ביט · פייבוקס · כרטיס אשראי','Bank transfer · Bit · PayBox · Card')}</dd></div></dl>
+      ${o.paid?`<p class="done">${L('התשלום התקבל. החשבונית נשלחת אליכם במייל.','Payment received. The invoice is on its way to your email.')}</p>`:`<button class="btn solid" data-ckpay>${L('לתשלום','Pay now')}</button>`}
+      <small>${L('בהדגמה אין חיוב. באתר האמיתי הכפתור פותח את עמוד התשלום של Sumit.','Nothing is charged in this demo. On the real site the button opens the Sumit payment page.')}</small></div></section>`;
+    return}
+  if(!ids.length)return;
+  if(member&&!$('#ck-studio').value)$('#ck-studio').value=L('סטודיו לדוגמה','Sample Studio');
+  $('#ckItems').innerHTML=ids.map(i=>`<div class="cki"><a class="ph" href="#p-${i}"><img src="${PIMG(P[i].img)}" alt=""></a>
+    <div class="nm">${pname(P[i])}<small>${cur(price(P[i]))} ${L('לקרטון','per carton')} · ${UNITS[i]} ${L('יח׳ בקרטון','per carton')}</small></div>
+    <div class="qty"><button data-cq="${i}:-1" aria-label="${L('פחות','Less')}">−</button><span>${cart[i]}</span><button data-cq="${i}:1" aria-label="${L('עוד','More')}">+</button></div>
+    <span class="tt">${cur(price(P[i])*cart[i])}</span><button class="rm" data-rm="${i}" aria-label="${L('הסרה מהסל','Remove from cart')}">✕</button></div>`).join('');
+  $('#ckSum').innerHTML=`<h2>${L('סיכום הזמנה','Order summary')}</h2>
+    <dl class="spec"><div><dt>${ctn(n)} · ${units} ${L('יחידות','units')}</dt><dd>${cur(full)}</dd></div>
+    <div><dt>${L('מע״מ 18%','VAT 18%')}</dt><dd>${cur(vat(total))}</dd></div>
+    <div><dt>${L('אספקה','Fulfilment')}</dt><dd>${ship==='del'?L('משלוח, העלות תתואם איתכם','Delivery, cost agreed with you'):shipTxt(ship)+' · '+L('ללא עלות','no charge')}</dd></div>
+    <div class="tot"><dt>${L('סה״כ כולל מע״מ','Total incl. VAT')}</dt><dd>${cur(total+vat(total))}</dd></div></dl>
+    ${ship==='del'?`<small>${L('עלות המשלוח והמע״מ עליה יתווספו בדרישת התשלום.','The delivery cost and its VAT are added on the payment request.')}</small>`:''}
+    <ol class="steps"><li>${L('שולחים את ההזמנה מכאן.','You send the order from here.')}</li><li>${L('מקבלים דרישת תשלום עם הסכום הסופי, בוואטסאפ ובמייל.','You get a payment request with the final amount, by WhatsApp and email.')}</li><li>${L('משלמים בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי, ומקבלים חשבונית.','You pay by bank transfer, Bit or PayBox, or by card, and receive an invoice.')}</li></ol>
+    <button class="btn solid" data-place>${L('שליחת הזמנה','Place order')}</button>
+    <p class="cmsg err" role="alert">${ckErr}</p>
+    <small>${L('המחירים באתר לפני מע״מ. לא מזינים פרטי תשלום באתר. בהדגמה לא נשלחת הזמנה אמיתית ואין חיוב.','Prices on the site are before VAT. No payment details are entered on the site. In this demo no real order is sent and nothing is charged.')}</small>`;
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=location.hash.slice(1), mem=h==='account'||h==='orders', adm=h==='admin', pm=/^p-(\d+)$/.exec(h), prod=!!(pm&&P[+pm[1]]);
+  const ck=h==='checkout', pg=h==='about'||h==='contact'||h==='faq'||ck;
+  $('#v-home').hidden=mem||adm||prod||pg; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-member').hidden=!mem; $('#v-admin').hidden=!adm; $('#v-product').hidden=!prod;
+  if(pg){scrollTo(0,0);watch();return}
+  if(prod){curP=+pm[1];pq=1;gi=0;drawProduct();scrollTo(0,0);return}
+  if(adm){scrollTo(0,0);watch();return}
+  if(mem){
+    $('#login').hidden=member; $('#memberBody').hidden=!member;
+    $('#pane-account').hidden=h!=='account'; $('#pane-orders').hidden=h!=='orders';
+    document.querySelectorAll('.subnav a').forEach(a=>a.dataset.sub===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    scrollTo(0,0);
+  }else{const el=h&&document.getElementById(h); if(el&&h!=='home')el.scrollIntoView(); else if(h==='home')scrollTo(0,0)}
+  watch();
+}
+addEventListener('hashchange',route);
+const menu=o=>{$('.top').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',o)};
+$('#menuBtn').onclick=()=>menu(!$('.top').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')&&(e.target.closest('.top nav a')||!e.target.closest('.top nav')))menu(false)});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  let b;
+  if(b=e.target.closest('[data-c]')){cat=b.dataset.c;draw()}
+  else if(b=e.target.closest('[data-cat]')){cat=b.dataset.cat;draw()}
+  else if(b=e.target.closest('[data-add]')){sent=false;placed=null;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;drawCart();b.classList.add('ok');b.textContent=t('נוסף לסל');setTimeout(()=>{b.classList.remove('ok');b.textContent=t('הוספה לסל')},1100)}
+  else if(b=e.target.closest('[data-rm]')){delete cart[b.dataset.rm];drawCart()}
+  else if(b=e.target.closest('[data-cq]')){const [i,d]=b.dataset.cq.split(':');cart[i]=Math.max(1,cart[i]+ +d);drawCart()}
+  else if(b=e.target.closest('[data-place]')){
+    const v=id=>$('#'+id).value.trim(), ship=shipV(), ids=Object.keys(cart);
+    ckErr=!v('ck-name')||!v('ck-phone')?L('חסרים שם וטלפון.','Please add a name and a phone number.'):ship==='del'&&!v('ck-addr')?L('חסרה כתובת למשלוח.','Please add a delivery address.'):'';
+    if(!ckErr&&ids.length){const id=Math.max(...orders.map(o=>o.id))+1;
+      placed={id,total:(x=>x+vat(x))(ids.reduce((s,i)=>s+price(P[i])*cart[i],0)),n:ids.reduce((s,i)=>s+cart[i],0),phone:v('ck-phone'),email:v('ck-email'),ship,paid:false};
+      if(member){orders.unshift({id,date:'14.11.2026',items:ids.map(i=>[+i,cart[i]]),pay:'wait',ship:'new'});openId=id;ordF='all';drawOrders()}
+      cart={};drawCart();scrollTo(0,0)}
+    else drawCheckout()}
+  else if(b=e.target.closest('[data-ckpay]')){placed.paid=true;const o=orders.find(o=>o.id===placed.id);if(o&&member){o.pay='paid';drawOrders();drawAccount()}drawCheckout()}
+  else if(b=e.target.closest('[data-of]')){ordF=b.dataset.of;drawOrders()}
+  else if(b=e.target.closest('[data-oid]')){const id=+b.dataset.oid;openId=openId===id?null:id;drawOrders()}
+  else if(b=e.target.closest('[data-pay]')){orders.find(o=>o.id==b.dataset.pay).pay='paid';drawOrders();drawAccount()}
+  else if(b=e.target.closest('[data-inv]')){$('#msg'+b.dataset.inv).textContent=t('בהדגמה אין מסמך אמיתי להורדה.')}
+  else if(b=e.target.closest('[data-re]')){const o=orders.find(o=>o.id==b.dataset.re);sent=false;placed=null;o.items.forEach(([i,q])=>cart[i]=(cart[i]||0)+q);drawCart();openCart(true)}
+  else if(b=e.target.closest('[data-copy]')){const v=b.dataset.copy,done=()=>{b.textContent=t('הועתק');setTimeout(()=>b.textContent=t('העתקה'),1400)};try{navigator.clipboard.writeText(v).then(done,()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})}catch(x){}}
+  else if(b=e.target.closest('[data-shot]')){gi=+b.dataset.shot;const m=$('#mainShot');m.style.opacity=0;setTimeout(()=>{m.src=shots(P[curP])[gi];m.style.opacity=1},180);document.querySelectorAll('[data-shot]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(b=e.target.closest('[data-pq]')){pq=Math.max(1,pq+ +b.dataset.pq);drawProduct()}
+  else if(b=e.target.closest('[data-addq]')){sent=false;placed=null;cart[curP]=(cart[curP]||0)+pq;drawCart();openCart(true)}
+  else if(b=e.target.closest('[data-af]')){admF=b.dataset.af;drawAdmin()}
+  else if(b=e.target.closest('[data-send]')){CUST[b.dataset.send].sent=true;drawAdmin()}
+  else if(b=e.target.closest('[data-q]')){QUEUE[b.dataset.q].done=true;drawAdmin()}
+  else if(b=e.target.closest('[data-dm]')){DEMAND[b.dataset.dm].done=true;drawAdmin()}
+  else if((b=e.target.closest('[data-cust]'))&&!e.target.closest('.det')){const id=+b.dataset.cust;detOpen=id===sel?!detOpen:true;sel=id;drawAdmin()}
+  else if(b=e.target.closest('[data-deal]')){b.textContent=t('נשמר לכם');b.disabled=true}
+});
+$('#cartBtn').onclick=()=>openCart(true);
+$('#closeCart').onclick=$('#veil').onclick=()=>openCart(false);
+$('#send').onclick=()=>{openCart(false);location.hash='checkout'};
+$('#demoLogin').onclick=()=>{member=true;renderAll();applyStatic();route()};
+$('#logout').onclick=()=>{member=false;renderAll();applyStatic();location.hash='home'};
+document.addEventListener('input',e=>{const m={wv:'v',wf:'f',wr:'r'}[e.target.id];if(m){W[m]=+e.target.value;drawAdmin()}});
+document.addEventListener('change',e=>{if(e.target.name==='ship'){$('#ckAddrL').hidden=e.target.value!=='del';drawCheckout()}
+  if(e.target.matches('.tierSel')){CUST[sel].over=e.target.value===''?null:+e.target.value;drawAdmin()}});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const m=$('#cmsg'),ok=$('#cf-name').value.trim()&&$('#cf-phone').value.trim();m.classList.toggle('err',!ok);m.textContent=t(ok?'בהדגמה ההודעה לא נשלחת. באתר האמיתי היא תגיע אלינו ונחזור אליכם.':'חסרים שם וטלפון.')});
+$('#langBtn').onclick=()=>setLang(lang==='he'?'en':'he');
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);menu(false)}});
+renderAll(); route();
+</script>
+</body>
+</html>
