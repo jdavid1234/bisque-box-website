@@ -6,7 +6,9 @@ const SUPABASE_URL = 'https://vjsxiedstoljsnbzbspm.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_kSKK0uBDD3pOOFecynt0CA_BwDVQpYO';
 
 /* category names, exactly as stored in the products table */
-const J = 'יודאיקה', K = 'כלים לילדים', U = 'כלים שימושיים';
+const J = 'יודאיקה', K = 'כלים לילדים', U = 'כלים שימושיים', H = 'כלים לשריפה גבוהה';
+const CAT_ORDER = [U, J, K, H];   // order of the category buttons; any new category is added at the end
+const catList = () => { const seen = [...new Set(P.map(p => p.cat))]; return CAT_ORDER.filter(c => seen.includes(c)).concat(seen.filter(c => !CAT_ORDER.includes(c))); };
 
 let P = [];        // active products, in order
 const PB = {};     // the same products, looked up by id
