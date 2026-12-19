@@ -542,8 +542,8 @@ html{overflow-x:clip}
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.remove('js')},3400)</script>
 <header class="top">
   <a class="logo" href="#home">Bisque<span>BOX</span></a>
-  <nav id="mainNav"><a href="#shop" data-cat="כלים שימושיים">כלים שימושיים</a><a href="#shop" data-cat="יודאיקה">יודאיקה</a><a href="#shop" data-cat="כלים לילדים">כלים לילדים</a><a href="#club">לקוחות קבועים</a><a href="#about">אודות</a><a href="#contact">צור קשר</a><a href="#faq" class="m-only">שאלות ותשובות</a><a href="#account" class="m-only" id="accLink2">כניסה</a></nav>
-  <div class="acts"><button id="langBtn" aria-label="Switch language">EN</button><a href="#account" id="accLink">כניסה</a><button id="cartBtn">סל (<span id="cartN">0</span>)</button><button id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><i></i><i></i><i></i></button></div>
+  <nav id="mainNav"><a href="#shop" data-cat="כלים שימושיים">כלים שימושיים</a><a href="#shop" data-cat="יודאיקה">יודאיקה</a><a href="#shop" data-cat="כלים לילדים">כלים לילדים</a><a href="#about">אודות</a><a href="#contact">צור קשר</a><a href="#faq" class="m-only">שאלות ותשובות</a></nav>
+  <div class="acts"><button id="langBtn" aria-label="Switch language">EN</button><button id="cartBtn">סל (<span id="cartN">0</span>)</button><button id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><i></i><i></i><i></i></button></div>
 </header>
 
 <div id="v-home" class="view">
@@ -590,14 +590,6 @@ html{overflow-x:clip}
   <div class="ph"><img loading="lazy" src="media/p1.webp" alt="קערת ביסק לבנה, חציה מצויר בעלים כחולים, לידה פלטה ומכחולים"></div>
 </section>
 
-<section class="split" id="club">
-  <div class="txt rv">
-    <h2>מי שחוזר, <span class="script">מזמין בלחיצה</span></h2>
-    <p>באזור האישי מחכות ההזמנות הקודמות שלכם, הזמנה חוזרת בלחיצה, ועדכון ראשון כשמגיע דגם חדש.</p>
-    <a class="btn" href="#">כניסה לאזור האישי</a>
-  </div>
-  <div class="ph"><img loading="lazy" src="media/p2.webp" alt="ידיים מציירות במכחול פסים כחולים ועלים ירוקים על ספל ביסק לבן"></div>
-</section>
 
 <section class="split flip">
   <div class="txt rv">
@@ -636,7 +628,7 @@ html{overflow-x:clip}
   <section class="band rv">
     <div><b>20</b><span>יחידות בקרטון, ברוב הדגמים</span></div>
     <div><b>2</b><span>נקודות איסוף: באר שבע ובית שמש</span></div>
-    <div><b>24</b><span>דגמים בקטלוג ההדגמה הזה</span></div>
+    <div><b id="statModels">24</b><span>דגמים בקטלוג</span></div>
   </section>
 </div>
 
@@ -721,7 +713,6 @@ html{overflow-x:clip}
       <details name="faq"><summary>יש מינימום הזמנה?</summary><p>אין מינימום קבוע. זה תלוי באזור ובגודל ההזמנה: הזמנה קטנה לאזור רחוק אנחנו מצרפים למשלוח הבא לאותו אזור, ולא לכל מקום אפשר להביא הזמנה קטנה. כתבו לנו ונגיד לכם מה אפשרי.</p></details>
       <details name="faq"><summary>המחירים כוללים מע״מ?</summary><p>לא. כל המחירים באתר הם לפני מע״מ. המע״מ מתווסף בדרישת התשלום, אחרי שנוספה עלות המשלוח.</p></details>
       <details name="faq"><summary>איך משלמים?</summary><p>אחרי שליחת ההזמנה מגיעה אליכם דרישת תשלום עם הסכום הסופי. אפשר לשלם בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי. באתר עצמו לא מזינים פרטי תשלום.</p></details>
-      <details name="faq"><summary>מה מקבלים לקוחות קבועים?</summary><p>אזור אישי עם ההזמנות הקודמות, הזמנה חוזרת בלחיצה והצעות ששמורות רק לכם.</p></details>
     </div>
     <div class="fgroup">
       <h2>איסוף ומשלוח</h2>
@@ -735,107 +726,7 @@ html{overflow-x:clip}
 
 <div id="v-product" class="view prod" hidden></div>
 
-<div id="v-member" class="view member" hidden>
-  <section class="login" id="login">
-    <div class="lg-card">
-      <h2>כניסה לאזור האישי</h2>
-      <p>ההזמנות שלכם, מה ששמרנו בשבילכם, והזמנה חוזרת בלחיצה.</p>
-      <button class="btn solid" id="demoLogin">כניסה לחשבון הדגמה</button>
-      <small class="note">באתר האמיתי הכניסה תהיה עם קוד חד-פעמי לנייד.</small>
-    </div>
-  </section>
-
-  <div id="memberBody" hidden>
-    <nav class="subnav" aria-label="ניווט באזור האישי">
-      <a href="#account" data-sub="account">האזור האישי</a>
-      <a href="#orders" data-sub="orders">ההזמנות שלי</a>
-      <button id="logout">יציאה</button>
-    </nav>
-
-    <div id="pane-account" class="pane">
-      <section class="acc-grid">
-        <div class="tier">
-          <small>שלום, סטודיו לדוגמה</small>
-          <h2>טוב <span class="script">שחזרתם</span></h2>
-          <p>ההזמנות שלכם, ההזמנה החוזרת ומה ששמרנו בשבילכם, במקום אחד.</p>
-        </div>
-        <div class="stats">
-          <div><span>הזמנות השנה</span><b>14</b></div>
-          <div><span>נרכש השנה</span><b>14,300 ₪</b></div>
-          <div><span>קרטונים השנה</span><b>41</b></div>
-        </div>
-      </section>
-
-      <section class="acc-sec">
-        <h3>שמור בשבילכם</h3>
-        <div class="deals">
-          <article><b>חנוכיות לפני חנוכה</b><p>שמרנו לכם קרטון עד 20.11. מאשרים בלחיצה.</p><button class="btn" data-deal>לשמור לי</button></article>
-          <article><b>15% על קופסאות</b><p>הזמנתם קופסאות ארבע פעמים השנה. ההנחה בתוקף עד סוף החודש.</p><a class="btn" href="#shop">לקופסאות</a></article>
-          <article><b>צלחות וקערות</b><p>מגיעות בסוף השנה. לקוחות קבועים מזמינים ראשונים.</p><button class="btn" data-deal>עדכנו אותי</button></article>
-        </div>
-      </section>
-
-      <section class="two">
-        <div class="panel">
-          <h3>ההזמנה הקודמת</h3>
-          <div class="mini" id="lastOrder"></div>
-          <button class="btn solid" id="reorder">הזמנה חוזרת</button>
-        </div>
-        <div class="panel">
-          <h3>פרטי העסק</h3>
-          <dl class="biz">
-            <div><dt>שם העסק</dt><dd>סטודיו לדוגמה</dd></div>
-            <div><dt>איש קשר</dt><dd>דנה לדוגמה</dd></div>
-            <div><dt>טלפון</dt><dd dir="ltr">050-0000000</dd></div>
-            <div><dt>כתובת למשלוח</dt><dd>רחוב לדוגמה 1, ירושלים</dd></div>
-            <div><dt>מסמכים</dt><dd>חשבונית מס על שם העסק</dd></div>
-          </dl>
-        </div>
-      </section>
-    </div>
-
-    <div id="pane-orders" class="pane" hidden>
-      <section class="ord">
-        <header><h2>ההזמנות <span class="script">שלי</span></h2><div class="cats" id="ordFilter"></div></header>
-        <div class="olist" id="ordList"></div>
-      </section>
-    </div>
-
-    <p class="demo-note">כל הנתונים באזור הזה הם נתוני הדגמה.</p>
-  </div>
-</div>
-
-
-<div id="v-admin" class="view member" hidden>
-  <header class="adm-h">
-    <div><h2>ניהול <span class="script">לקוחות</span></h2><p>מסך פנימי של העסק. הלקוחות לא רואים אותו.</p></div>
-    <a class="btn" href="#home">חזרה לאתר</a>
-  </header>
-  <section class="kpis" id="kpis"></section>
-  <section class="adm-grid">
-    <div class="panel wide">
-      <div class="ph-row"><h3>דירוג לקוחות</h3><div class="cats" id="admFilter"></div></div>
-      <div class="tw"><table class="rank"><thead><tr><th>#</th><th>לקוח</th><th>ציון</th><th>דרגה</th><th>12 חודשים</th><th>הזמנה אחרונה</th><th>הצעה מוצעת</th></tr></thead><tbody id="rank"></tbody></table></div>
-    </div>
-    <div class="side">
-      <div class="panel">
-        <h3>איך מחושב הציון</h3>
-        <label class="wt"><span>היקף רכישות</span><input type="range" id="wv" min="0" max="100" value="50"><output id="ov">50%</output></label>
-        <label class="wt"><span>תדירות הזמנות</span><input type="range" id="wf" min="0" max="100" value="30"><output id="of">30%</output></label>
-        <label class="wt"><span>עדכניות</span><input type="range" id="wr" min="0" max="100" value="20"><output id="or">20%</output></label>
-        <p class="sm2">הזיזו את המשקלים והדירוג מתעדכן מיד.</p>
-      </div>
-      <div class="panel" id="custCard"></div>
-    </div>
-  </section>
-  <section class="two">
-    <div class="panel"><h3>הזמנות לטיפול</h3><div class="qlist" id="queue"></div></div>
-    <div class="panel"><h3>ביקוש שמחכה למלאי</h3><div class="qlist" id="demand"></div></div>
-  </section>
-  <p class="demo-note">כל הלקוחות והמספרים במסך הזה הם נתוני הדגמה.</p>
-</div>
-
-<footer><span>קופסת הביסק · באר שבע, בית שמש</span><span><a href="#about" class="adm-link">אודות</a> · <a href="#contact" class="adm-link">צור קשר</a> · <a href="#faq" class="adm-link">שאלות ותשובות</a></span><span>058-4301446 · biskimbezol@gmail.com · <a href="#admin" class="adm-link">ניהול</a></span></footer>
+<footer><span>קופסת הביסק · באר שבע, בית שמש</span><span><a href="#about" class="adm-link">אודות</a> · <a href="#contact" class="adm-link">צור קשר</a> · <a href="#faq" class="adm-link">שאלות ותשובות</a></span><span>058-4301446 · biskimbezol@gmail.com</span></footer>
 
 <div class="veil" id="veil"></div>
 <aside class="drawer" id="drawer" aria-label="סל הקניות">
@@ -844,14 +735,13 @@ html{overflow-x:clip}
   <div class="sum">
     <div><span>סה״כ</span><span id="tot">0 ₪</span></div>
     <button class="btn" id="send">לסל ולתשלום</button>
-    <small>דמו: לא נשלחת הזמנה אמיתית ואין חיוב.</small>
   </div>
 </aside>
 
 <script src="data.js"></script>
 <script>
 const NOCLEAN=[];
-const PIMG=id=>{const f=id.replace('~','_');return (NOCLEAN.some(k=>id.includes(k))?'media/products/':'media/clean_jpg/')+f};
+const PIMG=id=>{if(!id)return 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';const f=id.replace('~','_');return (NOCLEAN.some(k=>id.includes(k))?'media/products/':'media/clean_jpg/')+f};
 const $=s=>document.querySelector(s);
 const ROOT=document.getElementById('root')||document.documentElement;
 const DISC=0, VAT=.18, vat=x=>Math.round(x*VAT);
@@ -908,7 +798,7 @@ const EN={
  'מה אנחנו עושים':'What we do','מגשים, קופסאות, יודאיקה וכלים לילדים. כל כלי נמכר בקרטון, ומגיע נקי ומוכן לצביעה ולשריפה.':'Trays, boxes, Judaica and kids’ pieces. Every piece is sold by the carton and arrives clean and ready to paint and fire.',
  'למה זה חשוב לנו':'Why it matters to us','סטודיו נמדד ברגע שהלקוחה מקבלת את הכלי שלה בחזרה מהתנור. אנחנו כאן כדי שהרגע הזה יצליח: כלים שהצבע נתפס עליהם, במחיר הוגן.':'A studio is judged at the moment a customer gets her piece back from the kiln. We are here to make that moment work: pieces the paint takes to, at a fair price.',
  'לאן אנחנו הולכים':'Where we are heading','הקטלוג גדל כל שנה, לפי מה שאתם מבקשים. חסר לכם דגם? ספרו לנו, ונבדוק אם אפשר לייצר אותו.':'The catalogue grows every year, based on what you ask for. Missing a shape? Tell us and we will check whether we can make it.',
- 'כ-20':'About 20','דגמים חדשים בכל שנה':'new shapes every year','נקודות איסוף: באר שבע ובית שמש':'pickup points: Be’er Sheva and Beit Shemesh','דגמים בקטלוג ההדגמה הזה':'shapes in this demo catalogue',
+ 'כ-20':'About 20','דגמים חדשים בכל שנה':'new shapes every year','נקודות איסוף: באר שבע ובית שמש':'pickup points: Be’er Sheva and Beit Shemesh','דגמים בקטלוג':'shapes in this demo catalogue',
  'דברו':'Talk','איתנו':'to us','הזמנה ראשונה, שאלה על כלי, או דגם שחסר לכם על המדף. נשמח לעזור.':'A first order, a question about a piece, or a shape missing from your shelf. We are glad to help.',
  'טלפון ווואטסאפ':'Phone and WhatsApp','מייל':'Email','איסוף':'Pickup','באר שבע · בית שמש':'Be’er Sheva · Beit Shemesh','העתקה':'Copy','הועתק':'Copied',
  'השאירו הודעה':'Leave a message','שם':'Name','שם הסטודיו או העסק':'Studio or business name','במה אפשר לעזור?':'How can we help?','הזמנה ראשונה':'A first order','שאלה על מוצר':'A question about a product','דגם שחסר לי':'A shape I am missing','משהו אחר':'Something else','הודעה':'Message','שליחה':'Send',
@@ -918,7 +808,7 @@ const EN={
  'לקרטון':'per carton','קרטונים':'cartons','קרטון':'carton'
 };
 const t=s=>lang==='en'&&EN[s]||s;
-const pname=p=>lang==='en'?NAMES_EN[p.id]:p.name;
+const pname=p=>lang==='en'?(NAMES_EN[p.id]||p.name):p.name;
 const cur=n=>lang==='en'?Math.round(n).toLocaleString('en-US')+' NIS':Math.round(n).toLocaleString('he-IL')+' ₪';
 function applyStatic(){
   const w=document.createTreeWalker(ROOT,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTPATH)$/i.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -935,7 +825,6 @@ function setLang(l){
 }
 
 /* ---------- product details (units read from the photo labels, descriptions are drafts) ---------- */
-const UNITS=[20,20,25,50,20,20,50,50,50,20,20,20,20,20,20,20,20,20,50,50,40,20,20,50];
 const DESC=[
  ['מגש אליפסה חלק עם שוליים מורמים. משטח גדול ונקי לציור חופשי.','A smooth oval tray with a raised rim. A large, clean surface for free painting.'],
  ['מחזיק מפיות עומד, עם שתי דפנות חלקות לציור.','A standing napkin holder with two smooth sides to paint.'],
@@ -968,7 +857,7 @@ const shots=p=>[PIMG(p.img)].concat(GAL[p.id]?['media/extra/ad3059_'+GAL[p.id]+'
 const unitsTxt=p=>`${UNITS[p.id]} ${L('יח׳ בקרטון','per carton')}`;
 const card=(p,i)=>`<article class="p rv" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}"></div><h3>${pname(p)}</h3></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}">${t('הוספה לסל')}</button></article>`;
 function drawProduct(){
-  if(curP===null)return; const p=P[curP], u=UNITS[p.id], pr=price(p), sh=shots(p);
+  if(curP===null)return; const p=PB[curP], u=UNITS[p.id], pr=price(p), sh=shots(p);
   const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
   $('#v-product').innerHTML=`<a class="back" href="#shop">${L('→ חזרה לקטלוג','← Back to the catalogue')}</a>
   <section class="pgrid">
@@ -976,7 +865,7 @@ function drawProduct(){
     <div class="pinfo">
       <span class="catl">${t(p.cat)} · ${p.sku}</span>
       <h1>${pname(p)}</h1>
-      <p>${L(...DESC[p.id])}</p>
+      ${DESC[p.id]?`<p>${L(...DESC[p.id])}</p>`:''}
       <dl class="spec">
         <div><dt>${L('יחידות בקרטון','Units per carton')}</dt><dd>${u}</dd></div>
         <div><dt>${L('מחיר לקרטון, לפני מע״מ','Price per carton, before VAT')}</dt><dd>${cur(pr)}</dd></div>
@@ -1001,12 +890,12 @@ function draw(){
   watch();
 }
 function drawCart(){
-  const ids=Object.keys(cart), total=ids.reduce((s,i)=>s+price(P[i])*cart[i],0);
+  const ids=Object.keys(cart), total=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0);
   $('#cartN').textContent=ids.reduce((s,i)=>s+cart[i],0);
   $('#tot').textContent=cur(total);
   $('#send').disabled=!ids.length;
   $('#items').innerHTML=sent?`<p class="done">${t('ההזמנה התקבלה. דרישת תשלום מ-Sumit נשלחת אליכם במייל ובוואטסאפ, ואחרי התשלום תקבלו חשבונית.')}</p>`
-    :ids.length?ids.map(i=>`<div class="ci"><div class="ph"><img src="${PIMG(P[i].img)}" alt=""></div><div>${pname(P[i])}<small>${cart[i]} × ${cur(price(P[i]))}</small></div><button data-rm="${i}" aria-label="remove">✕</button></div>`).join('')
+    :ids.length?ids.map(i=>`<div class="ci"><div class="ph"><img src="${PIMG(PB[i].img)}" alt=""></div><div>${pname(PB[i])}<small>${cart[i]} × ${cur(price(PB[i]))}</small></div><button data-rm="${i}" aria-label="remove">✕</button></div>`).join('')
     :`<p style="color:var(--soft)">${t('הסל ריק.')}</p>`;
   drawCheckout();
 }
@@ -1019,11 +908,11 @@ let orders=[
  {id:1017,date:'21.09.2026',items:[[22,3],[18,2],[6,1]],pay:'paid',ship:'done'},
  {id:1002,date:'30.08.2026',items:[[5,2],[15,1]],pay:'paid',ship:'done'}
 ];
-const oTotal=o=>o.items.reduce((s,[i,q])=>s+P[i].price*(1-DISC)*q,0);
+const oTotal=o=>o.items.reduce((s,[i,q])=>s+PB[i].price*(1-DISC)*q,0);
 const oQty=o=>o.items.reduce((s,[,q])=>s+q,0);
 const SHIP={new:'בהכנה',sent:'נשלח',done:'נמסר'};
 const stage=o=>o.pay==='wait'?2:o.ship==='new'?3:o.ship==='sent'?4:5;
-const miniRows=o=>o.items.map(([i,q])=>`<div><div class="ph"><img src="${PIMG(P[i].img)}" alt=""></div><span>${pname(P[i])}</span><small>${q} × ${cur(P[i].price*(1-DISC))}</small></div>`).join('');
+const miniRows=o=>o.items.map(([i,q])=>`<div><div class="ph"><img src="${PIMG(PB[i].img)}" alt=""></div><span>${pname(PB[i])}</span><small>${q} × ${cur(PB[i].price*(1-DISC))}</small></div>`).join('');
 function drawAccount(){
   const last=orders.find(o=>o.pay==='paid')||orders[0];
   $('#lastOrder').innerHTML=miniRows(last);
@@ -1040,7 +929,7 @@ function drawOrders(){
     <div class="oact">${o.pay==='wait'?`<button class="btn solid" data-pay="${o.id}">${t('לתשלום ב-Sumit')}</button>`:`<button class="btn" data-inv="${o.id}">${t('חשבונית')}</button>`}<button class="btn" data-re="${o.id}">${t('הזמנה חוזרת')}</button></div><p class="omsg" id="msg${o.id}"></p></div></div></article>`}).join('')
     :`<p class="demo-note">${t('אין הזמנות בסינון הזה.')}</p>`;
 }
-function renderAll(){draw();drawCart();drawAccount();drawOrders();drawAdmin();drawProduct();$('#accLink').textContent=$('#accLink2').textContent=t(member?'האזור שלי':'כניסה')}
+function renderAll(){draw();drawCart();drawProduct()}
 
 /* ---------- admin: customer ranking (sample data) ---------- */
 const L=(he,en)=>lang==='en'?en:he;
@@ -1085,7 +974,7 @@ const DEMAND=[
 ];
 function detOf(c){const p=parts(c);return `<div><h3>${L(c.he,c.en)}</h3><span class="meta">${L(...TY[c.ty])} · ${L(...c.city)} · ${c.ord} ${L('הזמנות בשנה','orders a year')}</span></div>
    <div class="brk"><div><span>${L('היקף','Volume')}</span><i style="--w:${Math.round(p.v*100)}%"></i><span>${Math.round(p.v*100)}</span></div><div><span>${L('תדירות','Frequency')}</span><i style="--w:${Math.round(p.f*100)}%"></i><span>${Math.round(p.f*100)}</span></div><div><span>${L('עדכניות','Recency')}</span><i style="--w:${Math.round(p.r*100)}%"></i><span>${Math.round(p.r*100)}</span></div></div>
-   <div><small class="meta">${L('קונה הכי הרבה','Buys most')}</small><div class="tops">${c.top.map(i=>`<div class="ph"><img src="${PIMG(P[i].img)}" alt="${pname(P[i])}" title="${pname(P[i])}"></div>`).join('')}</div></div>
+   <div><small class="meta">${L('קונה הכי הרבה','Buys most')}</small><div class="tops">${c.top.map(i=>`<div class="ph"><img src="${PIMG(PB[i].img)}" alt="${pname(PB[i])}" title="${pname(PB[i])}"></div>`).join('')}</div></div>
    <div class="row2"><label>${L('דרגה','Level')}</label><select class="tierSel"><option value="">${L('אוטומטי','Automatic')} (${L(...TIERS[autoTier(c)])})</option>${TIERS.map((x,k)=>`<option value="${k}" ${c.over===k?'selected':''}>${L(...x)}</option>`).join('')}</select></div>
    <div class="offer"><small>${L('הצעה מוצעת','Suggested offer')}</small>${offer(c)}</div>
    <button class="btn" data-send="${c.i}" ${c.sent?'disabled':''}>${c.sent?L('ההצעה נשלחה','Offer sent'):L('שליחת ההצעה בוואטסאפ','Send the offer by WhatsApp')}</button>`}
@@ -1105,62 +994,54 @@ function drawAdmin(){
 }
 
 /* ---------- cart + checkout page ---------- */
-let placed=null, ckErr='';
+let placed=null, ckErr='', placing=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shipV=()=>(document.querySelector('#ckform [name=ship]:checked')||{}).value||'bs';
 const shipTxt=v=>v==='del'?L('משלוח לסטודיו','Delivery to the studio'):v==='sh'?L('איסוף מבית שמש','Pickup in Beit Shemesh'):L('איסוף מבאר שבע','Pickup in Be’er Sheva');
 const ctn=n=>`${n} ${L(n===1?'קרטון':'קרטונים',n===1?'carton':'cartons')}`;
 function drawCheckout(){
   const ids=Object.keys(cart), n=ids.reduce((s,i)=>s+cart[i],0), units=ids.reduce((s,i)=>s+cart[i]*UNITS[i],0);
-  const full=ids.reduce((s,i)=>s+P[i].price*cart[i],0), total=ids.reduce((s,i)=>s+price(P[i])*cart[i],0), ship=shipV();
+  const full=ids.reduce((s,i)=>s+PB[i].price*cart[i],0), total=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0), ship=shipV();
   $('#ckMain').hidden=!!placed||!ids.length; $('#ckDone').hidden=!placed;
   $('#ckHead').innerHTML=placed?'':`<span class="catl">${L('סל ותשלום','Cart and checkout')}</span><h1>${L('הסל <span class="script">שלכם</span>','Your <span class="script">cart</span>')}</h1>`
     +(ids.length?'':`<p>${L('הסל עדיין ריק. בחרו כלים מהקטלוג והם יחכו לכם כאן.','Your cart is still empty. Pick pieces from the catalogue and they will wait for you here.')}</p><a class="btn solid" href="#shop">${L('לקטלוג','To the catalogue')}</a>`);
-  if(placed){const o=placed, steps=[L('ההזמנה התקבלה','Order received'),L('דרישת תשלום נשלחה מ-Sumit','Payment request sent from Sumit'),L('התשלום התקבל','Payment received'),L('יצא למשלוח','Out for delivery'),L('נמסר','Delivered')], st=o.paid?3:2;
-    const to=`<span dir="ltr">${esc(o.phone)}</span>`+(o.email?` ${L('ולמייל','and by email to')} <span dir="ltr">${esc(o.email)}</span>`:'');
+  if(placed){const o=placed, steps=[L('ההזמנה התקבלה','Order received'),L('נחזור אליכם לאישור ולתיאום אספקה','We contact you to confirm and arrange delivery'),L('שולחים דרישת תשלום, ומשלמים','You receive a payment request and pay'),L('מקבלים קבלה','You receive a receipt'),L('איסוף או משלוח','Pickup or delivery')];
+    const to=`<span dir="ltr">${esc(o.phone)}</span>`+(o.email?` ${L('ובמייל','and by email to')} <span dir="ltr">${esc(o.email)}</span>`:'');
     $('#ckDone').innerHTML=`<section class="pgrid"><div class="pinfo"><span class="catl">${L('הזמנה','Order')} #${o.id}</span>
       <h1>${L('ההזמנה <span class="script">התקבלה</span>','Order <span class="script">received</span>')}</h1>
-      <p>${L('דרישת תשלום על סך','A payment request for')} ${cur(o.total)} ${L('כולל מע״מ','incl. VAT')} ${L('נשלחת בוואטסאפ למספר','is sent by WhatsApp to')} ${to}. ${L('אחרי התשלום תקבלו חשבונית, ונתחיל להכין את ההזמנה.','Once you pay you get an invoice and we start preparing your order.')}</p>
-      <ol class="steps">${steps.map((x,k)=>`<li class="${k<st?'ok':''}">${x}</li>`).join('')}</ol>
-      <div class="oact">${member?`<a class="btn solid" href="#orders">${L('למעקב אחרי ההזמנה','Track the order')}</a>`:''}<a class="btn" href="#shop">${L('חזרה לקטלוג','Back to the catalogue')}</a></div></div>
-      <div class="paycard"><span class="pill ship">${L('הדמיה של דרישת התשלום','Preview of the payment request')}</span>
-      <small>Sumit · ${L('דרישת תשלום','Payment request')}</small><b>${cur(o.total)}</b>
-      <dl class="spec"><div><dt>${L('הזמנה','Order')}</dt><dd>#${o.id} · ${ctn(o.n)}</dd></div><div><dt>${L('אספקה','Fulfilment')}</dt><dd>${shipTxt(o.ship)}</dd></div><div><dt>${L('אפשר לשלם ב','Ways to pay')}</dt><dd>${L('העברה בנקאית · ביט · פייבוקס · כרטיס אשראי','Bank transfer · Bit · PayBox · Card')}</dd></div></dl>
-      ${o.paid?`<p class="done">${L('התשלום התקבל. החשבונית נשלחת אליכם במייל.','Payment received. The invoice is on its way to your email.')}</p>`:`<button class="btn solid" data-ckpay>${L('לתשלום','Pay now')}</button>`}
-      <small>${L('בהדגמה אין חיוב. באתר האמיתי הכפתור פותח את עמוד התשלום של Sumit.','Nothing is charged in this demo. On the real site the button opens the Sumit payment page.')}</small></div></section>`;
+      <p>${L('תודה! נחזור אליכם בוואטסאפ או בטלפון למספר','Thank you! We will get back to you on WhatsApp or by phone at')} ${to}${L(' כדי לאשר את ההזמנה ולתאם אספקה. אחר כך נשלח דרישת תשלום עם הסכום הסופי, ואחרי התשלום תקבלו קבלה.',' to confirm the order and arrange delivery. Then we send a payment request with the final amount, and a receipt once you have paid.')}</p>
+      <ol class="steps">${steps.map((x,k)=>`<li class="${k<1?'ok':''}">${x}</li>`).join('')}</ol>
+      <div class="oact"><a class="btn" href="#shop">${L('חזרה לקטלוג','Back to the catalogue')}</a></div></div>
+      <div class="paycard"><span class="pill ship">${L('סיכום ההזמנה','Order summary')}</span>
+      <small>${L('סה״כ כולל מע״מ, לפני עלות משלוח','Total incl. VAT, before any delivery cost')}</small><b>${cur(o.total)}</b>
+      <dl class="spec"><div><dt>${L('הזמנה','Order')}</dt><dd>#${o.id} · ${ctn(o.n)}</dd></div><div><dt>${L('אספקה','Fulfilment')}</dt><dd>${shipTxt(o.ship)}</dd></div><div><dt>${L('אפשר לשלם ב','Ways to pay')}</dt><dd>${L('העברה בנקאית · ביט · פייבוקס · כרטיס אשראי','Bank transfer · Bit · PayBox · Card')}</dd></div></dl></div></section>`;
     return}
   if(!ids.length)return;
   if(member&&!$('#ck-studio').value)$('#ck-studio').value=L('סטודיו לדוגמה','Sample Studio');
-  $('#ckItems').innerHTML=ids.map(i=>`<div class="cki"><a class="ph" href="#p-${i}"><img src="${PIMG(P[i].img)}" alt=""></a>
-    <div class="nm">${pname(P[i])}<small>${cur(price(P[i]))} ${L('לקרטון','per carton')} · ${UNITS[i]} ${L('יח׳ בקרטון','per carton')}</small></div>
+  $('#ckItems').innerHTML=ids.map(i=>`<div class="cki"><a class="ph" href="#p-${i}"><img src="${PIMG(PB[i].img)}" alt=""></a>
+    <div class="nm">${pname(PB[i])}<small>${cur(price(PB[i]))} ${L('לקרטון','per carton')} · ${UNITS[i]} ${L('יח׳ בקרטון','per carton')}</small></div>
     <div class="qty"><button data-cq="${i}:-1" aria-label="${L('פחות','Less')}">−</button><span>${cart[i]}</span><button data-cq="${i}:1" aria-label="${L('עוד','More')}">+</button></div>
-    <span class="tt">${cur(price(P[i])*cart[i])}</span><button class="rm" data-rm="${i}" aria-label="${L('הסרה מהסל','Remove from cart')}">✕</button></div>`).join('');
+    <span class="tt">${cur(price(PB[i])*cart[i])}</span><button class="rm" data-rm="${i}" aria-label="${L('הסרה מהסל','Remove from cart')}">✕</button></div>`).join('');
   $('#ckSum').innerHTML=`<h2>${L('סיכום הזמנה','Order summary')}</h2>
     <dl class="spec"><div><dt>${ctn(n)} · ${units} ${L('יחידות','units')}</dt><dd>${cur(full)}</dd></div>
     <div><dt>${L('מע״מ 18%','VAT 18%')}</dt><dd>${cur(vat(total))}</dd></div>
     <div><dt>${L('אספקה','Fulfilment')}</dt><dd>${ship==='del'?L('משלוח, העלות תתואם איתכם','Delivery, cost agreed with you'):shipTxt(ship)+' · '+L('ללא עלות','no charge')}</dd></div>
     <div class="tot"><dt>${L('סה״כ כולל מע״מ','Total incl. VAT')}</dt><dd>${cur(total+vat(total))}</dd></div></dl>
     ${ship==='del'?`<small>${L('עלות המשלוח והמע״מ עליה יתווספו בדרישת התשלום.','The delivery cost and its VAT are added on the payment request.')}</small>`:''}
-    <ol class="steps"><li>${L('שולחים את ההזמנה מכאן.','You send the order from here.')}</li><li>${L('מקבלים דרישת תשלום עם הסכום הסופי, בוואטסאפ ובמייל.','You get a payment request with the final amount, by WhatsApp and email.')}</li><li>${L('משלמים בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי, ומקבלים חשבונית.','You pay by bank transfer, Bit or PayBox, or by card, and receive an invoice.')}</li></ol>
-    <button class="btn solid" data-place>${L('שליחת הזמנה','Place order')}</button>
+    <ol class="steps"><li>${L('שולחים את ההזמנה מכאן.','You send the order from here.')}</li><li>${L('חוזרים אליכם בוואטסאפ או בטלפון, לאישור ההזמנה ולתיאום האספקה.','We get back to you on WhatsApp or by phone to confirm the order and arrange delivery.')}</li><li>${L('שולחים דרישת תשלום עם הסכום הסופי. משלמים בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי, ומקבלים קבלה.','We send a payment request with the final amount. You pay by bank transfer, Bit or PayBox, or by card, and receive a receipt.')}</li></ol>
+    <button class="btn solid" data-place ${placing?'disabled':''}>${placing?L('שולחים...','Sending...'):L('שליחת הזמנה','Place order')}</button>
     <p class="cmsg err" role="alert">${ckErr}</p>
-    <small>${L('המחירים באתר לפני מע״מ. לא מזינים פרטי תשלום באתר. בהדגמה לא נשלחת הזמנה אמיתית ואין חיוב.','Prices on the site are before VAT. No payment details are entered on the site. In this demo no real order is sent and nothing is charged.')}</small>`;
+    <small>${L('המחירים באתר לפני מע״מ. לא מזינים פרטי תשלום באתר.','Prices on the site are before VAT. No payment details are entered on the site.')}</small>`;
 }
 
 /* ---------- routing ---------- */
 function route(){
-  const h=location.hash.slice(1), mem=h==='account'||h==='orders', adm=h==='admin', pm=/^p-(\d+)$/.exec(h), prod=!!(pm&&P[+pm[1]]);
+  const h=location.hash.slice(1), pm=/^p-(\d+)$/.exec(h), prod=!!(pm&&PB[+pm[1]]);
   const ck=h==='checkout', pg=h==='about'||h==='contact'||h==='faq'||ck;
-  $('#v-home').hidden=mem||adm||prod||pg; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-member').hidden=!mem; $('#v-admin').hidden=!adm; $('#v-product').hidden=!prod;
+  $('#v-home').hidden=prod||pg; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-product').hidden=!prod;
   if(pg){scrollTo(0,0);watch();return}
   if(prod){curP=+pm[1];pq=1;gi=0;drawProduct();scrollTo(0,0);return}
-  if(adm){scrollTo(0,0);watch();return}
-  if(mem){
-    $('#login').hidden=member; $('#memberBody').hidden=!member;
-    $('#pane-account').hidden=h!=='account'; $('#pane-orders').hidden=h!=='orders';
-    document.querySelectorAll('.subnav a').forEach(a=>a.dataset.sub===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    scrollTo(0,0);
-  }else{const el=h&&document.getElementById(h); if(el&&h!=='home')el.scrollIntoView(); else if(h==='home')scrollTo(0,0)}
+  const el=h&&document.getElementById(h); if(el&&h!=='home')el.scrollIntoView(); else if(h==='home')scrollTo(0,0);
   watch();
 }
 addEventListener('hashchange',route);
@@ -1177,13 +1058,16 @@ document.addEventListener('click',e=>{
   else if(b=e.target.closest('[data-rm]')){delete cart[b.dataset.rm];drawCart()}
   else if(b=e.target.closest('[data-cq]')){const [i,d]=b.dataset.cq.split(':');cart[i]=Math.max(1,cart[i]+ +d);drawCart()}
   else if(b=e.target.closest('[data-place]')){
+    if(placing)return;
     const v=id=>$('#'+id).value.trim(), ship=shipV(), ids=Object.keys(cart);
     ckErr=!v('ck-name')||!v('ck-phone')?L('חסרים שם וטלפון.','Please add a name and a phone number.'):ship==='del'&&!v('ck-addr')?L('חסרה כתובת למשלוח.','Please add a delivery address.'):'';
-    if(!ckErr&&ids.length){const id=Math.max(...orders.map(o=>o.id))+1;
-      placed={id,total:(x=>x+vat(x))(ids.reduce((s,i)=>s+price(P[i])*cart[i],0)),n:ids.reduce((s,i)=>s+cart[i],0),phone:v('ck-phone'),email:v('ck-email'),ship,paid:false};
-      if(member){orders.unshift({id,date:'14.11.2026',items:ids.map(i=>[+i,cart[i]]),pay:'wait',ship:'new'});openId=id;ordF='all';drawOrders()}
-      cart={};drawCart();scrollTo(0,0)}
-    else drawCheckout()}
+    if(ckErr||!ids.length){drawCheckout();return}
+    const sub=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0), n=ids.reduce((s,i)=>s+cart[i],0), phone=v('ck-phone'), email=v('ck-email');
+    placing=true; drawCheckout();
+    sbPlaceOrder({p_name:v('ck-name'),p_studio:v('ck-studio')||null,p_phone:phone,p_email:email||null,p_ship:ship,p_address:ship==='del'?v('ck-addr'):null,p_note:v('ck-note')||null,
+      p_items:ids.map(i=>({product_id:+i,cartons:cart[i]}))})
+      .then(id=>{placed={id,total:sub+vat(sub),n,phone,email,ship};cart={};ckErr='';placing=false;drawCart();scrollTo(0,0)})
+      .catch(()=>{ckErr=L('לא הצלחנו לשלוח את ההזמנה. נסו שוב, או כתבו לנו בוואטסאפ.','We could not send the order. Please try again, or message us on WhatsApp.');placing=false;drawCheckout()})}
   else if(b=e.target.closest('[data-ckpay]')){placed.paid=true;const o=orders.find(o=>o.id===placed.id);if(o&&member){o.pay='paid';drawOrders();drawAccount()}drawCheckout()}
   else if(b=e.target.closest('[data-of]')){ordF=b.dataset.of;drawOrders()}
   else if(b=e.target.closest('[data-oid]')){const id=+b.dataset.oid;openId=openId===id?null:id;drawOrders()}
@@ -1191,7 +1075,7 @@ document.addEventListener('click',e=>{
   else if(b=e.target.closest('[data-inv]')){$('#msg'+b.dataset.inv).textContent=t('בהדגמה אין מסמך אמיתי להורדה.')}
   else if(b=e.target.closest('[data-re]')){const o=orders.find(o=>o.id==b.dataset.re);sent=false;placed=null;o.items.forEach(([i,q])=>cart[i]=(cart[i]||0)+q);drawCart();openCart(true)}
   else if(b=e.target.closest('[data-copy]')){const v=b.dataset.copy,done=()=>{b.textContent=t('הועתק');setTimeout(()=>b.textContent=t('העתקה'),1400)};try{navigator.clipboard.writeText(v).then(done,()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})}catch(x){}}
-  else if(b=e.target.closest('[data-shot]')){gi=+b.dataset.shot;const m=$('#mainShot');m.style.opacity=0;setTimeout(()=>{m.src=shots(P[curP])[gi];m.style.opacity=1},180);document.querySelectorAll('[data-shot]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(b=e.target.closest('[data-shot]')){gi=+b.dataset.shot;const m=$('#mainShot');m.style.opacity=0;setTimeout(()=>{m.src=shots(PB[curP])[gi];m.style.opacity=1},180);document.querySelectorAll('[data-shot]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(b=e.target.closest('[data-pq]')){pq=Math.max(1,pq+ +b.dataset.pq);drawProduct()}
   else if(b=e.target.closest('[data-addq]')){sent=false;placed=null;cart[curP]=(cart[curP]||0)+pq;drawCart();openCart(true)}
   else if(b=e.target.closest('[data-af]')){admF=b.dataset.af;drawAdmin()}
@@ -1204,15 +1088,22 @@ document.addEventListener('click',e=>{
 $('#cartBtn').onclick=()=>openCart(true);
 $('#closeCart').onclick=$('#veil').onclick=()=>openCart(false);
 $('#send').onclick=()=>{openCart(false);location.hash='checkout'};
-$('#demoLogin').onclick=()=>{member=true;renderAll();applyStatic();route()};
-$('#logout').onclick=()=>{member=false;renderAll();applyStatic();location.hash='home'};
 document.addEventListener('input',e=>{const m={wv:'v',wf:'f',wr:'r'}[e.target.id];if(m){W[m]=+e.target.value;drawAdmin()}});
 document.addEventListener('change',e=>{if(e.target.name==='ship'){$('#ckAddrL').hidden=e.target.value!=='del';drawCheckout()}
   if(e.target.matches('.tierSel')){CUST[sel].over=e.target.value===''?null:+e.target.value;drawAdmin()}});
-$('#cform').addEventListener('submit',e=>{e.preventDefault();const m=$('#cmsg'),ok=$('#cf-name').value.trim()&&$('#cf-phone').value.trim();m.classList.toggle('err',!ok);m.textContent=t(ok?'בהדגמה ההודעה לא נשלחת. באתר האמיתי היא תגיע אלינו ונחזור אליכם.':'חסרים שם וטלפון.')});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const m=$('#cmsg'),btn=e.target.querySelector('button[type=submit]'),name=$('#cf-name').value.trim(),phone=$('#cf-phone').value.trim();
+  if(!name||!phone){m.classList.add('err');m.textContent=L('חסרים שם וטלפון.','Please add a name and a phone number.');return}
+  btn.disabled=true;m.classList.remove('err');m.textContent=L('שולחים...','Sending...');
+  sbContact({name,studio:$('#cf-studio').value.trim()||null,phone,topic:$('#cf-topic').value,message:$('#cf-msg').value.trim()||null})
+    .then(()=>{m.classList.remove('err');m.textContent=L('ההודעה נשלחה, נחזור אליכם בהקדם.','Message sent. We will get back to you soon.');e.target.reset()})
+    .catch(()=>{m.classList.add('err');m.textContent=L('לא הצלחנו לשלוח. נסו שוב או כתבו לנו בוואטסאפ.','We could not send it. Please try again or message us on WhatsApp.')})
+    .finally(()=>{btn.disabled=false})});
 $('#langBtn').onclick=()=>setLang(lang==='he'?'en':'he');
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);menu(false)}});
 renderAll(); route();
+$('#grid').innerHTML=`<p class="demo-note">${L('טוענים את הקטלוג...','Loading the catalogue...')}</p>`;
+loadProducts().then(()=>{$('#statModels').textContent=P.length;renderAll();route()})
+  .catch(()=>{$('#grid').innerHTML=`<p class="demo-note">${L('לא הצלחנו לטעון את הקטלוג. נסו לרענן את הדף.','We could not load the catalogue. Please refresh the page.')}</p>`});
 </script>
 </body>
 </html>
