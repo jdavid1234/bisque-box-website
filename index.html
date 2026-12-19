@@ -54,6 +54,7 @@ h1,h2{font-weight:300;line-height:1.2}
 .p:hover img{transform:scale(1.5)}
 .p h3{font-weight:400;font-size:15px;letter-spacing:.04em;margin-top:14px}
 .p .pr{font-size:14px;color:var(--soft);margin:2px 0 12px}
+.p .sku{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--soft);opacity:.8;margin-top:3px;}
 .p button{width:100%;padding:9px;border:1px solid var(--tan);font-size:13px;font-weight:400;letter-spacing:.1em;transition:background .3s,color .3s,border-color .3s}
 .p button:hover,.p button.ok{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -542,7 +543,7 @@ html{overflow-x:clip}
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.remove('js')},3400)</script>
 <header class="top">
   <a class="logo" href="#home">Bisque<span>BOX</span></a>
-  <nav id="mainNav"><a href="#shop" data-cat="כלים שימושיים">כלים שימושיים</a><a href="#shop" data-cat="יודאיקה">יודאיקה</a><a href="#shop" data-cat="כלים לילדים">כלים לילדים</a><a href="#about">אודות</a><a href="#contact">צור קשר</a><a href="#faq" class="m-only">שאלות ותשובות</a></nav>
+  <nav id="mainNav"><a href="#shop" data-cat="כלים שימושיים">כלים שימושיים</a><a href="#shop" data-cat="יודאיקה">יודאיקה</a><a href="#shop" data-cat="כלים לילדים">כלים לילדים</a><a href="#shop" data-cat="כלים לשריפה גבוהה">כלים לשריפה גבוהה</a><a href="#about">אודות</a><a href="#contact">צור קשר</a><a href="#faq" class="m-only">שאלות ותשובות</a></nav>
   <div class="acts"><button id="langBtn" aria-label="Switch language">EN</button><button id="cartBtn">סל (<span id="cartN">0</span>)</button><button id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><i></i><i></i><i></i></button></div>
 </header>
 
@@ -741,7 +742,8 @@ html{overflow-x:clip}
 <script src="data.js"></script>
 <script>
 const NOCLEAN=[];
-const PIMG=id=>{if(!id)return 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';const f=id.replace('~','_');return (NOCLEAN.some(k=>id.includes(k))?'media/products/':'media/clean_jpg/')+f};
+const PHOTO_SOON=()=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#efe5d3"/><path d="M172 112h56v20c0 10 26 22 26 62 0 44-20 70-54 70s-54-26-54-70c0-40 26-52 26-62z" fill="#fdf9ef" stroke="#c4a888" stroke-width="3"/><ellipse cx="200" cy="112" rx="30" ry="7" fill="#e6d8c0" stroke="#c4a888" stroke-width="3"/><text x="200" y="298" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#a3835f">${lang==='en'?'Photo coming soon':'תמונה בקרוב'}</text></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+const PIMG=id=>{if(!id)return PHOTO_SOON();const f=id.replace('~','_');return (NOCLEAN.some(k=>id.includes(k))?'media/products/':'media/clean_jpg/')+f};
 const $=s=>document.querySelector(s);
 const ROOT=document.getElementById('root')||document.documentElement;
 const DISC=0, VAT=.18, vat=x=>Math.round(x*VAT);
@@ -750,7 +752,7 @@ let lang='he', cat='הכל', cart={}, sent=false, member=false, ordF='all', open
 /* ---------- language ---------- */
 const NAMES_EN=['Oval tray','Napkin holder','Rectangular tray','Tealight holder','Tissue box','Rainbow money box','Large mezuzah','Heart tile','Round tile','Round box','Square box','Heart box','Gift box','Star oil burner with spoon','Washing cup','Monster truck money box','Plain oil burner with spoon','Tzedakah box','Small mezuzah','Hamsa','Fighter jet','Cat','Hanukkah menorah','Square tile 15×15'];
 const EN={
- 'כלים שימושיים':'Functional ware','יודאיקה':'Judaica','כלים לילדים':'Kids','לקוחות קבועים':'Regular customers','כניסה':'Sign in','האזור שלי':'My account','סל (':'Cart (',
+ 'כלים שימושיים':'Functional ware','יודאיקה':'Judaica','כלים לילדים':'Kids','כלים לשריפה גבוהה':'High-fire ware','לקוחות קבועים':'Regular customers','כניסה':'Sign in','האזור שלי':'My account','סל (':'Cart (',
  'ביסק בקרטונים':'Bisque by the carton','לסטודיו שלכם':'for your studio','כלי קרמיקה לבנים, מוכנים לצביעה, לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. בוחרים דגמים, מזמינים בקרטון, והמדף מלא לפני שהשולחנות מתמלאים.':'White ceramic pieces, ready to paint, for paint-your-own-pottery studios, workshops and classes. Pick your shapes, order by the carton, and the shelf is full before the tables are.','נמכר בקרטונים שלמים, לסטודיואים ולעסקים. לפני חגים הדגמים המבוקשים נגמרים מהר, כדאי להזמין מוקדם.':'Sold in full cartons, to studios and businesses. Before the holidays the popular shapes sell out fast, so order early.','יש לכם רעיון':'Have an idea','לדגם חדש?':'for a new shape?','ספרו לנו מה חסר לכם על המדף. לא כל רעיון הופך לדגם, אבל כמה מהדגמים בקטלוג, כמו מחזיק המפיות, התחילו מבקשה של סטודיו.':'Tell us what is missing on your shelf. Not every idea becomes a shape, but some of the shapes in the catalogue, like the napkin holder, started as a studio’s request.','לספר לנו על רעיון':'Tell us your idea','הבאים בתור':'Coming next','מגיעות בסוף השנה':'arriving at the end of the year',
  'הלקוחות שלכם ישבו שעתיים, ציירו בסבלנות, והשאירו אצלכם כלי שהן מחכות לו. ביסק טוב הוא ההבדל בין חיוך באיסוף לבין שיחת התנצלות. בעלות סטודיו מספרות שעל הכלים שלנו הצבע נתפס היטב ולא מתקלף בשריפה.':'Your customers sat for two hours, painted patiently, and left you a piece they can’t wait to get back. Good bisque is the difference between a smile at pickup and an apology call. Studio owners tell us the paint takes well on our pieces and doesn’t peel in firing.',
  'לבחור כלים לסטודיו':'Choose pieces for your studio',
@@ -855,7 +857,7 @@ let curP=null, pq=1, gi=0;
 const GAL={1:'fa46850db03a46ad9ab9bda11ed2b08c',4:'cca07384299a429cb265be6ce02d06f3',5:'264b7a036715424d8c71270165f7a970',6:'091d55829dcb4845b0a1dc5350c9d2d0',9:'a55016201b094e159deb74c7c4023b0e',10:'16fecb2a8b9046ccadf4586895d5a6bb',11:'ace15119ab6243258fad9a71163ab24c',14:'5cc38e9938e141e69614f644f89a1894',17:'8788a34e663d414f9fe1f6595e96e801',18:'c3733710e09a4db8a62fe7427bff38be'};
 const shots=p=>[PIMG(p.img)].concat(GAL[p.id]?['media/extra/ad3059_'+GAL[p.id]+'_mv2.jpg']:[]);
 const unitsTxt=p=>`${UNITS[p.id]} ${L('יח׳ בקרטון','per carton')}`;
-const card=(p,i)=>`<article class="p rv" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}"></div><h3>${pname(p)}</h3></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}">${t('הוספה לסל')}</button></article>`;
+const card=(p,i)=>`<article class="p rv" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}"></div><h3>${pname(p)}</h3><div><span class="sku" dir="ltr">${p.sku}</span></div></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}">${t('הוספה לסל')}</button></article>`;
 function drawProduct(){
   if(curP===null)return; const p=PB[curP], u=UNITS[p.id], pr=price(p), sh=shots(p);
   const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
@@ -884,7 +886,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
 const price=p=>member?p.price*(1-DISC):p.price;
 function draw(){
-  $('#cats').innerHTML=['הכל',U,J,K].map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${t(c)}</button>`).join('');
+  $('#cats').innerHTML=['הכל',...catList()].map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${t(c)}</button>`).join('');
   const list=P.filter(p=>cat==='הכל'||p.cat===cat);
   $('#grid').innerHTML=list.map(card).join('');
   watch();
