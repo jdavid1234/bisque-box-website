@@ -54,6 +54,28 @@ h1,h2{font-weight:300;line-height:1.2}
 .p:hover img{transform:scale(1.5)}
 .p h3{font-weight:400;font-size:15px;letter-spacing:.04em;margin-top:14px}
 .p .pr{font-size:14px;color:var(--soft);margin:2px 0 12px}
+.home-shop{text-align:center}
+.home-shop .shop-sub{color:var(--soft);margin:12px 0 28px}
+.catalog{display:grid;grid-template-columns:230px 1fr;gap:clamp(28px,4vw,64px);padding:clamp(34px,5vw,64px) var(--g) clamp(50px,8vw,110px);max-width:1320px;margin:0 auto;align-items:start}
+.side{position:sticky;top:96px}
+.side h2{font-size:14px;letter-spacing:.16em;font-weight:400;color:var(--soft);margin:0 0 14px}
+#sideCats{display:grid;border-top:1px solid var(--line)}
+#sideCats a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);font-size:17px;color:var(--soft);transition:color .25s}
+#sideCats a:hover{color:var(--ink)}
+#sideCats a[aria-current=true]{color:var(--ink);font-weight:500;padding-inline-start:12px;border-inline-start:2px solid var(--ink)}
+.chead h1{font-size:clamp(30px,3.4vw,46px);font-weight:300;letter-spacing:.02em;margin:0 0 6px}
+.chead p{color:var(--soft);margin:0 0 28px;min-height:1px}
+.catalog .grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.catalog .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+  .catalog{grid-template-columns:1fr;gap:14px}.side{position:static}.side h2{display:none}
+  #sideCats{display:flex;gap:10px;overflow-x:auto;border:0;padding-bottom:6px;scrollbar-width:none}
+  #sideCats a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:15px}
+  #sideCats a[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);padding-inline-start:18px;border-inline-start-width:1px}
+}
+.stag.sale{inset-inline-start:auto;inset-inline-end:10px;background:oklch(0.58 0.09 50);color:#fff;border-color:transparent}
+.pr s,.spec s{opacity:.55;margin-inline-end:6px;font-size:.92em}
+.hint{display:block;font-size:13px;color:var(--soft);margin:-8px 0 18px;line-height:1.5}
 .p .ph{position:relative}
 .stag{position:absolute;top:10px;inset-inline-start:10px;background:var(--paper);color:var(--ink);font-size:12px;letter-spacing:.06em;padding:4px 12px;border-radius:99px;border:1px solid var(--line)}
 .stag.so{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -549,7 +571,7 @@ html{overflow-x:clip}
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.remove('js')},3400)</script>
 <header class="top">
   <a class="logo" href="#home">Bisque<span>BOX</span></a>
-  <nav id="mainNav"><a href="#shop" data-cat="כלים שימושיים">כלים שימושיים</a><a href="#shop" data-cat="יודאיקה">יודאיקה</a><a href="#shop" data-cat="כלים לילדים">כלים לילדים</a><a href="#shop" data-cat="כלים לשריפה גבוהה">כלים לשריפה גבוהה</a><a href="#about">אודות</a><a href="#contact">צור קשר</a><a href="#faq" class="m-only">שאלות ותשובות</a></nav>
+  <nav id="mainNav"><a href="#home">ראשי</a><a href="#catalog">קטלוג מוצרים</a><a href="#about">אודות</a><a href="#contact">צור קשר</a></nav>
   <div class="acts"><button id="langBtn" aria-label="Switch language">EN</button><button id="cartBtn">סל (<span id="cartN">0</span>)</button><button id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><i></i><i></i><i></i></button></div>
 </header>
 
@@ -559,7 +581,7 @@ html{overflow-x:clip}
   <div class="txt">
     <h1><span>ביסק בקרטונים</span><br><span class="script">לסטודיו שלכם</span></h1>
     <p>כלי קרמיקה לבנים, מוכנים לצביעה, לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. בוחרים דגמים, מזמינים בקרטון, והמדף מלא לפני שהשולחנות מתמלאים.</p>
-    <a class="btn solid" href="#shop">לבחור כלים לסטודיו</a>
+    <a class="btn solid" href="#catalog">לבחור כלים לסטודיו</a>
     <small class="note">נמכר בקרטונים שלמים, לסטודיואים ולעסקים. לפני חגים הדגמים המבוקשים נגמרים מהר, כדאי להזמין מוקדם.</small>
   </div>
 </section>
@@ -570,10 +592,10 @@ html{overflow-x:clip}
   </svg>
 </div>
 
-<section class="shop" id="shop">
+<section class="shop home-shop" id="shop">
   <h2>מה חסר לכם על המדף?</h2>
-  <div class="cats" id="cats"></div>
-  <div class="grid" id="grid"></div>
+  <p class="shop-sub">כל הדגמים, המחירים והזמינות, במקום אחד.</p>
+  <a class="btn solid" href="#catalog">לקטלוג המלא</a>
 </section>
 
 <section class="new" id="new">
@@ -592,7 +614,7 @@ html{overflow-x:clip}
   <div class="txt rv">
     <h2>כלי לבן אחד,<br><span class="script">ושעתיים של שקט</span></h2>
     <p>בשביל זה הלקוחות שלכם באות: לשבת, לצייר, ולצאת עם משהו שהן עשו בעצמן. אנחנו דואגים שהכלי יגיע חלק, נקי ומוכן לצבע. אתם דואגים לאווירה.</p>
-    <a class="btn" href="#shop">לבחור כלים</a>
+    <a class="btn" href="#catalog">לבחור כלים</a>
   </div>
   <div class="ph"><img loading="lazy" src="media/p1.webp" alt="קערת ביסק לבנה, חציה מצויר בעלים כחולים, לידה פלטה ומכחולים"></div>
 </section>
@@ -615,13 +637,20 @@ html{overflow-x:clip}
 </div>
 
 
+<div id="v-catalog" class="view" hidden>
+  <section class="catalog">
+    <aside class="side"><h2>קטלוג מוצרים</h2><nav id="sideCats" aria-label="קטגוריות"></nav></aside>
+    <div class="cmain"><div class="chead"><h1 id="catTitle"></h1><p id="catNote"></p></div><div class="grid" id="grid"></div></div>
+  </section>
+</div>
+
 <div id="v-about" class="view page" hidden>
   <section class="pgrid">
     <div class="pinfo">
       <span class="catl">אודות</span>
       <h1>ביסק זה כל מה <span class="script">שאנחנו עושים</span></h1>
       <p>קופסת הביסק מספקת כלי ביסק לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. הכלים מגיעים לבנים, חלקים ומוכנים לצבע, כדי שתוכלו להתרכז במה שקורה סביב השולחן.</p>
-      <div class="buy"><a class="btn solid" href="#shop">לקטלוג</a><a class="btn" href="#contact">דברו איתנו</a></div>
+      <div class="buy"><a class="btn solid" href="#catalog">לקטלוג</a><a class="btn" href="#contact">דברו איתנו</a></div>
     </div>
     <div class="pimg"><img src="media/p2.webp" alt="ידיים מציירות במכחול על ספל ביסק לבן"></div>
   </section>
@@ -672,7 +701,8 @@ html{overflow-x:clip}
       <form class="cform" id="ckform" novalidate>
         <h2>הפרטים שלכם</h2>
         <label for="ck-name">שם<input id="ck-name" name="name" autocomplete="name" required></label>
-        <label for="ck-studio">שם הסטודיו או העסק<input id="ck-studio" name="studio" autocomplete="organization"></label>
+        <label for="ck-studio">שם הסטודיו או העסק, כפי שיופיע בחשבונית המס<input id="ck-studio" name="studio" autocomplete="organization"></label>
+        <small class="hint">השם שיירשם בחשבונית המס. כדאי לרשום אותו בדיוק כפי שהוא רשום אצלכם.</small>
         <label for="ck-phone">טלפון<input id="ck-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required></label>
         <label for="ck-email">מייל לחשבונית<input id="ck-email" name="email" type="email" autocomplete="email" dir="ltr"></label>
         <fieldset class="ckship">
@@ -723,7 +753,7 @@ html{overflow-x:clip}
     </div>
     <div class="fgroup">
       <h2>איסוף ומשלוח</h2>
-      <details name="faq"><summary>איך מקבלים את ההזמנה?</summary><p>אוספים מבאר שבע או מבית שמש, או מקבלים משלוח לסטודיו. את עלות המשלוח מתאמים איתכם לפי היעד וגודל ההזמנה.</p></details>
+      <details name="faq"><summary>איך מקבלים את ההזמנה?</summary><p>אוספים מבאר שבע או מבית שמש ללא עלות, או מקבלים משלוח לסטודיו בעלות קבועה שמופיעה בסיכום ההזמנה, לפני מע״מ.</p></details>
       <details name="faq"><summary>תוך כמה זמן ההזמנה מוכנה?</summary><p>הזמנות גדולות אנחנו משתדלים להכין תוך ימים ספורים. לפני חגים הדגמים המבוקשים נגמרים מהר, אז כדאי להזמין מוקדם.</p></details>
       <details name="faq"><summary>מה קורה אם כלי הגיע שבור?</summary><p>קורה לפעמים שכלי או שניים נשברים בדרך. ספרו לנו. אם עוד לא שילמתם, נוריד את היחידות האלה מדרישת התשלום. אם כבר שילמתם, הסכום יקוזז מההזמנה הבאה.</p></details>
     </div>
@@ -752,8 +782,8 @@ const PHOTO_SOON=()=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox
 const PIMG=id=>{if(!id)return PHOTO_SOON();const f=id.replace('~','_');return (NOCLEAN.some(k=>id.includes(k))?'media/products/':'media/clean_jpg/')+f};
 const $=s=>document.querySelector(s);
 const ROOT=document.getElementById('root')||document.documentElement;
-const DISC=0, VAT=.18, vat=x=>Math.round(x*VAT);
-let lang='he', cat='הכל', cart={}, sent=false, member=false, ordF='all', openId=null;
+const DISC=0, vat=x=>Math.round(x*SETTINGS.vat_rate*100)/100, vatPct=()=>Math.round(SETTINGS.vat_rate*1000)/10;
+let lang='he', cat='הכל', catKey='all', lastCat='catalog', loaded=false, loadFailed=false, cart={}, sent=false, member=false, ordF='all', openId=null;
 
 /* ---------- language ---------- */
 const NAMES_EN=['Oval tray','Napkin holder','Rectangular tray','Tealight holder','Tissue box','Rainbow money box','Large mezuzah','Heart tile','Round tile','Round box','Square box','Heart box','Gift box','Star oil burner with spoon','Washing cup','Monster truck money box','Plain oil burner with spoon','Tzedakah box','Small mezuzah','Hamsa','Fighter jet','Cat','Hanukkah menorah','Square tile 15×15'];
@@ -800,7 +830,10 @@ const EN={
  'דירוג לקוחות':'Customer ranking','לקוח':'Customer','ציון':'Score','דרגה':'Level','12 חודשים':'12 months','הזמנה אחרונה':'Last order','הצעה מוצעת':'Suggested offer',
  'איך מחושב הציון':'How the score works','היקף רכישות':'Purchase volume','תדירות הזמנות':'Order frequency','עדכניות':'Recency','הזיזו את המשקלים והדירוג מתעדכן מיד.':'Move the weights and the ranking updates right away.',
  'הזמנות לטיפול':'Orders to handle','ביקוש שמחכה למלאי':'Demand waiting for stock','כל הלקוחות והמספרים במסך הזה הם נתוני הדגמה.':'All customers and numbers on this screen are sample data.',
- 'אודות':'About','צור קשר':'Contact','ביסק זה כל מה':'Bisque is all','שאנחנו עושים':'we do',
+ 'אודות':'About','ראשי':'Home','קטלוג מוצרים':'Catalogue','כל הדגמים, המחירים והזמינות, במקום אחד.':'All the pieces, prices and availability in one place.','לקטלוג המלא':'To the full catalogue',
+ 'שם הסטודיו או העסק, כפי שיופיע בחשבונית המס':'Studio or business name, as it should appear on the tax invoice',
+ 'השם שיירשם בחשבונית המס. כדאי לרשום אותו בדיוק כפי שהוא רשום אצלכם.':'This is the name printed on your tax invoice (חשבונית מס), so please enter it exactly as it is registered.',
+ 'אוספים מבאר שבע או מבית שמש ללא עלות, או מקבלים משלוח לסטודיו בעלות קבועה שמופיעה בסיכום ההזמנה, לפני מע״מ.':'Pick up in Be’er Sheva or Beit Shemesh at no charge, or have it delivered to your studio for a fixed fee shown in the order summary, before VAT.','צור קשר':'Contact','ביסק זה כל מה':'Bisque is all','שאנחנו עושים':'we do',
  'קופסת הביסק מספקת כלי ביסק לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. הכלים מגיעים לבנים, חלקים ומוכנים לצבע, כדי שתוכלו להתרכז במה שקורה סביב השולחן.':'Bisquebox supplies bisque to pottery painting studios, workshops and classes. The pieces arrive white, smooth and ready for colour, so you can focus on what happens around the table.',
  'לקטלוג':'See the catalogue','דברו איתנו':'Talk to us',
  'מה אנחנו עושים':'What we do','מגשים, קופסאות, יודאיקה וכלים לילדים. כל כלי נמכר בקרטון, ומגיע נקי ומוכן לצביעה ולשריפה.':'Trays, boxes, Judaica and kids’ pieces. Every piece is sold by the carton and arrives clean and ready to paint and fire.',
@@ -817,7 +850,7 @@ const EN={
 };
 const t=s=>lang==='en'&&EN[s]||s;
 const pname=p=>lang==='en'?(NAMES_EN[p.id]||p.name):p.name;
-const cur=n=>lang==='en'?Math.round(n).toLocaleString('en-US')+' NIS':Math.round(n).toLocaleString('he-IL')+' ₪';
+const cur=n=>{const r=Math.round(n*100)/100,o={minimumFractionDigits:Number.isInteger(r)?0:2,maximumFractionDigits:2};return lang==='en'?r.toLocaleString('en-US',o)+' NIS':r.toLocaleString('he-IL',o)+' ₪'};
 function applyStatic(){
   const w=document.createTreeWalker(ROOT,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTPATH)$/i.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n; while(n=w.nextNode()){
@@ -862,15 +895,17 @@ const DESC=[
 let curP=null, pq=1, gi=0;
 const GAL={1:'fa46850db03a46ad9ab9bda11ed2b08c',4:'cca07384299a429cb265be6ce02d06f3',5:'264b7a036715424d8c71270165f7a970',6:'091d55829dcb4845b0a1dc5350c9d2d0',9:'a55016201b094e159deb74c7c4023b0e',10:'16fecb2a8b9046ccadf4586895d5a6bb',11:'ace15119ab6243258fad9a71163ab24c',14:'5cc38e9938e141e69614f644f89a1894',17:'8788a34e663d414f9fe1f6595e96e801',18:'c3733710e09a4db8a62fe7427bff38be'};
 const shots=p=>[PIMG(p.img)].concat(GAL[p.id]?['media/extra/ad3059_'+GAL[p.id]+'_mv2.jpg']:[]);
+const saleTag=p=>p.on_sale?`<span class="stag sale">${L('מבצע','Sale')}</span>`:'';
+const priceHtml=p=>`${p.on_sale?`<s>${cur(p.regular_price)}</s>`:''}${cur(price(p))} ${t('לקרטון')}`;
 const stTag=p=>p.st==='soldout'?`<span class="stag so">${L('אזל מהמלאי','Sold out')}</span>`:p.st==='preorder'?`<span class="stag">${L('הזמנה מראש','Pre-order')}</span>`:'';
 const addLbl=p=>p.st==='soldout'?L('אזל מהמלאי','Sold out'):p.st==='preorder'?L('הזמנה מראש','Pre-order'):t('הוספה לסל');
 const stNote=p=>p.st==='soldout'?`<p class="stnote">${L('המוצר אזל כרגע מהמלאי.','This piece is currently sold out.')}</p>`:p.st==='preorder'?`<p class="stnote">${L('המוצר אזל כרגע מהמלאי וצפוי להגיע. אפשר להזמין מראש, ונעדכן אתכם על מועד האספקה.','Currently out of stock, with more on the way. You can pre-order and we will tell you when it will be ready.')}</p>`:'';
 const unitsTxt=p=>`${UNITS[p.id]} ${L('יח׳ בקרטון','per carton')}`;
-const card=(p,i)=>`<article class="p rv${p.st==='soldout'?' out':''}" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}">${stTag(p)}</div><h3>${pname(p)}</h3><div><span class="sku" dir="ltr">${p.sku}</span></div></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}"${p.st==='soldout'?' disabled':''}>${addLbl(p)}</button></article>`;
+const card=(p,i)=>`<article class="p rv${p.st==='soldout'?' out':''}" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}">${stTag(p)}${saleTag(p)}</div><h3>${pname(p)}</h3><div><span class="sku" dir="ltr">${p.sku}</span></div></a><div class="pr">${priceHtml(p)}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}"${p.st==='soldout'?' disabled':''}>${addLbl(p)}</button></article>`;
 function drawProduct(){
   if(curP===null)return; const p=PB[curP], u=UNITS[p.id], pr=price(p), sh=shots(p);
   const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
-  $('#v-product').innerHTML=`<a class="back" href="#shop">${L('→ חזרה לקטלוג','← Back to the catalogue')}</a>
+  $('#v-product').innerHTML=`<a class="back" href="#${lastCat}">${L('→ חזרה לקטלוג','← Back to the catalogue')}</a>
   <section class="pgrid">
     <div class="pcol"><div class="pimg"><img id="mainShot" src="${sh[gi]||sh[0]}" alt="${pname(p)}"><span class="badge"><b>${u}</b>${L('יחידות בקרטון','units per carton')}</span></div>${sh.length>1?`<div class="thumbs" role="group" aria-label="${L('תמונות נוספות','More photos')}">${sh.map((x,k)=>`<button data-shot="${k}" aria-pressed="${k===gi}" aria-label="${L('תמונה','Photo')} ${k+1}"><img src="${x}" alt="" onerror="this.closest('.thumbs').hidden=true"></button>`).join('')}</div>`:''}</div>
     <div class="pinfo">
@@ -879,7 +914,7 @@ function drawProduct(){
       ${DESC[p.id]?`<p>${L(...DESC[p.id])}</p>`:''}
       <dl class="spec">
         <div><dt>${L('יחידות בקרטון','Units per carton')}</dt><dd>${u}</dd></div>
-        <div><dt>${L('מחיר לקרטון, לפני מע״מ','Price per carton, before VAT')}</dt><dd>${cur(pr)}</dd></div>
+        <div><dt>${L('מחיר לקרטון, לפני מע״מ','Price per carton, before VAT')}</dt><dd>${p.on_sale?`<s>${cur(p.regular_price)}</s> `:''}${cur(pr)}</dd></div>
         <div><dt>${L('יוצא ליחידה','Works out per unit')}</dt><dd>${(pr/u).toFixed(2)} ${L('₪','NIS')}</dd></div>
         <div><dt>${L('החומר','Material')}</dt><dd>${L('ביסק לבן, שרוף פעם אחת','White bisque, fired once')}</dd></div>
       </dl>
@@ -894,10 +929,23 @@ function drawProduct(){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
 const price=p=>member?p.price*(1-DISC):p.price;
+const CATS=()=>[
+  {k:'all',he:'כל המוצרים',en:'All products',f:()=>true},
+  {k:'sale',he:'Sale',en:'Sale',f:p=>p.on_sale},
+  {k:'new',he:'חדש',en:'New',f:p=>p.is_new},
+  {k:'judaica',he:J,en:'Judaica',f:p=>p.cat===J},
+  {k:'kids',he:K,en:'Kids',f:p=>p.cat===K},
+  {k:'highfire',he:H,en:'High-fire ware',f:p=>p.cat===H}];
+const dm=x=>{const [,m,d]=x.split('-');return `${+d}.${+m}`};
 function draw(){
-  $('#cats').innerHTML=['הכל',...catList()].map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${t(c)}</button>`).join('');
-  const list=P.filter(p=>cat==='הכל'||p.cat===cat);
-  $('#grid').innerHTML=list.map(card).join('');
+  const cs=CATS().filter(c=>c.k==='all'||P.some(c.f)), cc=cs.find(c=>c.k===catKey)||cs[0], name=c=>lang==='en'?c.en:c.he;
+  $('#sideCats').innerHTML=cs.map(c=>`<a href="#catalog${c.k==='all'?'':'/'+c.k}"${c.k===cc.k?' aria-current="true"':''}>${name(c)}</a>`).join('');
+  $('#catTitle').textContent=name(cc);
+  const list=P.filter(cc.f), ends=cc.k==='sale'?list.map(p=>p.sale_ends).filter(Boolean).sort().pop():null;
+  $('#catNote').textContent=ends?L(`המבצע בתוקף עד ${dm(ends)} או עד גמר המלאי. המחירים לפני מע״מ.`,`The sale runs until ${dm(ends)} or while stock lasts. Prices are before VAT.`):'';
+  $('#grid').innerHTML=!loaded?`<p class="demo-note">${L('טוענים את הקטלוג...','Loading the catalogue...')}</p>`
+    :loadFailed?`<p class="demo-note">${L('לא הצלחנו לטעון את הקטלוג. נסו לרענן את הדף.','We could not load the catalogue. Please refresh the page.')}</p>`
+    :list.length?list.map(card).join(''):`<p class="demo-note">${L('אין עדיין מוצרים בקטגוריה הזאת.','No products in this category yet.')}</p>`;
   watch();
 }
 function drawCart(){
@@ -1015,17 +1063,17 @@ function drawCheckout(){
   const full=ids.reduce((s,i)=>s+PB[i].price*cart[i],0), total=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0), ship=shipV();
   $('#ckMain').hidden=!!placed||!ids.length; $('#ckDone').hidden=!placed;
   $('#ckHead').innerHTML=placed?'':`<span class="catl">${L('סל ותשלום','Cart and checkout')}</span><h1>${L('הסל <span class="script">שלכם</span>','Your <span class="script">cart</span>')}</h1>`
-    +(ids.length?'':`<p>${L('הסל עדיין ריק. בחרו כלים מהקטלוג והם יחכו לכם כאן.','Your cart is still empty. Pick pieces from the catalogue and they will wait for you here.')}</p><a class="btn solid" href="#shop">${L('לקטלוג','To the catalogue')}</a>`);
+    +(ids.length?'':`<p>${L('הסל עדיין ריק. בחרו כלים מהקטלוג והם יחכו לכם כאן.','Your cart is still empty. Pick pieces from the catalogue and they will wait for you here.')}</p><a class="btn solid" href="#catalog">${L('לקטלוג','To the catalogue')}</a>`);
   if(placed){const o=placed, steps=[L('ההזמנה התקבלה','Order received'),L('נחזור אליכם לאישור ולתיאום אספקה','We contact you to confirm and arrange delivery'),L('שולחים דרישת תשלום, ומשלמים','You receive a payment request and pay'),L('מקבלים קבלה','You receive a receipt'),L('איסוף או משלוח','Pickup or delivery')];
     const to=`<span dir="ltr">${esc(o.phone)}</span>`+(o.email?` ${L('ובמייל','and by email to')} <span dir="ltr">${esc(o.email)}</span>`:'');
     $('#ckDone').innerHTML=`<section class="pgrid"><div class="pinfo"><span class="catl">${L('הזמנה','Order')} #${o.id}</span>
       <h1>${L('ההזמנה <span class="script">התקבלה</span>','Order <span class="script">received</span>')}</h1>
       <p>${L('תודה! נחזור אליכם בוואטסאפ או בטלפון למספר','Thank you! We will get back to you on WhatsApp or by phone at')} ${to}${L(' כדי לאשר את ההזמנה ולתאם אספקה. אחר כך נשלח דרישת תשלום עם הסכום הסופי, ואחרי התשלום תקבלו קבלה.',' to confirm the order and arrange delivery. Then we send a payment request with the final amount, and a receipt once you have paid.')}</p>
       <ol class="steps">${steps.map((x,k)=>`<li class="${k<1?'ok':''}">${x}</li>`).join('')}</ol>
-      <div class="oact"><a class="btn" href="#shop">${L('חזרה לקטלוג','Back to the catalogue')}</a></div></div>
+      <div class="oact"><a class="btn" href="#catalog">${L('חזרה לקטלוג','Back to the catalogue')}</a></div></div>
       <div class="paycard"><span class="pill ship">${L('סיכום ההזמנה','Order summary')}</span>
-      <small>${L('סה״כ כולל מע״מ, לפני עלות משלוח','Total incl. VAT, before any delivery cost')}</small><b>${cur(o.total)}</b>
-      <dl class="spec"><div><dt>${L('הזמנה','Order')}</dt><dd>#${o.id} · ${ctn(o.n)}</dd></div><div><dt>${L('אספקה','Fulfilment')}</dt><dd>${shipTxt(o.ship)}</dd></div><div><dt>${L('אפשר לשלם ב','Ways to pay')}</dt><dd>${L('העברה בנקאית · ביט · פייבוקס · כרטיס אשראי','Bank transfer · Bit · PayBox · Card')}</dd></div></dl></div></section>`;
+      <small>${L('סה״כ כולל מע״מ','Total incl. VAT')}</small><b>${cur(o.total)}</b>
+      <dl class="spec"><div><dt>${L('הזמנה','Order')}</dt><dd>#${o.id} · ${ctn(o.n)}</dd></div><div><dt>${L('אספקה','Fulfilment')}</dt><dd>${shipTxt(o.ship)}${o.fee?' · '+cur(o.fee):''}</dd></div><div><dt>${L('אפשר לשלם ב','Ways to pay')}</dt><dd>${L('העברה בנקאית · ביט · פייבוקס · כרטיס אשראי','Bank transfer · Bit · PayBox · Card')}</dd></div></dl></div></section>`;
     return}
   if(!ids.length)return;
   if(member&&!$('#ck-studio').value)$('#ck-studio').value=L('סטודיו לדוגמה','Sample Studio');
@@ -1033,12 +1081,13 @@ function drawCheckout(){
     <div class="nm">${pname(PB[i])}<small>${cur(price(PB[i]))} ${L('לקרטון','per carton')} · ${UNITS[i]} ${L('יח׳ בקרטון','per carton')}</small></div>
     <div class="qty"><button data-cq="${i}:-1" aria-label="${L('פחות','Less')}">−</button><span>${cart[i]}</span><button data-cq="${i}:1" aria-label="${L('עוד','More')}">+</button></div>
     <span class="tt">${cur(price(PB[i])*cart[i])}</span><button class="rm" data-rm="${i}" aria-label="${L('הסרה מהסל','Remove from cart')}">✕</button></div>`).join('')+(ids.some(i=>PB[i].st==='preorder')?`<p class="stnote">${L('חלק מהפריטים בהזמנה מראש. נעדכן אתכם על מועד האספקה.','Some items are pre-orders. We will tell you when they will be ready.')}</p>`:'');
+  const fee=ship==='del'?SETTINGS.delivery_fee:0, base=total+fee, vatAmt=vat(base), grand=base+vatAmt;
   $('#ckSum').innerHTML=`<h2>${L('סיכום הזמנה','Order summary')}</h2>
-    <dl class="spec"><div><dt>${ctn(n)} · ${units} ${L('יחידות','units')}</dt><dd>${cur(full)}</dd></div>
-    <div><dt>${L('מע״מ 18%','VAT 18%')}</dt><dd>${cur(vat(total))}</dd></div>
-    <div><dt>${L('אספקה','Fulfilment')}</dt><dd>${ship==='del'?L('משלוח, העלות תתואם איתכם','Delivery, cost agreed with you'):shipTxt(ship)+' · '+L('ללא עלות','no charge')}</dd></div>
-    <div class="tot"><dt>${L('סה״כ כולל מע״מ','Total incl. VAT')}</dt><dd>${cur(total+vat(total))}</dd></div></dl>
-    ${ship==='del'?`<small>${L('עלות המשלוח והמע״מ עליה יתווספו בדרישת התשלום.','The delivery cost and its VAT are added on the payment request.')}</small>`:''}
+    <dl class="spec"><div><dt>${ctn(n)} · ${units} ${L('יחידות','units')}</dt><dd>${cur(total)}</dd></div>
+    <div><dt>${ship==='del'?L('משלוח לסטודיו','Delivery to the studio'):shipTxt(ship)}</dt><dd>${ship==='del'?cur(fee):L('ללא עלות','no charge')}</dd></div>
+    <div><dt>${L('מע״מ','VAT')} ${vatPct()}%</dt><dd>${cur(vatAmt)}</dd></div>
+    <div class="tot"><dt>${L('סה״כ כולל מע״מ','Total incl. VAT')}</dt><dd>${cur(grand)}</dd></div></dl>
+    ${ship==='del'?`<small>${L('מחיר המשלוח הוא לפני מע״מ, והמע״מ מחושב על כל הסכום, כולל המשלוח.','The delivery price is before VAT, and VAT is calculated on the whole amount, delivery included.')}</small>`:''}
     <ol class="steps"><li>${L('שולחים את ההזמנה מכאן.','You send the order from here.')}</li><li>${L('חוזרים אליכם בוואטסאפ או בטלפון, לאישור ההזמנה ולתיאום האספקה.','We get back to you on WhatsApp or by phone to confirm the order and arrange delivery.')}</li><li>${L('שולחים דרישת תשלום עם הסכום הסופי. משלמים בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי, ומקבלים קבלה.','We send a payment request with the final amount. You pay by bank transfer, Bit or PayBox, or by card, and receive a receipt.')}</li></ol>
     <button class="btn solid" data-place ${placing?'disabled':''}>${placing?L('שולחים...','Sending...'):L('שליחת הזמנה','Place order')}</button>
     <p class="cmsg err" role="alert">${ckErr}</p>
@@ -1047,9 +1096,12 @@ function drawCheckout(){
 
 /* ---------- routing ---------- */
 function route(){
-  const h=location.hash.slice(1), pm=/^p-(\d+)$/.exec(h), prod=!!(pm&&PB[+pm[1]]);
-  const ck=h==='checkout', pg=h==='about'||h==='contact'||h==='faq'||ck;
-  $('#v-home').hidden=prod||pg; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-product').hidden=!prod;
+  const h=location.hash.slice(1);
+  if(h==='shop'){location.replace('#catalog');return}
+  const pm=/^p-(\d+)$/.exec(h), prod=!!(pm&&PB[+pm[1]]), cm=/^catalog(?:\/([a-z]+))?$/.exec(h);
+  const ck=h==='checkout', pg=h==='about'||h==='contact'||h==='faq'||ck||!!cm, wasCat=!$('#v-catalog').hidden;
+  $('#v-home').hidden=prod||pg; $('#v-catalog').hidden=!cm; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-product').hidden=!prod;
+  if(cm){catKey=cm[1]||'all';lastCat=h;draw();if(!wasCat)scrollTo(0,0);watch();return}
   if(pg){scrollTo(0,0);watch();return}
   if(prod){curP=+pm[1];pq=1;gi=0;drawProduct();scrollTo(0,0);return}
   const el=h&&document.getElementById(h); if(el&&h!=='home')el.scrollIntoView(); else if(h==='home')scrollTo(0,0);
@@ -1063,8 +1115,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')&&(e.targe
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   let b;
-  if(b=e.target.closest('[data-c]')){cat=b.dataset.c;draw()}
-  else if(b=e.target.closest('[data-cat]')){cat=b.dataset.cat;draw()}
+  if(b=e.target.closest('[data-c]')){/* categories are plain links now */}
   else if(b=e.target.closest('[data-add]')){if(!PB[b.dataset.add]||PB[b.dataset.add].st==='soldout')return;sent=false;placed=null;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;drawCart();b.classList.add('ok');b.textContent=t('נוסף לסל');const bp=PB[b.dataset.add];setTimeout(()=>{b.classList.remove('ok');b.textContent=addLbl(bp)},1100)}
   else if(b=e.target.closest('[data-rm]')){delete cart[b.dataset.rm];drawCart()}
   else if(b=e.target.closest('[data-cq]')){const [i,d]=b.dataset.cq.split(':');cart[i]=Math.max(1,cart[i]+ +d);drawCart()}
@@ -1073,11 +1124,11 @@ document.addEventListener('click',e=>{
     const v=id=>$('#'+id).value.trim(), ship=shipV(), ids=Object.keys(cart);
     ckErr=!v('ck-name')||!v('ck-phone')?L('חסרים שם וטלפון.','Please add a name and a phone number.'):ship==='del'&&!v('ck-addr')?L('חסרה כתובת למשלוח.','Please add a delivery address.'):'';
     if(ckErr||!ids.length){drawCheckout();return}
-    const sub=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0), n=ids.reduce((s,i)=>s+cart[i],0), phone=v('ck-phone'), email=v('ck-email');
+    const sub=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0), fee=ship==='del'?SETTINGS.delivery_fee:0, base=sub+fee, n=ids.reduce((s,i)=>s+cart[i],0), phone=v('ck-phone'), email=v('ck-email');
     placing=true; drawCheckout();
     sbPlaceOrder({p_name:v('ck-name'),p_studio:v('ck-studio')||null,p_phone:phone,p_email:email||null,p_ship:ship,p_address:ship==='del'?v('ck-addr'):null,p_note:v('ck-note')||null,
       p_items:ids.map(i=>({product_id:+i,cartons:cart[i]}))})
-      .then(id=>{placed={id,total:sub+vat(sub),n,phone,email,ship};cart={};ckErr='';placing=false;try{drawCart();scrollTo(0,0)}catch(e){console.error(e)}},
+      .then(id=>{placed={id,total:base+vat(base),n,phone,email,ship,fee};cart={};ckErr='';placing=false;try{drawCart();scrollTo(0,0)}catch(e){console.error(e)}},
         err=>{console.error('place_order failed',err);ckErr=L('לא הצלחנו לשלוח את ההזמנה. נסו שוב, או כתבו לנו בוואטסאפ.','We could not send the order. Please try again, or message us on WhatsApp.')+`<br><small dir="ltr">${esc([err.status,err.code,err.message].filter(Boolean).join(' · ').slice(0,200))}</small>`;placing=false;drawCheckout()})}
   else if(b=e.target.closest('[data-ckpay]')){placed.paid=true;const o=orders.find(o=>o.id===placed.id);if(o&&member){o.pay='paid';drawOrders();drawAccount()}drawCheckout()}
   else if(b=e.target.closest('[data-of]')){ordF=b.dataset.of;drawOrders()}
@@ -1112,9 +1163,8 @@ $('#cform').addEventListener('submit',e=>{e.preventDefault();const m=$('#cmsg'),
 $('#langBtn').onclick=()=>setLang(lang==='he'?'en':'he');
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);menu(false)}});
 renderAll(); route();
-$('#grid').innerHTML=`<p class="demo-note">${L('טוענים את הקטלוג...','Loading the catalogue...')}</p>`;
-loadProducts().then(()=>{$('#statModels').textContent=P.length;renderAll();route()})
-  .catch(()=>{$('#grid').innerHTML=`<p class="demo-note">${L('לא הצלחנו לטעון את הקטלוג. נסו לרענן את הדף.','We could not load the catalogue. Please refresh the page.')}</p>`});
+loadProducts().then(()=>{loaded=true;$('#statModels').textContent=P.length;renderAll();route()})
+  .catch(()=>{loaded=true;loadFailed=true;renderAll()});
 </script>
 </body>
 </html>
