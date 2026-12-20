@@ -75,6 +75,28 @@ h1,h2{font-weight:300;line-height:1.2}
 }
 .stag.sale{inset-inline-start:auto;inset-inline-end:10px;background:oklch(0.58 0.09 50);color:#fff;border-color:transparent}
 .pr s,.spec s{opacity:.55;margin-inline-end:6px;font-size:.92em}
+footer{flex-wrap:wrap}
+.flegal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:14px;margin-top:6px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.flegal a:hover{color:var(--ink)}
+.legal{max-width:820px;margin:0 auto;width:100%}
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3vw,40px)}
+.ltabs a{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;color:var(--soft);transition:.25s}
+.ltabs a:hover{color:var(--ink);border-color:var(--tan)}
+.ltabs a[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lart h1{font-size:clamp(30px,3.6vw,46px);font-weight:300;margin-bottom:6px}
+.lart .ldate{color:var(--soft);font-size:14px;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.lart h2{font-size:21px;font-weight:400;margin:34px 0 10px}
+.lart h3{font-size:16px;font-weight:500;margin:20px 0 6px;color:var(--soft)}
+.lart p,.lart li{font-size:16px;color:var(--soft);margin-bottom:10px;line-height:1.75}
+.lart ul{padding-inline-start:22px;margin:6px 0 14px}
+.lart strong{color:var(--ink);font-weight:500}
+.lart a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.lbox{background:var(--sand);border-inline-start:3px solid var(--tan);border-radius:10px;padding:16px 20px;margin:0 0 8px;font-size:16px;color:var(--ink);line-height:1.7}
+.lcontact{background:var(--sand);border-radius:14px;padding:18px 22px;margin-top:38px;font-size:15px;color:var(--soft)}
+.lcontact strong{display:block;color:var(--ink);margin-bottom:4px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px;font-size:14px;line-height:1.55;color:var(--ink);cursor:pointer}
+.agree input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--ink)}
+.agree a{text-decoration:underline;text-underline-offset:3px}
 .hint{display:block;font-size:13px;color:var(--soft);margin:-8px 0 18px;line-height:1.5}
 .p .ph{position:relative}
 .stag{position:absolute;top:10px;inset-inline-start:10px;background:var(--paper);color:var(--ink);font-size:12px;letter-spacing:.06em;padding:4px 12px;border-radius:99px;border:1px solid var(--line)}
@@ -720,6 +742,219 @@ html{overflow-x:clip}
   <div id="ckDone" hidden></div>
 </div>
 
+<div id="v-legal" class="view page" hidden>
+<section class="legal"><nav class="ltabs" aria-label="מסמכים משפטיים"><a href="#legal/terms" data-lt="terms">תנאי שימוש</a><a href="#legal/privacy" data-lt="privacy">פרטיות</a><a href="#legal/cancel" data-lt="cancel">ביטולים והחזרות</a><a href="#legal/shipping" data-lt="shipping">משלוחים</a><a href="#legal/liability" data-lt="liability">אחריות ובטיחות</a><a href="#legal/ip" data-lt="ip">קניין רוחני</a><a href="#legal/access" data-lt="access">נגישות</a></nav>
+<article class="lart" data-lg="terms" hidden><h1>תנאי שימוש</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<div class="lbox">ברוכים הבאים לאתר קופסת הביסק (BisqueBox). השימוש באתר וביצוע הזמנה בו מהווים הסכמה לתנאים האלה. אם אינכם מסכימים להם, אנא הימנעו מהשימוש באתר.</div>
+<h2>1. הגדרות</h2>
+<p><strong>"החברה"</strong> – קופסת הביסק (BisqueBox), עסק הרשום בישראל, המפעיל את האתר ומוכר כלי קרמיקה בשלב הביסק.</p>
+<p><strong>"האתר"</strong> – האתר bisquebox.com וכל הדפים שלו.</p>
+<p><strong>"לקוח"</strong> – כל מי שמבצע הזמנה באתר, ובכלל זה עסקים, סטודיואים, חנויות ואמנים עצמאיים.</p>
+<p><strong>"מוצר"</strong> – כלי קרמיקה בשלב הביסק (לא מזוגגים) המוצעים למכירה באתר.</p>
+<p><strong>"קרטון"</strong> – יחידת המכירה המינימלית, כפי שמופיעה בדף המוצר.</p>
+<h2>2. מי יכול להזמין</h2>
+<p>ההזמנה באתר מיועדת לבני 18 ומעלה. ביצוע הזמנה מהווה הצהרה שהלקוח בגיר ומוסמך להתקשר בהסכם מחייב.</p>
+<p>החברה מוכרת בעיקר לעסקים: סטודיואים, סדנאות, חנויות ואמנים עצמאיים. לקוח שהוא צרכן פרטי זכאי לכל הזכויות שהחוק מקנה לו, ובהן אלה שבחוק הגנת הצרכן, התשמ״א-1981, ובתקנות הגנת הצרכן (ביטול עסקה), התשע״א-2010.</p>
+<h2>3. תיאור המוצרים</h2>
+<p>אנחנו מתאמצים להציג את המוצרים במדויק. עם זאת:</p>
+<ul>
+<li>התמונות נועדו להמחשה. הצבע, המרקם והמידות עשויים להשתנות מעט בין אצווה לאצווה.</li>
+<li>ביסק הוא חומר גלם שנוצר בתהליך ידני למחצה, ולכן קיימת שונות טבעית. סימנים קטנים, אי-אחידות קלה בגוון או במשטח אינם נחשבים פגם.</li>
+<li>המידות הן מידות ממוצעות, וסטייה סבירה מהן אינה פגם.</li>
+<li>החברה רשאית לשנות מחירים, מפרטים וזמינות מלאי, בלי הודעה מוקדמת, ובלי לפגוע בהזמנה שכבר אושרה.</li>
+</ul>
+<h2>4. מלאי והזמנה מראש</h2>
+<p>האתר מציג את הזמינות של כל מוצר: במלאי, בהזמנה מראש או אזל. מוצר שמסומן "הזמנה מראש" עדיין לא הגיע אלינו, ומועד ההגעה שלו הוא הערכה בלבד ועשוי להשתנות. החברה תעדכן את הלקוח לפני אישור ההזמנה, ותאפשר לו לבטל אותה אם מועד ההגעה לא מתאים לו.</p>
+<h2>5. אופן ההזמנה</h2>
+<p>ההזמנה באתר היא בקשה לרכישה ואינה תשלום. לאחר שליחתה ניצור קשר עם הלקוח, נאשר איתו את הפרטים (כולל זמינות ואופן האספקה) ונשלח לו דרישת תשלום.</p>
+<p>ההזמנה נחשבת מחייבת רק לאחר שהחברה אישרה אותה ללקוח, בכתב (דוא״ל או וואטסאפ). הצגת מחיר באתר אינה הצעה מחייבת.</p>
+<p>החברה רשאית לסרב להזמנה או לבטלה, בין היתר בשל חוסר במלאי, טעות במחיר או בתיאור, חשד להזמנה שאינה כנה, או קושי באספקה ליעד המבוקש. אם החברה מבטלת הזמנה לאחר שהלקוח שילם, יוחזר לו מלוא הסכום ששילם.</p>
+<h2>6. מחירים ותשלום</h2>
+<ul>
+<li>כל המחירים באתר הם <strong>לפני מע״מ</strong>. המע״מ בשיעור הקבוע בחוק מתווסף בסיכום ההזמנה.</li>
+<li>דמי משלוח, אם נבחר משלוח, מוצגים בסיכום ההזמנה לפני אישורה, והמע״מ מחושב גם עליהם.</li>
+<li>התשלום מתבצע לאחר אישור ההזמנה, בהעברה בנקאית, בביט, בפייבוקס או בכרטיס אשראי, לפי דרישת התשלום שתישלח ללקוח. האתר אינו גובה תשלום ואינו שומר פרטי כרטיס אשראי.</li>
+<li>עם התשלום יונפקו קבלה וחשבונית מס כדין. החשבונית תונפק על שם העסק שהלקוח רשם בהזמנה, ולכן חשוב לרשום אותו נכון. שינוי בחשבונית לאחר הנפקתה כפוף לדין.</li>
+</ul>
+<h2>7. מכירה לפי קרטון</h2>
+<p>המוצרים נמכרים בקרטונים שלמים בלבד, ולא ניתן לרכוש יחידות בודדות. מספר היחידות בקרטון מופיע בדף המוצר, והלקוח אחראי לבדוק שהכמות מתאימה לצרכיו.</p>
+<h2>8. אספקה</h2>
+<p>תנאי האספקה מפורטים בדף <a href="#legal/shipping">מדיניות משלוחים</a>, והם חלק בלתי נפרד מהתנאים האלה.</p>
+<h2>9. שינויים בתנאים</h2>
+<p>החברה רשאית לעדכן את התנאים מעת לעת. הנוסח שבתוקף הוא הנוסח המופיע באתר ביום ההזמנה. שינוי מהותי לא ישפיע על הזמנה שכבר אושרה.</p>
+<h2>10. דין וסמכות שיפוט</h2>
+<p>על התנאים האלה יחולו דיני מדינת ישראל. סמכות השיפוט הבלעדית בכל מחלוקת נתונה לבתי המשפט המוסמכים בבאר שבע, ובלבד שאין בכך כדי לפגוע בזכות שהחוק מקנה לצרכן לפנות לבית המשפט המוסמך לפי הדין.</p>
+<div class="lcontact"><strong>שאלות על התנאים</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article><article class="lart" data-lg="privacy" hidden><h1>מדיניות פרטיות</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<div class="lbox">אנחנו מכבדים את פרטיותכם ואוספים רק את המידע שנחוץ כדי לטפל בהזמנה ולהשיב לפניות. הדף הזה מסביר איזה מידע נשמר, למה, ומה הזכויות שלכם, בהתאם לחוק הגנת הפרטיות, התשמ״א-1981.</div>
+<h2>1. איזה מידע נאסף</h2>
+<h3>מידע שאתם מוסרים לנו</h3>
+<ul>
+<li>בהזמנה: שם, שם הסטודיו או העסק, טלפון, כתובת דוא״ל (אם נמסרה), כתובת למשלוח (אם נבחר משלוח), הערה להזמנה ופרטי ההזמנה עצמה.</li>
+<li>בטופס יצירת הקשר: שם, פרטי התקשרות ותוכן ההודעה.</li>
+<li>בתכתובת איתנו בדוא״ל ובוואטסאפ.</li>
+</ul>
+<p>מסירת המידע אינה חובה על פי חוק, אך בלי הפרטים הנדרשים לא נוכל לטפל בהזמנה.</p>
+<h3>מידע טכני</h3>
+<p>האתר אינו משתמש בעוגיות לצורכי מעקב או פרסום, ואינו מפעיל כלי אנליטיקה. ספקי התשתית שמפעילים את האתר עשויים לתעד נתונים טכניים בסיסיים, כמו כתובת IP וסוג דפדפן, לצורכי אבטחה ותפעול תקין.</p>
+<h2>2. למה אנחנו משתמשים במידע</h2>
+<ul>
+<li>טיפול בהזמנות, תיאום אספקה, דרישות תשלום, קבלות וחשבוניות</li>
+<li>מענה לפניות ושירות לקוחות</li>
+<li>שליחת הודעות על ההזמנה, כגון אישור הזמנה</li>
+<li>עמידה בחובות חוקיות, חשבונאיות ומיסוייות</li>
+</ul>
+<p>איננו שולחים דיוור שיווקי ללא הסכמתכם המפורשת.</p>
+<h2>3. עם מי המידע משותף</h2>
+<p>איננו מוכרים או משכירים את המידע שלכם. אנחנו משתפים אותו רק במידה הנדרשת עם:</p>
+<ul>
+<li><strong>ספקי תשתית ותוכנה</strong> שמפעילים את האתר, שומרים את נתוני ההזמנות ושולחים הודעות דוא״ל. נתוני ההזמנות נשמרים אצל ספק מסד נתונים בשרתים באירופה.</li>
+<li><strong>חברות משלוחים ושליחים</strong> – שם, טלפון וכתובת, לצורך המסירה.</li>
+<li><strong>רואה חשבון</strong> – לצורך הנהלת חשבונות ודיווח לרשויות המס.</li>
+<li><strong>רשויות</strong> – אם נידרש לכך בצו או בדין.</li>
+</ul>
+<h2>4. אבטחה ושמירה</h2>
+<p>התקשורת עם האתר מוצפנת (HTTPS), והגישה לנתוני ההזמנות מוגבלת לבעל העסק. אנחנו נוקטים אמצעים סבירים להגנה על המידע, אך אין מערכת שהיא חסינה לחלוטין.</p>
+<p>המידע נשמר כל עוד הוא נחוץ למטרות שלעיל ובהתאם לדין. מסמכים חשבונאיים נשמרים 7 שנים לפי דיני המס.</p>
+<h2>5. הזכויות שלכם</h2>
+<ul>
+<li>לעיין במידע שנשמר עליכם</li>
+<li>לבקש לתקן מידע שגוי</li>
+<li>לבקש למחוק מידע, ככל שאין חובה חוקית לשמור אותו</li>
+</ul>
+<p>לכל בקשה כזאת פנו אלינו בדוא״ל או בוואטסאפ, ונשיב בהקדם.</p>
+<h2>6. קישורים לאתרים אחרים</h2>
+<p>אם האתר מפנה לאתרים אחרים, אנחנו לא אחראים למדיניות הפרטיות שלהם.</p>
+<div class="lcontact"><strong>פניות בנושא פרטיות</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article><article class="lart" data-lg="cancel" hidden><h1>מדיניות ביטולים והחזרות</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<div class="lbox">הדף הזה מסביר מתי אפשר לבטל הזמנה ומה לעשות אם מוצר הגיע פגום. הוא כפוף לזכויות שהחוק מקנה לצרכנים.</div>
+<h2>1. לקוח עסקי (סטודיו, חנות, סדנה, אמן עצמאי)</h2>
+<ul>
+<li><strong>לפני משלוח או איסוף:</strong> אפשר לבטל ללא עלות, בהודעה בכתב, עד 48 שעות מאישור ההזמנה, וכל עוד המוצרים לא נמסרו או נשלחו.</li>
+<li><strong>לאחר משלוח או איסוף:</strong> כל מקרה נבחן לגופו. ייתכנו דמי ביטול ועלות החזרה, ומוצר שהשתנה מצבו לא יוחזר.</li>
+<li><strong>הזמנה מיוחדת או הזמנה מראש:</strong> הזמנה שהוזמנה במיוחד עבור הלקוח לא תבוטל לאחר שאושרה. מוצר בהזמנה מראש אפשר לבטל עד שהוא נשלח, בתיאום מול החברה.</li>
+</ul>
+<h2>2. לקוח שהוא צרכן פרטי</h2>
+<p>צרכן שרכש ממכירה מרחוק זכאי לבטל את העסקה בתוך 14 ימים ממועד קבלת המוצר, או ממועד קבלת המסמך המפרט את תנאי העסקה, לפי המאוחר, בהתאם לחוק הגנת הצרכן. תנאים לביטול:</p>
+<ul>
+<li>המוצר לא נעשה בו שימוש והוא באריזתו המקורית, במצב תקין</li>
+<li>הודעת הביטול נמסרה בכתב (דוא״ל או הודעת וואטסאפ)</li>
+</ul>
+<p>דמי ביטול, אם יחולו, יהיו בשיעור שהחוק מתיר: עד 5% מערך העסקה או 100 ש״ח, לפי הנמוך. עלות המשלוח חזרה חלה על הצרכן, אלא אם המוצר פגום או לא תאם את ההזמנה. ההחזר הכספי יבוצע בתוך 14 ימים מהודעת הביטול, בהתאם לדין.</p>
+<h2>3. מוצר פגום או שניזוק במשלוח</h2>
+<ul>
+<li>פנו אלינו בתוך <strong>48 שעות</strong> מקבלת המוצר, ושלחו תמונות ברורות של המוצר והאריזה.</li>
+<li>לאחר בדיקה נציע החלפה, זיכוי או החזר כספי, לפי העניין.</li>
+<li>עלות ההחזרה של מוצר פגום חלה על החברה.</li>
+</ul>
+<div class="lbox">חבילה שנראית פגועה כבר בקבלתה: צלמו אותה לפני הפתיחה, תעדו זאת מול השליח, ופנו אלינו בהקדם.</div>
+<h2>4. מה לא ניתן להחזיר</h2>
+<ul>
+<li>מוצר שנעשה בו שימוש: נצבע, זוגג או נשרף</li>
+<li>מוצר שנפגם בגלל טיפול לא נכון לאחר הקבלה</li>
+<li>מוצר שחזר שלא במצבו המקורי</li>
+<li>מוצר שיוצר או הוזמן במיוחד לפי דרישת הלקוח</li>
+</ul>
+<p>כמו כן, הבדלים טבעיים בגוון, בצורה או בגימור, כפי שמתואר ב<a href="#legal/terms">תנאי השימוש</a>, אינם פגם.</p>
+<h2>5. איך מבטלים</h2>
+<p>שלחו הודעה בדוא״ל או בוואטסאפ עם שמכם, מספר ההזמנה או תאריכה, סיבת הביטול ותמונות אם יש צורך.</p>
+<div class="lcontact"><strong>פניות בנושא ביטולים</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article><article class="lart" data-lg="shipping" hidden><h1>מדיניות משלוחים</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<div class="lbox">אפשר לאסוף את ההזמנה בעצמכם ללא עלות, או לבקש משלוח לסטודיו. המשלוחים מתואמים מול כל לקוח ולפי שיקול דעת החברה, כפי שמפורט להלן.</div>
+<h2>1. איסוף עצמי</h2>
+<p>איסוף עצמי מבאר שבע או מבית שמש ללא עלות. את מועד האיסוף מתאמים מראש מול החברה, לאחר אישור ההזמנה.</p>
+<h2>2. משלוח</h2>
+<ul>
+<li>אפשר לבקש משלוח לסטודיו או לעסק. דמי המשלוח מוצגים בסיכום ההזמנה לפני אישורה, ולהם מתווסף מע״מ.</li>
+<li>המשלוח הוא שירות שהחברה מעניקה לפי שיקול דעתה הבלעדי. החברה רשאית להחליט, בכל הזמנה לגופה, אם לבצע משלוח, לאיזה יעד, ובאיזה אופן, בין היתר לפי מיקום היעד, גודל ההזמנה, משקלה, הנגישות ליעד והנסיבות באותה עת.</li>
+<li>החברה אינה מתחייבת לספק לכל יעד. אם לא נוכל לשלוח ליעד שביקשתם, נעדכן אתכם בהקדם, לפני כל תשלום, ותוכלו לבחור באיסוף עצמי או לבטל את ההזמנה ללא עלות.</li>
+<li>הזמנה באתר אינה מחייבת את החברה לבצע משלוח. המשלוח נקבע רק לאחר שהחברה אישרה אותו בכתב.</li>
+</ul>
+<h2>3. מועדי אספקה</h2>
+<p>החברה אינה מתחייבת למועדי אספקה קבועים. מועד האספקה נקבע בתיאום עם הלקוח, לפי המלאי, היעד והנסיבות, וכל מועד שנמסר הוא הערכה בלבד. עיכוב בתוך זמן סביר אינו מהווה הפרה. אם המועד שנמסר לא מתאים לכם, אפשר לבטל את ההזמנה לפני שהמוצרים נשלחו, בלי עלות. מוצרים בהזמנה מראש ייאספו או יישלחו רק לאחר שהגיעו אלינו.</p>
+<h2>4. אריזה</h2>
+<p>ביסק הוא חומר שביר. אנחנו אורזים כל הזמנה בקפידה, אך כלי קרמיקה עלולים להינזק בהובלה למרות האריזה. במקרה כזה ראו את <a href="#legal/cancel">מדיניות הביטולים וההחזרות</a>.</p>
+<h2>5. מסירה</h2>
+<p>מסירת המשלוח נעשית בכתובת שמסר הלקוח. הלקוח אחראי למסור כתובת מדויקת ופרטי קשר זמינים. אם לא ניתן למסור בגלל פרטים שגויים או היעדרות, ייתכן חיוב נוסף על הובלה חוזרת. לאחר המסירה או האיסוף עוברת האחריות לשמירת המוצרים ללקוח, בכפוף לזכויותיו לפי הדין ולמדיניות הפגמים.</p>
+<h2>6. מעקב</h2>
+<p>אם המשלוח מבוצע באמצעות חברת שילוח, נעביר ללקוח את פרטי המעקב ככל שקיימים.</p>
+<div class="lcontact"><strong>שאלות על משלוחים</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article><article class="lart" data-lg="liability" hidden><h1>הגבלת אחריות ובטיחות מוצר</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<div class="lbox">המוצרים שלנו הם חומר גלם ליצירה, ולא כלי אוכל מוכנים. הדף הזה מפרט את תנאי האחריות ואת הנחיות הבטיחות.</div>
+<h2>1. הגבלת אחריות</h2>
+<p>במידה שהחוק מתיר, החברה לא תישא באחריות לנזק עקיף, תוצאתי או מיוחד, וכן לא לנזק הנובע מ:</p>
+<ul>
+<li>שימוש במוצרים שלא בהתאם להנחיות</li>
+<li>נזק שנגרם לאחר המסירה או האיסוף, שלא עקב פגם במוצר</li>
+<li>אובדן רווחים בשל עיכוב באספקה</li>
+<li>תקלה טכנית באתר שמנעה ביצוע הזמנה</li>
+</ul>
+<p>אחריות החברה, ככל שתקום, מוגבלת לסכום ששולם בפועל עבור ההזמנה הרלוונטית, והכול בכפוף לזכויות שאי אפשר להתנות עליהן לפי הדין, ובהן זכויות צרכנים.</p>
+<h2>2. בטיחות המוצר</h2>
+<h3>ביסק אינו כלי אוכל מוכן</h3>
+<ul>
+<li>מוצר ביסק <strong>אינו מיועד לשימוש כלי אוכל</strong> כל עוד לא עבר ציפוי בזיגוג ושריפה מתאימים. כדי שישמש למזון יש להשתמש רק בזיגוג המיועד לכך ולפעול לפי הוראות היצרן.</li>
+<li>ביסק לא מזוגג הוא נקבובי וסופג לחות ולכלוך. יש לאחסנו במקום יבש.</li>
+<li>קרמיקה עלולה להישבר, ושברים עלולים להיות חדים.</li>
+</ul>
+<h3>עבודה עם ילדים</h3>
+<ul>
+<li>פעילות יצירה עם ילדים מתבצעת תחת השגחת מבוגר.</li>
+<li>יש להשתמש רק בצבעים ובזיגוגים המסומנים כבטוחים לילדים.</li>
+<li>חלקים קטנים וכלים לא מזוגגים אינם מתאימים לילדים קטנים בגלל סכנת בליעה.</li>
+</ul>
+<h3>אחסון וטיפול</h3>
+<ul>
+<li>אחסנו במקום יבש ומוגן מלחות</li>
+<li>הימנעו מהפלה וממכות</li>
+</ul>
+<h2>3. אחריות לקוח עסקי</h2>
+<p>סטודיו, חנות או סדנה שרוכשים מאיתנו אחראים לשימוש שהם עושים במוצרים, ובכלל זה ל:</p>
+<ul>
+<li>התאמת המוצר לייעוד שלשמו הוא נרכש</li>
+<li>הדרכה נאותה של המשתתפים והלקוחות שלהם</li>
+<li>עמידה בכל דין, תקן ורישיון החלים על פעילותם</li>
+<li>ביטוח מתאים לפעילותם</li>
+</ul>
+<h2>4. כוח עליון</h2>
+<p>החברה לא תישא באחריות לעיכוב או לאי-ביצוע הנובעים מנסיבות שאינן בשליטתה, כגון מצב ביטחוני, מלחמה, אסונות טבע, שביתות, הפסקות חשמל או תקשורת, מגבלות ממשלתיות או כוח עליון אחר. נעדכן את הלקוח בהקדם האפשרי.</p>
+<div class="lcontact"><strong>שאלות על בטיחות ואחריות</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article><article class="lart" data-lg="ip" hidden><h1>קניין רוחני</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<h2>1. בעלות על תכני האתר</h2>
+<p>הטקסטים, התמונות, הלוגו, העיצוב ומבנה האתר שייכים לקופסת הביסק או נמצאים בשימושה ברישיון. כל הזכויות שמורות.</p>
+<h2>2. עיצובי המוצרים</h2>
+<p>רכישת מוצר מקנה את הזכות להשתמש בו, לצבוע אותו, ולמכור את היצירה המוגמרת. היא אינה מקנה זכות לשכפל את המוצר, לייצר אותו מחדש, ליצור ממנו תבניות, לסרוק אותו בתלת-ממד או לחקות את העיצוב למטרה מסחרית.</p>
+<h2>3. שימושים אסורים</h2>
+<ul>
+<li>העתקה, הפצה או פרסום של תכני האתר ללא אישור מראש ובכתב</li>
+<li>סריקה או יציקה של מוצרים כדי ליצור עותקים או תבניות</li>
+<li>שימוש בשם או בלוגו של החברה ללא אישור</li>
+<li>הצגת מוצרים כאילו מקורם אחר</li>
+<li>איסוף אוטומטי של נתונים מהאתר למטרות מסחריות</li>
+</ul>
+<h2>4. תכנים שנשלחים אלינו</h2>
+<p>אם שלחתם לנו תמונות של יצירות שיצרתם ממוצרינו, אנו רשאים לפרסם אותן בעמודי החברה, תוך ציון שמכם אם תבקשו, אלא אם הודעתם לנו שאינכם מסכימים.</p>
+<h2>5. הפרת זכויות</h2>
+<p>אם אתם סבורים שתוכן באתר פוגע בזכויותיכם, פנו אלינו בכתב עם פירוט הטענה, ונבדוק אותה בהקדם.</p>
+<div class="lcontact"><strong>פניות בנושא קניין רוחני</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article><article class="lart" data-lg="access" hidden><h1>הצהרת נגישות</h1><p class="ldate">עודכן לאחרונה: דצמבר 2026</p>
+<div class="lbox">אנחנו רוצים שכל אדם יוכל להזמין מאיתנו, ופועלים להנגיש את האתר ככל האפשר, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ״ח-1998.</div>
+<h2>1. מה עשינו</h2>
+<ul>
+<li>האתר נבנה בשפה העברית ובכיוון כתיבה מימין לשמאל, והשפה מוגדרת בדף</li>
+<li>אפשר לנווט באתר ובתהליך ההזמנה גם במקלדת, עם סימון ברור של האלמנט הפעיל</li>
+<li>לתמונות המוצרים יש טקסט חלופי עם שם המוצר</li>
+<li>שדות הטופס מסומנים בכותרות</li>
+<li>אפשר להגדיל את הטקסט בדפדפן, והאתר מותאם גם למסכים קטנים</li>
+</ul>
+<h2>2. מה עדיין בעבודה</h2>
+<p>אנחנו ממשיכים לשפר את האתר, ובכלל זה את נגישות הטפסים, תיאורי התמונות ותאימות לטכנולוגיות מסייעות. ייתכן שעדיין קיימים חלקים באתר שאינם נגישים במלואם.</p>
+<h2>3. אפשרות חלופית</h2>
+<p>אם נתקלתם בקושי, אפשר לבצע הזמנה גם בשיחה או בהודעת וואטסאפ, ונשמח לעזור.</p>
+<h2>4. פנייה בנושא נגישות</h2>
+<p>נתקלתם בבעיה? כתבו לנו, ונטפל בה בהקדם האפשרי. נשמח אם תציינו את הדף שבו נתקלתם בקושי, ואת סוג הדפדפן או המכשיר.</p>
+<ul>
+<li><strong>דוא״ל:</strong> biskimbezol@gmail.com</li>
+<li><strong>וואטסאפ:</strong> 058-4301446</li>
+</ul>
+<p>תאריך עדכון ההצהרה: דצמבר 2026.</p>
+<div class="lcontact"><strong>רכז הנגישות</strong>biskimbezol@gmail.com · וואטסאפ 058-4301446</div></article></section>
+</div>
+
 <div id="v-faq" class="view page" hidden>
   <section class="fgrid">
     <div class="fside">
@@ -753,7 +988,7 @@ html{overflow-x:clip}
     </div>
     <div class="fgroup">
       <h2>איסוף ומשלוח</h2>
-      <details name="faq"><summary>איך מקבלים את ההזמנה?</summary><p>אוספים מבאר שבע או מבית שמש ללא עלות, או מקבלים משלוח לסטודיו בעלות קבועה שמופיעה בסיכום ההזמנה, לפני מע״מ.</p></details>
+      <details name="faq"><summary>איך מקבלים את ההזמנה?</summary><p>אוספים מבאר שבע או מבית שמש ללא עלות, או מקבלים משלוח לסטודיו בעלות קבועה שמופיעה בסיכום ההזמנה, לפני מע״מ. המשלוחים מתואמים מול כל לקוח ולפי שיקול דעת העסק, ומועדי האספקה נקבעים בתיאום.</p></details>
       <details name="faq"><summary>תוך כמה זמן ההזמנה מוכנה?</summary><p>הזמנות גדולות אנחנו משתדלים להכין תוך ימים ספורים. לפני חגים הדגמים המבוקשים נגמרים מהר, אז כדאי להזמין מוקדם.</p></details>
       <details name="faq"><summary>מה קורה אם כלי הגיע שבור?</summary><p>קורה לפעמים שכלי או שניים נשברים בדרך. ספרו לנו. אם עוד לא שילמתם, נוריד את היחידות האלה מדרישת התשלום. אם כבר שילמתם, הסכום יקוזז מההזמנה הבאה.</p></details>
     </div>
@@ -763,7 +998,7 @@ html{overflow-x:clip}
 
 <div id="v-product" class="view prod" hidden></div>
 
-<footer><span>קופסת הביסק · באר שבע, בית שמש</span><span><a href="#about" class="adm-link">אודות</a> · <a href="#contact" class="adm-link">צור קשר</a> · <a href="#faq" class="adm-link">שאלות ותשובות</a></span><span>058-4301446 · biskimbezol@gmail.com</span></footer>
+<footer><span>קופסת הביסק · באר שבע, בית שמש</span><span><a href="#about" class="adm-link">אודות</a> · <a href="#contact" class="adm-link">צור קשר</a> · <a href="#faq" class="adm-link">שאלות ותשובות</a></span><span>058-4301446 · biskimbezol@gmail.com</span><nav class="flegal" aria-label="מסמכים משפטיים"><a href="#legal/terms">תנאי שימוש</a> · <a href="#legal/privacy">פרטיות</a> · <a href="#legal/cancel">ביטולים והחזרות</a> · <a href="#legal/shipping">משלוחים</a> · <a href="#legal/liability">אחריות ובטיחות</a> · <a href="#legal/ip">קניין רוחני</a> · <a href="#legal/access">נגישות</a></nav></footer>
 
 <div class="veil" id="veil"></div>
 <aside class="drawer" id="drawer" aria-label="סל הקניות">
@@ -830,10 +1065,10 @@ const EN={
  'דירוג לקוחות':'Customer ranking','לקוח':'Customer','ציון':'Score','דרגה':'Level','12 חודשים':'12 months','הזמנה אחרונה':'Last order','הצעה מוצעת':'Suggested offer',
  'איך מחושב הציון':'How the score works','היקף רכישות':'Purchase volume','תדירות הזמנות':'Order frequency','עדכניות':'Recency','הזיזו את המשקלים והדירוג מתעדכן מיד.':'Move the weights and the ranking updates right away.',
  'הזמנות לטיפול':'Orders to handle','ביקוש שמחכה למלאי':'Demand waiting for stock','כל הלקוחות והמספרים במסך הזה הם נתוני הדגמה.':'All customers and numbers on this screen are sample data.',
- 'אודות':'About','ראשי':'Home','קטלוג מוצרים':'Catalogue','כל הדגמים, המחירים והזמינות, במקום אחד.':'All the pieces, prices and availability in one place.','לקטלוג המלא':'To the full catalogue',
+ 'אודות':'About','תנאי שימוש':'Terms of use','פרטיות':'Privacy','ביטולים והחזרות':'Cancellations and returns','משלוחים':'Shipping','אחריות ובטיחות':'Liability and safety','קניין רוחני':'Intellectual property','נגישות':'Accessibility','ראשי':'Home','קטלוג מוצרים':'Catalogue','כל הדגמים, המחירים והזמינות, במקום אחד.':'All the pieces, prices and availability in one place.','לקטלוג המלא':'To the full catalogue',
  'שם הסטודיו או העסק, כפי שיופיע בחשבונית המס':'Studio or business name, as it should appear on the tax invoice',
  'השם שיירשם בחשבונית המס. כדאי לרשום אותו בדיוק כפי שהוא רשום אצלכם.':'This is the name printed on your tax invoice (חשבונית מס), so please enter it exactly as it is registered.',
- 'אוספים מבאר שבע או מבית שמש ללא עלות, או מקבלים משלוח לסטודיו בעלות קבועה שמופיעה בסיכום ההזמנה, לפני מע״מ.':'Pick up in Be’er Sheva or Beit Shemesh at no charge, or have it delivered to your studio for a fixed fee shown in the order summary, before VAT.','צור קשר':'Contact','ביסק זה כל מה':'Bisque is all','שאנחנו עושים':'we do',
+ 'אוספים מבאר שבע או מבית שמש ללא עלות, או מקבלים משלוח לסטודיו בעלות קבועה שמופיעה בסיכום ההזמנה, לפני מע״מ. המשלוחים מתואמים מול כל לקוח ולפי שיקול דעת העסק, ומועדי האספקה נקבעים בתיאום.':'Pick up in Be’er Sheva or Beit Shemesh at no charge, or have it delivered to your studio for a fixed fee shown in the order summary, before VAT. Deliveries are arranged case by case at our discretion, and delivery dates are agreed with you.','צור קשר':'Contact','ביסק זה כל מה':'Bisque is all','שאנחנו עושים':'we do',
  'קופסת הביסק מספקת כלי ביסק לסטודיואים לצביעת קרמיקה, לסדנאות ולחוגים. הכלים מגיעים לבנים, חלקים ומוכנים לצבע, כדי שתוכלו להתרכז במה שקורה סביב השולחן.':'Bisquebox supplies bisque to pottery painting studios, workshops and classes. The pieces arrive white, smooth and ready for colour, so you can focus on what happens around the table.',
  'לקטלוג':'See the catalogue','דברו איתנו':'Talk to us',
  'מה אנחנו עושים':'What we do','מגשים, קופסאות, יודאיקה וכלים לילדים. כל כלי נמכר בקרטון, ומגיע נקי ומוכן לצביעה ולשריפה.':'Trays, boxes, Judaica and kids’ pieces. Every piece is sold by the carton and arrives clean and ready to paint and fire.',
@@ -1053,7 +1288,7 @@ function drawAdmin(){
 }
 
 /* ---------- cart + checkout page ---------- */
-let placed=null, ckErr='', placing=false;
+let placed=null, ckErr='', placing=false, agreed=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shipV=()=>(document.querySelector('#ckform [name=ship]:checked')||{}).value||'bs';
 const shipTxt=v=>v==='del'?L('משלוח לסטודיו','Delivery to the studio'):v==='sh'?L('איסוף מבית שמש','Pickup in Beit Shemesh'):L('איסוף מבאר שבע','Pickup in Be’er Sheva');
@@ -1087,20 +1322,28 @@ function drawCheckout(){
     <div><dt>${ship==='del'?L('משלוח לסטודיו','Delivery to the studio'):shipTxt(ship)}</dt><dd>${ship==='del'?cur(fee):L('ללא עלות','no charge')}</dd></div>
     <div><dt>${L('מע״מ','VAT')} ${vatPct()}%</dt><dd>${cur(vatAmt)}</dd></div>
     <div class="tot"><dt>${L('סה״כ כולל מע״מ','Total incl. VAT')}</dt><dd>${cur(grand)}</dd></div></dl>
-    ${ship==='del'?`<small>${L('מחיר המשלוח הוא לפני מע״מ, והמע״מ מחושב על כל הסכום, כולל המשלוח.','The delivery price is before VAT, and VAT is calculated on the whole amount, delivery included.')}</small>`:''}
+    ${ship==='del'?`<small>${L('מחיר המשלוח הוא לפני מע״מ, והמע״מ מחושב על כל הסכום, כולל המשלוח. המשלוח מתואם מולכם לאחר ההזמנה, ובכפוף לאפשרות האספקה ליעד.','The delivery price is before VAT, and VAT is calculated on the whole amount, delivery included. Delivery is arranged with you after you order, subject to our ability to deliver to your location.')}</small>`:''}
     <ol class="steps"><li>${L('שולחים את ההזמנה מכאן.','You send the order from here.')}</li><li>${L('חוזרים אליכם בוואטסאפ או בטלפון, לאישור ההזמנה ולתיאום האספקה.','We get back to you on WhatsApp or by phone to confirm the order and arrange delivery.')}</li><li>${L('שולחים דרישת תשלום עם הסכום הסופי. משלמים בהעברה בנקאית, בביט או בפייבוקס, וגם בכרטיס אשראי, ומקבלים קבלה.','We send a payment request with the final amount. You pay by bank transfer, Bit or PayBox, or by card, and receive a receipt.')}</li></ol>
+    <label class="agree"><input type="checkbox" id="ck-agree" ${agreed?'checked':''}><span>${L('קראתי ואני מסכים/ה ל','I have read and agree to the ')}<a href="#legal/terms" target="_blank" rel="noopener">${L('תנאי השימוש','terms of use')}</a>${L(', ל','; the ')}<a href="#legal/cancel" target="_blank" rel="noopener">${L('מדיניות הביטולים וההחזרות','cancellation and returns policy')}</a>${L(', ל','; the ')}<a href="#legal/shipping" target="_blank" rel="noopener">${L('מדיניות המשלוחים','shipping policy')}</a>${L(' ול',' and the ')}<a href="#legal/privacy" target="_blank" rel="noopener">${L('מדיניות הפרטיות','privacy policy')}</a></span></label>
     <button class="btn solid" data-place ${placing?'disabled':''}>${placing?L('שולחים...','Sending...'):L('שליחת הזמנה','Place order')}</button>
     <p class="cmsg err" role="alert">${ckErr}</p>
     <small>${L('המחירים באתר לפני מע״מ. לא מזינים פרטי תשלום באתר.','Prices on the site are before VAT. No payment details are entered on the site.')}</small>`;
 }
 
 /* ---------- routing ---------- */
+const LEGAL=["terms", "privacy", "cancel", "shipping", "liability", "ip", "access"];
+function drawLegal(k){
+  if(!LEGAL.includes(k))k='terms';
+  document.querySelectorAll('.lart').forEach(a=>a.hidden=a.dataset.lg!==k);
+  document.querySelectorAll('.ltabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.lt===k?'true':'false'));
+  const h1=document.querySelector(`.lart[data-lg="${k}"] h1`); document.title='קופסת הביסק · '+h1.textContent;
+}
 function route(){
   const h=location.hash.slice(1);
   if(h==='shop'){location.replace('#catalog');return}
   const pm=/^p-(\d+)$/.exec(h), prod=!!(pm&&PB[+pm[1]]), cm=/^catalog(?:\/([a-z]+))?$/.exec(h);
-  const ck=h==='checkout', pg=h==='about'||h==='contact'||h==='faq'||ck||!!cm, wasCat=!$('#v-catalog').hidden;
-  $('#v-home').hidden=prod||pg; $('#v-catalog').hidden=!cm; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-product').hidden=!prod;
+  const lm=/^legal(?:\/([a-z]+))?$/.exec(h), ck=h==='checkout', pg=h==='about'||h==='contact'||h==='faq'||ck||!!cm||!!lm, wasCat=!$('#v-catalog').hidden;
+  $('#v-home').hidden=prod||pg; $('#v-catalog').hidden=!cm; $('#v-about').hidden=h!=='about'; $('#v-contact').hidden=h!=='contact'; $('#v-faq').hidden=h!=='faq'; $('#v-legal').hidden=!lm; if(lm)drawLegal(lm[1]); $('#v-checkout').hidden=!ck; if(ck){ckErr='';drawCheckout()} $('#v-product').hidden=!prod;
   if(cm){catKey=cm[1]||'all';lastCat=h;draw();if(!wasCat)scrollTo(0,0);watch();return}
   if(pg){scrollTo(0,0);watch();return}
   if(prod){curP=+pm[1];pq=1;gi=0;drawProduct();scrollTo(0,0);return}
@@ -1122,11 +1365,11 @@ document.addEventListener('click',e=>{
   else if(b=e.target.closest('[data-place]')){
     if(placing)return;
     const v=id=>$('#'+id).value.trim(), ship=shipV(), ids=Object.keys(cart);
-    ckErr=!v('ck-name')||!v('ck-phone')?L('חסרים שם וטלפון.','Please add a name and a phone number.'):ship==='del'&&!v('ck-addr')?L('חסרה כתובת למשלוח.','Please add a delivery address.'):'';
+    ckErr=!agreed?L('כדי לשלוח הזמנה יש לאשר את התנאים.','To place the order, please accept the terms.'):!v('ck-name')||!v('ck-phone')?L('חסרים שם וטלפון.','Please add a name and a phone number.'):ship==='del'&&!v('ck-addr')?L('חסרה כתובת למשלוח.','Please add a delivery address.'):'';
     if(ckErr||!ids.length){drawCheckout();return}
     const sub=ids.reduce((s,i)=>s+price(PB[i])*cart[i],0), fee=ship==='del'?SETTINGS.delivery_fee:0, base=sub+fee, n=ids.reduce((s,i)=>s+cart[i],0), phone=v('ck-phone'), email=v('ck-email');
     placing=true; drawCheckout();
-    sbPlaceOrder({p_name:v('ck-name'),p_studio:v('ck-studio')||null,p_phone:phone,p_email:email||null,p_ship:ship,p_address:ship==='del'?v('ck-addr'):null,p_note:v('ck-note')||null,
+    sbPlaceOrder({p_name:v('ck-name'),p_studio:v('ck-studio')||null,p_phone:phone,p_email:email||null,p_ship:ship,p_address:ship==='del'?v('ck-addr'):null,p_note:((v('ck-note')?v('ck-note')+'\n':'')+'[אושרו תנאי האתר '+new Date().toLocaleString('he-IL',{timeZone:'Asia/Jerusalem'})+']'),
       p_items:ids.map(i=>({product_id:+i,cartons:cart[i]}))})
       .then(id=>{placed={id,total:base+vat(base),n,phone,email,ship,fee};cart={};ckErr='';placing=false;try{drawCart();scrollTo(0,0)}catch(e){console.error(e)}},
         err=>{console.error('place_order failed',err);ckErr=L('לא הצלחנו לשלוח את ההזמנה. נסו שוב, או כתבו לנו בוואטסאפ.','We could not send the order. Please try again, or message us on WhatsApp.')+`<br><small dir="ltr">${esc([err.status,err.code,err.message].filter(Boolean).join(' · ').slice(0,200))}</small>`;placing=false;drawCheckout()})}
@@ -1149,6 +1392,7 @@ document.addEventListener('click',e=>{
 });
 $('#cartBtn').onclick=()=>openCart(true);
 $('#closeCart').onclick=$('#veil').onclick=()=>openCart(false);
+document.addEventListener('change',e=>{if(e.target.id==='ck-agree'){agreed=e.target.checked;if(agreed&&ckErr){ckErr='';drawCheckout()}}});
 $('#send').onclick=()=>{openCart(false);location.hash='checkout'};
 document.addEventListener('input',e=>{const m={wv:'v',wf:'f',wr:'r'}[e.target.id];if(m){W[m]=+e.target.value;drawAdmin()}});
 document.addEventListener('change',e=>{if(e.target.name==='ship'){$('#ckAddrL').hidden=e.target.value!=='del';drawCheckout()}
