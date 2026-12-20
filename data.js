@@ -32,14 +32,24 @@ async function sbFetch(path, opts = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+/* delivery fee and VAT rate: the website and the orders both read them from the store_settings table */
+const SETTINGS = { delivery_fee: 50, vat_rate: 0.18 };
+
 async function loadProducts() {
-  const [rows, avail] = await Promise.all([
-    sbFetch('products?select=id,sku,name,category,units_per_carton,price,image&active=eq.true&order=id'),
+  const [rows, avail, settings] = await Promise.all([
+    // today's price (sale price during a sale), the regular price, and the "new" flag
+    sbFetch('products_public?select=id,sku,name,category,units_per_carton,price,regular_price,on_sale,sale_ends,is_new,image&order=id')
+      .catch(() => sbFetch('products?select=id,sku,name,category,units_per_carton,price,image&active=eq.true&order=id')),
     // in_stock / preorder / soldout, worked out by the database. If it is not available, everything counts as in stock.
     sbFetch('product_availability?select=id,status').catch(() => []),
+    sbFetch('store_settings?select=delivery_fee,vat_rate&limit=1').catch(() => []),
   ]);
+  if (settings[0]) { SETTINGS.delivery_fee = Number(settings[0].delivery_fee); SETTINGS.vat_rate = Number(settings[0].vat_rate); }
   const st = {}; avail.forEach(a => { st[a.id] = a.status; });
-  P = rows.map(r => ({ id: r.id, sku: r.sku, name: r.name, price: Number(r.price), img: r.image, cat: r.category, st: st[r.id] || 'in_stock' }));
+  P = rows.map(r => ({
+    id: r.id, sku: r.sku, name: r.name, price: Number(r.price), img: r.image, cat: r.category, st: st[r.id] || 'in_stock',
+    on_sale: !!r.on_sale, regular_price: r.regular_price == null ? null : Number(r.regular_price), sale_ends: r.sale_ends || null, is_new: !!r.is_new,
+  }));
   P.forEach((p, i) => { PB[p.id] = p; UNITS[p.id] = rows[i].units_per_carton; });
 }
 
