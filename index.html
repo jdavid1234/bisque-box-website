@@ -54,6 +54,12 @@ h1,h2{font-weight:300;line-height:1.2}
 .p:hover img{transform:scale(1.5)}
 .p h3{font-weight:400;font-size:15px;letter-spacing:.04em;margin-top:14px}
 .p .pr{font-size:14px;color:var(--soft);margin:2px 0 12px}
+.p .ph{position:relative}
+.stag{position:absolute;top:10px;inset-inline-start:10px;background:var(--paper);color:var(--ink);font-size:12px;letter-spacing:.06em;padding:4px 12px;border-radius:99px;border:1px solid var(--line)}
+.stag.so{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.p.out .ph img{opacity:.45}
+.p button[disabled],.btn[disabled]{opacity:.5;cursor:not-allowed;pointer-events:none}
+.stnote{font-size:14px;color:var(--soft);margin:10px 0}
 .p .sku{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--soft);opacity:.8;margin-top:3px;}
 .p button{width:100%;padding:9px;border:1px solid var(--tan);font-size:13px;font-weight:400;letter-spacing:.1em;transition:background .3s,color .3s,border-color .3s}
 .p button:hover,.p button.ok{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -856,8 +862,11 @@ const DESC=[
 let curP=null, pq=1, gi=0;
 const GAL={1:'fa46850db03a46ad9ab9bda11ed2b08c',4:'cca07384299a429cb265be6ce02d06f3',5:'264b7a036715424d8c71270165f7a970',6:'091d55829dcb4845b0a1dc5350c9d2d0',9:'a55016201b094e159deb74c7c4023b0e',10:'16fecb2a8b9046ccadf4586895d5a6bb',11:'ace15119ab6243258fad9a71163ab24c',14:'5cc38e9938e141e69614f644f89a1894',17:'8788a34e663d414f9fe1f6595e96e801',18:'c3733710e09a4db8a62fe7427bff38be'};
 const shots=p=>[PIMG(p.img)].concat(GAL[p.id]?['media/extra/ad3059_'+GAL[p.id]+'_mv2.jpg']:[]);
+const stTag=p=>p.st==='soldout'?`<span class="stag so">${L('אזל מהמלאי','Sold out')}</span>`:p.st==='preorder'?`<span class="stag">${L('הזמנה מראש','Pre-order')}</span>`:'';
+const addLbl=p=>p.st==='soldout'?L('אזל מהמלאי','Sold out'):p.st==='preorder'?L('הזמנה מראש','Pre-order'):t('הוספה לסל');
+const stNote=p=>p.st==='soldout'?`<p class="stnote">${L('המוצר אזל כרגע מהמלאי.','This piece is currently sold out.')}</p>`:p.st==='preorder'?`<p class="stnote">${L('המוצר אזל כרגע מהמלאי וצפוי להגיע. אפשר להזמין מראש, ונעדכן אתכם על מועד האספקה.','Currently out of stock, with more on the way. You can pre-order and we will tell you when it will be ready.')}</p>`:'';
 const unitsTxt=p=>`${UNITS[p.id]} ${L('יח׳ בקרטון','per carton')}`;
-const card=(p,i)=>`<article class="p rv" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}"></div><h3>${pname(p)}</h3><div><span class="sku" dir="ltr">${p.sku}</span></div></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}">${t('הוספה לסל')}</button></article>`;
+const card=(p,i)=>`<article class="p rv${p.st==='soldout'?' out':''}" style="--i:${i%4}"><a class="pl" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="${PIMG(p.img)}" alt="${pname(p)}">${stTag(p)}</div><h3>${pname(p)}</h3><div><span class="sku" dir="ltr">${p.sku}</span></div></a><div class="pr">${cur(price(p))} ${t('לקרטון')}</div><div class="un">${unitsTxt(p)}</div><button data-add="${p.id}"${p.st==='soldout'?' disabled':''}>${addLbl(p)}</button></article>`;
 function drawProduct(){
   if(curP===null)return; const p=PB[curP], u=UNITS[p.id], pr=price(p), sh=shots(p);
   const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
@@ -874,7 +883,7 @@ function drawProduct(){
         <div><dt>${L('יוצא ליחידה','Works out per unit')}</dt><dd>${(pr/u).toFixed(2)} ${L('₪','NIS')}</dd></div>
         <div><dt>${L('החומר','Material')}</dt><dd>${L('ביסק לבן, שרוף פעם אחת','White bisque, fired once')}</dd></div>
       </dl>
-      <div class="buy"><div class="qty"><button data-pq="-1" aria-label="${L('פחות','Less')}">−</button><span>${pq}</span><button data-pq="1" aria-label="${L('עוד','More')}">+</button></div><button class="btn solid" data-addq>${L('הוספה לסל','Add to cart')}</button></div>
+      ${stNote(p)}${p.st==='soldout'?`<div class="buy"><button class="btn solid" disabled>${L('אזל מהמלאי','Sold out')}</button></div>`:`<div class="buy"><div class="qty"><button data-pq="-1" aria-label="${L('פחות','Less')}">−</button><span>${pq}</span><button data-pq="1" aria-label="${L('עוד','More')}">+</button></div><button class="btn solid" data-addq>${addLbl(p)}</button></div>`}
       <span class="sub">${pq} ${L(pq===1?'קרטון':'קרטונים',pq===1?'carton':'cartons')} · ${pq*u} ${L('יחידות','units')} · ${cur(pr*pq)}</span>
     </div>
   </section>
@@ -1023,7 +1032,7 @@ function drawCheckout(){
   $('#ckItems').innerHTML=ids.map(i=>`<div class="cki"><a class="ph" href="#p-${i}"><img src="${PIMG(PB[i].img)}" alt=""></a>
     <div class="nm">${pname(PB[i])}<small>${cur(price(PB[i]))} ${L('לקרטון','per carton')} · ${UNITS[i]} ${L('יח׳ בקרטון','per carton')}</small></div>
     <div class="qty"><button data-cq="${i}:-1" aria-label="${L('פחות','Less')}">−</button><span>${cart[i]}</span><button data-cq="${i}:1" aria-label="${L('עוד','More')}">+</button></div>
-    <span class="tt">${cur(price(PB[i])*cart[i])}</span><button class="rm" data-rm="${i}" aria-label="${L('הסרה מהסל','Remove from cart')}">✕</button></div>`).join('');
+    <span class="tt">${cur(price(PB[i])*cart[i])}</span><button class="rm" data-rm="${i}" aria-label="${L('הסרה מהסל','Remove from cart')}">✕</button></div>`).join('')+(ids.some(i=>PB[i].st==='preorder')?`<p class="stnote">${L('חלק מהפריטים בהזמנה מראש. נעדכן אתכם על מועד האספקה.','Some items are pre-orders. We will tell you when they will be ready.')}</p>`:'');
   $('#ckSum').innerHTML=`<h2>${L('סיכום הזמנה','Order summary')}</h2>
     <dl class="spec"><div><dt>${ctn(n)} · ${units} ${L('יחידות','units')}</dt><dd>${cur(full)}</dd></div>
     <div><dt>${L('מע״מ 18%','VAT 18%')}</dt><dd>${cur(vat(total))}</dd></div>
@@ -1056,7 +1065,7 @@ document.addEventListener('click',e=>{
   let b;
   if(b=e.target.closest('[data-c]')){cat=b.dataset.c;draw()}
   else if(b=e.target.closest('[data-cat]')){cat=b.dataset.cat;draw()}
-  else if(b=e.target.closest('[data-add]')){sent=false;placed=null;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;drawCart();b.classList.add('ok');b.textContent=t('נוסף לסל');setTimeout(()=>{b.classList.remove('ok');b.textContent=t('הוספה לסל')},1100)}
+  else if(b=e.target.closest('[data-add]')){if(!PB[b.dataset.add]||PB[b.dataset.add].st==='soldout')return;sent=false;placed=null;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;drawCart();b.classList.add('ok');b.textContent=t('נוסף לסל');const bp=PB[b.dataset.add];setTimeout(()=>{b.classList.remove('ok');b.textContent=addLbl(bp)},1100)}
   else if(b=e.target.closest('[data-rm]')){delete cart[b.dataset.rm];drawCart()}
   else if(b=e.target.closest('[data-cq]')){const [i,d]=b.dataset.cq.split(':');cart[i]=Math.max(1,cart[i]+ +d);drawCart()}
   else if(b=e.target.closest('[data-place]')){
@@ -1068,8 +1077,8 @@ document.addEventListener('click',e=>{
     placing=true; drawCheckout();
     sbPlaceOrder({p_name:v('ck-name'),p_studio:v('ck-studio')||null,p_phone:phone,p_email:email||null,p_ship:ship,p_address:ship==='del'?v('ck-addr'):null,p_note:v('ck-note')||null,
       p_items:ids.map(i=>({product_id:+i,cartons:cart[i]}))})
-      .then(id=>{placed={id,total:sub+vat(sub),n,phone,email,ship};cart={};ckErr='';placing=false;drawCart();scrollTo(0,0)})
-      .catch(()=>{ckErr=L('לא הצלחנו לשלוח את ההזמנה. נסו שוב, או כתבו לנו בוואטסאפ.','We could not send the order. Please try again, or message us on WhatsApp.');placing=false;drawCheckout()})}
+      .then(id=>{placed={id,total:sub+vat(sub),n,phone,email,ship};cart={};ckErr='';placing=false;try{drawCart();scrollTo(0,0)}catch(e){console.error(e)}},
+        err=>{console.error('place_order failed',err);ckErr=L('לא הצלחנו לשלוח את ההזמנה. נסו שוב, או כתבו לנו בוואטסאפ.','We could not send the order. Please try again, or message us on WhatsApp.')+`<br><small dir="ltr">${esc([err.status,err.code,err.message].filter(Boolean).join(' · ').slice(0,200))}</small>`;placing=false;drawCheckout()})}
   else if(b=e.target.closest('[data-ckpay]')){placed.paid=true;const o=orders.find(o=>o.id===placed.id);if(o&&member){o.pay='paid';drawOrders();drawAccount()}drawCheckout()}
   else if(b=e.target.closest('[data-of]')){ordF=b.dataset.of;drawOrders()}
   else if(b=e.target.closest('[data-oid]')){const id=+b.dataset.oid;openId=openId===id?null:id;drawOrders()}
@@ -1079,7 +1088,7 @@ document.addEventListener('click',e=>{
   else if(b=e.target.closest('[data-copy]')){const v=b.dataset.copy,done=()=>{b.textContent=t('הועתק');setTimeout(()=>b.textContent=t('העתקה'),1400)};try{navigator.clipboard.writeText(v).then(done,()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})}catch(x){}}
   else if(b=e.target.closest('[data-shot]')){gi=+b.dataset.shot;const m=$('#mainShot');m.style.opacity=0;setTimeout(()=>{m.src=shots(PB[curP])[gi];m.style.opacity=1},180);document.querySelectorAll('[data-shot]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(b=e.target.closest('[data-pq]')){pq=Math.max(1,pq+ +b.dataset.pq);drawProduct()}
-  else if(b=e.target.closest('[data-addq]')){sent=false;placed=null;cart[curP]=(cart[curP]||0)+pq;drawCart();openCart(true)}
+  else if(b=e.target.closest('[data-addq]')){if(!PB[curP]||PB[curP].st==='soldout')return;sent=false;placed=null;cart[curP]=(cart[curP]||0)+pq;drawCart();openCart(true)}
   else if(b=e.target.closest('[data-af]')){admF=b.dataset.af;drawAdmin()}
   else if(b=e.target.closest('[data-send]')){CUST[b.dataset.send].sent=true;drawAdmin()}
   else if(b=e.target.closest('[data-q]')){QUEUE[b.dataset.q].done=true;drawAdmin()}
