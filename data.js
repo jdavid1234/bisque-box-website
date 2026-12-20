@@ -20,14 +20,26 @@ async function sbFetch(path, opts = {}) {
     headers: Object.assign({ apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, opts.headers || {}),
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
-  if (!res.ok) throw new Error('Supabase ' + res.status + ': ' + (await res.text()));
   const text = await res.text();
+  if (!res.ok) {
+    let d = {};
+    try { d = JSON.parse(text); } catch (e) { d = { message: text }; }
+    console.error('Supabase error', res.status, d);
+    const err = new Error(d.message || ('HTTP ' + res.status));
+    err.status = res.status; err.code = d.code || '';
+    throw err;
+  }
   return text ? JSON.parse(text) : null;
 }
 
 async function loadProducts() {
-  const rows = await sbFetch('products?select=id,sku,name,category,units_per_carton,price,image&active=eq.true&order=id');
-  P = rows.map(r => ({ id: r.id, sku: r.sku, name: r.name, price: Number(r.price), img: r.image, cat: r.category }));
+  const [rows, avail] = await Promise.all([
+    sbFetch('products?select=id,sku,name,category,units_per_carton,price,image&active=eq.true&order=id'),
+    // in_stock / preorder / soldout, worked out by the database. If it is not available, everything counts as in stock.
+    sbFetch('product_availability?select=id,status').catch(() => []),
+  ]);
+  const st = {}; avail.forEach(a => { st[a.id] = a.status; });
+  P = rows.map(r => ({ id: r.id, sku: r.sku, name: r.name, price: Number(r.price), img: r.image, cat: r.category, st: st[r.id] || 'in_stock' }));
   P.forEach((p, i) => { PB[p.id] = p; UNITS[p.id] = rows[i].units_per_carton; });
 }
 
