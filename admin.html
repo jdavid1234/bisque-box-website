@@ -248,6 +248,13 @@ function dashboard() {
 }
 
 /* ---------- Orders ---------- */
+const sumitBadge = o => o.sumit_document_id ? badge('draft ready', 'green') : o.sumit_error ? badge('error', 'red') : (o.status === 'cancelled' ? '<span class="muted">—</span>' : badge('waiting', 'gray'));
+function sumitBox(o) {
+  if (o.status === 'cancelled') return '';
+  if (o.sumit_document_id) return `<div class="note"><b>Sumit:</b> payment request draft created ${fd(o.sumit_created_at)}${o.sumit_document_number ? ' · no. ' + esc(o.sumit_document_number) : ''}. Open Sumit → documents → drafts to edit it and send it to the client. ${o.sumit_download_url ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(o.sumit_download_url)}">Preview</a> ` : ''}<button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}" data-force="1">Create a new draft</button></div>`;
+  if (o.sumit_error) return `<div class="note warn"><b>Sumit could not create the draft:</b> ${esc(o.sumit_error)} <button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}">Try again</button></div>`;
+  return `<div class="note"><b>Sumit:</b> no draft yet. It is created automatically a few seconds after an order arrives. <button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}">Create draft in Sumit now</button></div>`;
+}
 function orders() {
   const f = FILT.orders, years = [...new Set(D.orders.map(o => yearOf(o.created_at)))].sort().reverse();
   const q = f.q.toLowerCase();
@@ -258,8 +265,8 @@ function orders() {
     <select data-filter="orders.st"><option value="">All statuses</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${f.st === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>
     <select data-filter="orders.src"><option value="">All sources</option>${Object.entries(SRC).map(([k, v]) => `<option value="${k}" ${f.src === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>
     <select data-filter="orders.yr"><option value="">All years</option>${years.map(y => `<option ${f.yr === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
-  <div class="table-wrap"><table><thead><tr><th>#</th><th>Date</th><th>Client</th><th>Source</th><th>Cartons</th><th>Status</th><th class="r">Total (incl. VAT)</th></tr></thead><tbody>
-  ${rows.map(o => `<tr class="click" data-act="order-open" data-id="${o.id}"><td class="mono">#${o.id}</td><td>${fd(o.created_at)}</td><td>${esc(clientName(o))}<div class="muted">${esc(o.name)}</div></td><td>${badge(...SRC[o.source])}</td><td class="mono">${orderCartons(o)}</td><td>${stBadge(o.status)}</td><td class="r mono">${money(o.total)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">No orders match.</td></tr>'}
+  <div class="table-wrap"><table><thead><tr><th>#</th><th>Date</th><th>Client</th><th>Source</th><th>Cartons</th><th>Status</th><th>Sumit</th><th class="r">Total (incl. VAT)</th></tr></thead><tbody>
+  ${rows.map(o => `<tr class="click" data-act="order-open" data-id="${o.id}"><td class="mono">#${o.id}</td><td>${fd(o.created_at)}</td><td>${esc(clientName(o))}<div class="muted">${esc(o.name)}</div></td><td>${badge(...SRC[o.source])}</td><td class="mono">${orderCartons(o)}</td><td>${stBadge(o.status)}</td><td>${sumitBadge(o)}</td><td class="r mono">${money(o.total)}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">No orders match.</td></tr>'}
   </tbody></table></div>`;
 }
 function orderModal(id) {
@@ -276,6 +283,7 @@ function orderModal(id) {
     <div class="sec">Items</div>
     <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Qty</th><th class="r">Per carton</th><th class="r">Total</th></tr></thead><tbody>${items}</tbody></table></div>
     <div class="totals" id="oTot"></div>
+    ${sumitBox(o)}
     <div class="sec">Handling</div>
     <div class="form-grid">
       ${field('Status', sel('status', Object.entries(ST).map(([k, v]) => [k, v[0]]), o.status))}
@@ -576,6 +584,7 @@ function settings() {
     ${field('VAT rate (%)', inp('vat', Math.round(num(s.vat_rate) * 1000) / 10, 'number', 'step="0.1" min="0" max="100" required'))}</div>
     <div class="note" style="margin-top:16px">These two numbers are used by the website checkout, by website orders and by manual orders. Orders already placed keep the numbers they were placed with.</div>
     <div class="mf"><button class="btn btn-primary">Save</button></div></form>
+  <div class="card" style="padding:22px;max-width:560px;margin-top:20px"><h3 style="padding:0 0 10px;border:0">Sumit connection</h3><p class="muted">Every new order automatically creates a draft payment request (חשבון עסקה) in Sumit. You review it in Sumit, edit if needed, and send it.</p><div style="margin-top:12px"><button class="btn btn-secondary" data-act="sumit-status">Check connection</button></div></div>
   <div class="card" style="padding:22px;max-width:560px;margin-top:20px"><h3 style="padding:0 0 10px;border:0">Your account</h3><p>Signed in as <b>${esc(S.email)}</b>.</p>
     <p class="muted" style="margin-top:8px">To change the password or add another admin, use the Supabase dashboard (Authentication → Users) and the <code>admin_users</code> table.</p></div>`;
 }
@@ -605,7 +614,28 @@ const ACT = {
   'msg-lead': el => { const c = byId(D.contacts, el.dataset.id); run(async () => { await api('leads', { method: 'POST', body: { name: c.name, business: c.studio, phone: c.phone, source: 'Website', notes: [c.topic, c.message].filter(Boolean).join(': ') } }); await api(`contact_requests?id=eq.${c.id}`, { method: 'PATCH', body: { handled: true } }); }, 'Added as a lead', true); },
   'camp-new': () => campModal(null), 'camp-open': el => campModal(+el.dataset.id),
   'camp-del': el => { if (confirm('Delete this campaign?')) run(() => api(`campaigns?id=eq.${el.dataset.id}`, { method: 'DELETE' }), 'Deleted'); },
-  'rep-csv': csvDownload
+  'rep-csv': csvDownload,
+  async 'sumit-make'(el) {
+    const id = +el.dataset.id, force = el.dataset.force === '1';
+    if (force && !confirm('Create another draft in Sumit for this order? (Use this only if you deleted the previous one.)')) return;
+    el.disabled = true; toast('Creating the draft in Sumit…');
+    try {
+      await ensureFresh();
+      const r = await fetch(`${URL_}/functions/v1/sumit-draft`, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + S.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: id, force }) });
+      const j = await r.json().catch(() => ({}));
+      await loadAll(); render(); orderModal(id);
+      if (j.ok) toast('Draft created in Sumit'); else toast(r.status === 404 ? 'The Sumit function is not installed yet (see the setup steps).' : (j.error || 'Sumit error ' + r.status), true);
+    } catch (e) { toast(e.message, true); el.disabled = false; }
+  },
+  async 'sumit-status'(el) {
+    try {
+      await ensureFresh();
+      const r = await fetch(`${URL_}/functions/v1/sumit-draft`, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + S.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'status' }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 404) return toast('The function “sumit-draft” is not installed yet.', true);
+      toast(j.configured ? 'Sumit keys are set ✓' + (j.webhook ? ' · automatic drafts are armed ✓' : ' · WEBHOOK_SECRET is missing, so drafts will not be automatic') : (j.error || 'Sumit keys are not set yet.'), !j.configured);
+    } catch (e) { toast(e.message, true); }
+  }
 };
 
 const FORMS = {
