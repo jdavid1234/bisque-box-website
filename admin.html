@@ -251,7 +251,10 @@ function dashboard() {
 const sumitBadge = o => o.sumit_document_id ? badge('draft ready', 'green') : o.sumit_error ? badge('error', 'red') : (o.status === 'cancelled' ? '<span class="muted">—</span>' : badge('waiting', 'gray'));
 function sumitBox(o) {
   if (o.status === 'cancelled') return '';
-  if (o.sumit_document_id) return `<div class="note"><b>Sumit:</b> payment request draft created ${fd(o.sumit_created_at)}${o.sumit_document_number ? ' · no. ' + esc(o.sumit_document_number) : ''}. Open Sumit → documents → drafts to edit it and send it to the client. ${o.sumit_download_url ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(o.sumit_download_url)}">Preview</a> ` : ''}<button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}" data-force="1">Create a new draft</button></div>`;
+  const changed = o.sumit_document_id && o.edited_at && o.sumit_created_at && new Date(o.edited_at) > new Date(o.sumit_created_at);
+  const prev = o.sumit_previous ? `<div class="muted" style="margin-top:6px">Earlier draft(s) from this order: ${esc(o.sumit_previous)}. They are still in Sumit until you delete them there.</div>` : '';
+  if (changed) return `<div class="note warn"><b>Sumit:</b> you changed this order after the draft${o.sumit_document_number ? ' (no. ' + esc(o.sumit_document_number) + ')' : ''} was made, so that draft is out of date. Create an updated draft, then delete the old one in Sumit so you don't send both. <button type="button" class="btn btn-primary btn-sm" data-act="sumit-make" data-id="${o.id}" data-force="1">Create updated draft</button>${prev}</div>`;
+  if (o.sumit_document_id) return `<div class="note"><b>Sumit:</b> payment request draft created ${fd(o.sumit_created_at)}${o.sumit_document_number ? ' · no. ' + esc(o.sumit_document_number) : ''}. Open Sumit → documents → drafts to edit it and send it to the client. ${o.sumit_download_url ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(o.sumit_download_url)}">Preview</a> ` : ''}<button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}" data-force="1">Create a new draft</button>${prev}</div>`;
   if (o.sumit_error) return `<div class="note warn"><b>Sumit could not create the draft:</b> ${esc(o.sumit_error)} <button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}">Try again</button></div>`;
   return `<div class="note"><b>Sumit:</b> no draft yet. It is created automatically a few seconds after an order arrives. <button type="button" class="btn btn-secondary btn-sm" data-act="sumit-make" data-id="${o.id}">Create draft in Sumit now</button></div>`;
 }
@@ -282,6 +285,7 @@ function orderModal(id) {
       ${o.customer_note ? `<dt>Customer note</dt><dd style="white-space:pre-wrap">${esc(o.customer_note)}</dd>` : ''}</dl>
     <div class="sec">Items</div>
     <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Qty</th><th class="r">Per carton</th><th class="r">Total</th></tr></thead><tbody>${items}</tbody></table></div>
+    ${o.status !== 'cancelled' ? `<div style="margin-top:10px"><button type="button" class="btn btn-secondary btn-sm" data-act="order-edit" data-id="${o.id}">✎ Edit items &amp; delivery</button></div>` : ''}
     <div class="totals" id="oTot"></div>
     ${sumitBox(o)}
     <div class="sec">Handling</div>
@@ -302,6 +306,30 @@ function orderModal(id) {
   const upd = () => { const f = $('#modalRoot form'), ship = num(f.shipping_cost.value), sub = num(o.subtotal), vat = Math.round((sub + ship) * num(o.vat_rate) * 100) / 100;
     $('#oTot').innerHTML = `<div><span>Items</span><span>${money(sub)}</span></div><div><span>Delivery</span><span>${money(ship)}</span></div><div><span>VAT ${Math.round(num(o.vat_rate) * 1000) / 10}%</span><span>${money(vat)}</span></div><div class="t"><span>Total</span><span>${money(sub + ship + vat)}</span></div>`; };
   upd(); $('#modalRoot form').shipping_cost.addEventListener('input', upd);
+}
+
+/* ---------- Edit an existing order ---------- */
+function editOrderModal(id) {
+  const o = D.orders.find(x => x.id === id); if (!o) return;
+  const old = {}; (o.order_items || []).forEach(i => { old[i.product_id] = (old[i.product_id] || 0) + num(i.cartons); });
+  NO = { edit: id, vat: o.vat_rate, old, items: (o.order_items || []).map(i => { const p = D.PB[i.product_id] || {}; return { pid: i.product_id, cartons: i.cartons, price: String(i.unit_price), label: p.sku ? p.sku + ' — ' + p.name : '' }; }) };
+  if (!NO.items.length) NO.items.push({ pid: null, cartons: 1, price: '', label: '' });
+  modal(`Edit order #${o.id}`, `<form id="eoForm" data-form="order-items" data-id="${o.id}">
+    ${['paid', 'shipped', 'delivered'].includes(o.status) ? `<div class="note warn" style="margin-bottom:12px">This order is already marked <b>${esc((ST[o.status] || [o.status])[0])}</b>. If a receipt or tax invoice was already issued for it, changing the items here will not change that document.</div>` : ''}
+    <div class="note" style="margin-bottom:12px">Stock is adjusted automatically: the old quantities go back, the new ones come out. Prices of lines you don't touch stay as they were. A product you add gets today's price (you can override it).</div>
+    <div class="sec">Products</div>
+    <div id="noRows"></div>
+    <button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" data-act="row-add">+ Add product</button>
+    <div class="totals" id="noTot"></div>
+    <div class="sec">Delivery</div>
+    <div class="form-grid">
+      ${field('Method', sel('ship_method', Object.entries(SHIP), o.ship_method))}
+      ${field('Delivery fee (before VAT)', inp('shipping', o.shipping_cost, 'number', 'step="0.01" min="0"'))}
+      ${field('Delivery address', inp('address', o.address), 'span2')}
+    </div>
+    <div class="mf"><button type="button" class="btn btn-secondary" data-act="order-open" data-id="${o.id}">Back</button><button class="btn btn-primary">Save changes</button></div>
+  </form>`, true);
+  noRows(); noTotals();
 }
 
 /* ---------- New manual order ---------- */
@@ -346,8 +374,9 @@ function noRows() {
 }
 function noInfo(it) {
   const p = D.PB[it.pid]; if (!p) return '';
-  const after = num(p.stock_cartons) - num(it.cartons);
-  return `<bdi>${esc(p.name)}</bdi> · ${p.units_per_carton} per carton · stock now ${qty(p.stock_cartons)}${after < 0 ? ` · <b class="low">will go to ${qty(after)} (more than in stock)</b>` : ` → ${qty(after)} after this order`}${onSale(p) ? ' · on sale' : ''}`;
+  const back = NO && NO.old ? (NO.old[it.pid] || 0) : 0, used = NO.items.filter(x => x.pid === it.pid).reduce((s, x) => s + num(x.cartons), 0);
+  const after = num(p.stock_cartons) + back - used;
+  return `<bdi>${esc(p.name)}</bdi> · ${p.units_per_carton} per carton · stock now ${qty(p.stock_cartons)}${after < 0 ? ` · <b class="low">will go to ${qty(after)} (more than in stock)</b>` : ` → ${qty(after)} after ${NO.old ? 'this change' : 'this order'}`}${onSale(p) ? ' · on sale' : ''}`;
 }
 function noSync() {
   document.querySelectorAll('#noRows .item-row').forEach((row, i) => {
@@ -358,11 +387,12 @@ function noSync() {
   });
 }
 function noTotals() {
-  const f = $('#noForm'); if (!f) return;
+  const f = $('#noForm') || $('#eoForm'); if (!f) return;
+  const vatRate = NO && NO.vat != null ? num(NO.vat) : num(D.settings.vat_rate);
   const sub = NO.items.reduce((s, it) => s + num(it.price) * num(it.cartons), 0);
   const ship = f.shipping.value !== '' ? num(f.shipping.value) : (f.ship_method.value === 'del' ? num(D.settings.delivery_fee) : 0);
-  const vat = Math.round((sub + ship) * num(D.settings.vat_rate) * 100) / 100;
-  $('#noTot').innerHTML = `<div><span>Items</span><span>${money(sub)}</span></div><div><span>Delivery</span><span>${money(ship)}</span></div><div><span>VAT ${Math.round(num(D.settings.vat_rate) * 1000) / 10}%</span><span>${money(vat)}</span></div><div class="t"><span>Total</span><span>${money(sub + ship + vat)}</span></div>`;
+  const vat = Math.round((sub + ship) * vatRate * 100) / 100;
+  $('#noTot').innerHTML = `<div><span>Items</span><span>${money(sub)}</span></div><div><span>Delivery</span><span>${money(ship)}</span></div><div><span>VAT ${Math.round(vatRate * 1000) / 10}%</span><span>${money(vat)}</span></div><div class="t"><span>Total</span><span>${money(sub + ship + vat)}</span></div>`;
 }
 function resolveProduct(label) {
   const t = label.trim().toLowerCase(); if (!t) return null;
@@ -595,6 +625,7 @@ const ACT = {
   close: closeModal, overlay: (el, e) => { if (e.target === el) closeModal(); },
   logout() { saveS(null); location.reload(); },
   'order-open': el => { closeModal(); orderModal(+el.dataset.id); },
+  'order-edit': el => { closeModal(); editOrderModal(+el.dataset.id); },
   'client-open': el => { closeModal(); clientModal(+el.dataset.id); }, 'client-new': () => clientModal(null),
   'client-order': el => { closeModal(); location.hash = '#/order-new'; setTimeout(() => { const s = $('#noClient'); if (s) { s.value = el.dataset.id; s.dispatchEvent(new Event('change', { bubbles: true })); } }, 60); },
   'client-del': el => { if (confirm('Delete this client? (Only possible if they have no orders.)')) run(() => api(`clients?id=eq.${el.dataset.id}`, { method: 'DELETE' }), 'Client deleted'); },
@@ -617,7 +648,7 @@ const ACT = {
   'rep-csv': csvDownload,
   async 'sumit-make'(el) {
     const id = +el.dataset.id, force = el.dataset.force === '1';
-    if (force && !confirm('Create another draft in Sumit for this order? (Use this only if you deleted the previous one.)')) return;
+    if (force && !confirm('Create a new draft in Sumit from the order as it is now? The earlier draft stays in Sumit, so delete it there to avoid sending both.')) return;
     el.disabled = true; toast('Creating the draft in Sumit…');
     try {
       await ensureFresh();
@@ -644,8 +675,24 @@ const FORMS = {
       status: st, shipping_cost: num(f.shipping_cost.value), payment_request_no: nullIf(f.payment_request_no.value.trim()), payment_method: nullIf(f.payment_method.value),
       receipt_no: nullIf(f.receipt_no.value.trim()), invoice_no: nullIf(f.invoice_no.value.trim()), expected_date: nullIf(f.expected_date.value), internal_note: nullIf(f.internal_note.value.trim())
     };
+    if (num(f.shipping_cost.value) !== num(o.shipping_cost)) body.edited_at = new Date().toISOString();
     body.paid_at = f.paid_on.value ? f.paid_on.value + 'T12:00:00+02:00' : (['paid', 'shipped', 'delivered'].includes(st) && !o.paid_at ? new Date().toISOString() : (o.paid_at || null));
     return run(() => api(`orders?id=eq.${id}`, { method: 'PATCH', body }), 'Order saved');
+  },
+  'order-items': async (f, id) => {
+    noSync();
+    const items = NO.items.filter(i => i.pid != null);
+    if (NO.items.some(i => i.label && i.pid == null)) return toast('One product line is not recognised. Pick it from the list.', true);
+    if (!items.length) return toast('The order needs at least one product. To remove the whole order, cancel it instead.', true);
+    if (f.ship_method.value === 'del' && !f.address.value.trim()) return toast('Add the delivery address.', true);
+    const over = [...new Set(items.map(i => i.pid))].filter(pid => num(D.PB[pid].stock_cartons) + (NO.old[pid] || 0) - items.filter(x => x.pid === pid).reduce((s, x) => s + num(x.cartons), 0) < 0);
+    if (over.length && !confirm('Some products will go below zero stock:\n' + over.map(pid => '• ' + D.PB[pid].name).join('\n') + '\n\nSave anyway?')) return;
+    const had = !!byId(D.orders, id).sumit_document_id;
+    const ok = await run(() => rpc('admin_update_order', {
+      p_order: id, p_ship: f.ship_method.value, p_address: f.address.value, p_shipping: f.shipping.value === '' ? null : num(f.shipping.value),
+      p_items: items.map(i => ({ product_id: i.pid, cartons: i.cartons, unit_price: num(i.price) }))
+    }), 'Order updated, stock adjusted');
+    if (ok) { NO = null; orderModal(id); if (had) toast('Order updated. Use “Create updated draft” to refresh the Sumit draft.'); }
   },
   'client-save': (f, id) => {
     const body = { name: f.name.value.trim(), business: nullIf(f.business.value.trim()), contact: nullIf(f.contact.value.trim()), phone: nullIf(f.phone.value.trim()), email: nullIf(f.email.value.trim()), city: nullIf(f.city.value.trim()), address: nullIf(f.address.value.trim()), tax_id: nullIf(f.tax_id.value.trim()), status: f.status.value, notes: nullIf(f.notes.value.trim()) };
@@ -703,7 +750,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.filter) { const [g, k] = t.dataset.filter.split('.'); FILT[g][k] = t.value; const pos = t.selectionStart; render(); const again = document.querySelector(`[data-filter="${t.dataset.filter}"]`); if (again && again.type === 'search') { again.focus(); try { again.setSelectionRange(pos, pos); } catch (x) { } } return; }
   if (t.closest('#noRows') && (t.classList.contains('no-qty') || t.classList.contains('no-price'))) { noSync(); noTotals(); }
-  if (t.closest('#noForm') && (t.name === 'shipping')) noTotals();
+  if ((t.closest('#noForm') || t.closest('#eoForm')) && (t.name === 'shipping')) noTotals();
 });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -717,7 +764,11 @@ document.addEventListener('change', e => {
     const c = D.CB[t.value], f = $('#noForm'); if (!c) return;
     f.studio.value = c.business || c.name || ''; f.name.value = c.contact || c.name || ''; f.phone.value = c.phone || ''; f.email.value = c.email || ''; f.address.value = c.address || '';
   }
-  if (t.name === 'ship_method') noTotals();
+  if (t.name === 'ship_method') {
+    const ef = t.closest('#eoForm');
+    if (ef) ef.shipping.value = t.value === 'del' ? (D.settings.delivery_fee ?? 50) : 0;
+    noTotals();
+  }
 });
 async function submitOrder(f) {
   noSync();
