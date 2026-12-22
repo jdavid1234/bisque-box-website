@@ -584,7 +584,7 @@ function settings() {
     ${field('VAT rate (%)', inp('vat', Math.round(num(s.vat_rate) * 1000) / 10, 'number', 'step="0.1" min="0" max="100" required'))}</div>
     <div class="note" style="margin-top:16px">These two numbers are used by the website checkout, by website orders and by manual orders. Orders already placed keep the numbers they were placed with.</div>
     <div class="mf"><button class="btn btn-primary">Save</button></div></form>
-  <div class="card" style="padding:22px;max-width:560px;margin-top:20px"><h3 style="padding:0 0 10px;border:0">Sumit connection</h3><p class="muted">Every new order automatically creates a draft payment request (חשבון עסקה) in Sumit. You review it in Sumit, edit if needed, and send it.</p><div style="margin-top:12px"><button class="btn btn-secondary" data-act="sumit-status">Check connection</button></div></div>
+  <div class="card" style="padding:22px;max-width:560px;margin-top:20px"><h3 style="padding:0 0 10px;border:0">Sumit connection</h3><p class="muted">Every new order automatically creates a draft payment request (דרישת תשלום) in Sumit. You review it in Sumit, edit if needed, and send it.</p><div style="margin-top:12px"><button class="btn btn-secondary" data-act="sumit-status">Check connection</button></div></div>
   <div class="card" style="padding:22px;max-width:560px;margin-top:20px"><h3 style="padding:0 0 10px;border:0">Your account</h3><p>Signed in as <b>${esc(S.email)}</b>.</p>
     <p class="muted" style="margin-top:8px">To change the password or add another admin, use the Supabase dashboard (Authentication → Users) and the <code>admin_users</code> table.</p></div>`;
 }
