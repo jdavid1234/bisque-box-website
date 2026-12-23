@@ -335,7 +335,7 @@ function orderModal(id) {
       ${o.customer_note ? `<dt>Customer note</dt><dd style="white-space:pre-wrap">${esc(o.customer_note)}</dd>` : ''}</dl>
     <div class="sec">Items</div>
     <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Qty</th><th class="r">Per carton</th><th class="r">Total</th></tr></thead><tbody>${items}</tbody></table></div>
-    ${o.status !== 'cancelled' ? `<div style="margin-top:10px"><button type="button" class="btn btn-secondary btn-sm" data-act="order-edit" data-id="${o.id}">✎ Edit items &amp; delivery</button></div>` : ''}
+    ${o.status !== 'cancelled' ? `<div style="margin-top:10px"><button type="button" class="btn btn-secondary btn-sm" data-act="order-edit" data-id="${o.id}">✎ Edit items &amp; delivery</button> <button type="button" class="btn btn-secondary btn-sm" data-act="order-email" data-id="${o.id}">✉ Email to customer</button></div>` : ''}
     <div class="totals" id="oTot"></div>
     ${sumitBox(o)}
     <div class="sec">Handling</div>
@@ -689,6 +689,10 @@ const ACT = {
   'lock-off': async el => { try { await lockVerify(); LS.set('bb_lock_cred', null); LOCK.cred = null; toast('Fingerprint lock is off'); } catch (e) { toast('Not changed. Confirm with your fingerprint to turn the lock off.', true); } phoneCard(); },
   'order-open': el => { closeModal(); orderModal(+el.dataset.id); },
   'order-edit': el => { closeModal(); editOrderModal(+el.dataset.id); },
+  'order-email': el => { closeModal(); emailModal(+el.dataset.id); },
+  'em-copy': () => emCopy(),
+  'em-subject': async () => { try { await navigator.clipboard.writeText(emCurrent().subject); toast('Subject copied'); } catch (e) { toast('Could not copy', true); } },
+  'em-wa': () => { const c = emCurrent(); window.open(waLink(c.o.phone) + '?text=' + encodeURIComponent(c.plain), '_blank', 'noopener'); },
   'client-open': el => { closeModal(); clientModal(+el.dataset.id); }, 'client-new': () => clientModal(null),
   'client-order': el => { closeModal(); location.hash = '#/order-new'; setTimeout(() => { const s = $('#noClient'); if (s) { s.value = el.dataset.id; s.dispatchEvent(new Event('change', { bubbles: true })); } }, 60); },
   'client-del': el => { if (confirm('Delete this client? (Only possible if they have no orders.)')) run(() => api(`clients?id=eq.${el.dataset.id}`, { method: 'DELETE' }), 'Client deleted'); },
@@ -811,12 +815,14 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.em) { emOnInput(t); return; }
   if (t.dataset.filter) { const [g, k] = t.dataset.filter.split('.'); FILT[g][k] = t.value; const pos = t.selectionStart; render(); const again = document.querySelector(`[data-filter="${t.dataset.filter}"]`); if (again && again.type === 'search') { again.focus(); try { again.setSelectionRange(pos, pos); } catch (x) { } } return; }
   if (t.closest('#noRows') && (t.classList.contains('no-qty') || t.classList.contains('no-price'))) { noSync(); noTotals(); }
   if ((t.closest('#noForm') || t.closest('#eoForm')) && (t.name === 'shipping')) noTotals();
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.em) { emOnInput(t); return; }
   if (t.dataset.pref === 'sound') { LS.set('bb_sound', t.checked ? '1' : '0'); return; }
   if (t.dataset.pref === 'lockafter') { LS.set('bb_lock_after', t.value); return; }
   if (t.dataset.filter && t.tagName === 'SELECT') { const [g, k] = t.dataset.filter.split('.'); FILT[g][k] = t.value; render(); return; }
@@ -855,6 +861,115 @@ async function submitOrder(f) {
   } catch (e) { toast(e.message, true); btn.disabled = false; }
 }
 window.addEventListener('hashchange', () => { closeModal(); document.body.classList.remove('menu-open'); render(); window.scrollTo(0, 0); });
+
+/* ============ CUSTOMER EMAIL (copy & paste into your own email) ============ */
+const EM_PRESETS = {
+  stock: () => 'המוצרים בהזמנה זמינים במלאי. מועד האיסוף או המשלוח ייקבע בתיאום איתכם, לאחר התשלום.',
+  pre: d => 'חלק מהמוצרים בהזמנה הם בהזמנה מראש' + (d ? `, וצפויים להגיע בערך ב-${d}` : ', וצפויים להגיע בקרוב') + '. נעדכן אתכם ברגע שהם אצלנו ונתאם איתכם איסוף או משלוח. מועדי ההגעה הם הערכה ועשויים להשתנות.'
+};
+const SHIP_HE = { bs: 'איסוף עצמי מבאר שבע', sh: 'איסוף עצמי מבית שמש', del: 'משלוח לסטודיו' };
+const BB_PHONE = '058-4301446', BB_MAIL = 'biskimbezol@gmail.com';
+let EM = null;
+
+function emailParts(o, timing, name) {
+  const C = { paper: '#fdfaf1', sand: '#f1e5d0', tan: '#a18366', ink: '#35291f', soft: '#706052', line: '#d6c8b6' };
+  const sans = "Assistant,'Segoe UI',Arial,Helvetica,sans-serif", serif = "'Frank Ruhl Libre',Georgia,'Times New Roman',serif";
+  const ltr = s => `<span dir="ltr" style="unicode-bidi:embed;white-space:nowrap">${s}</span>`;
+  const m = n => { n = Math.round(num(n) * 100) / 100; return '₪' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }); };
+  const items = (o.order_items || []);
+  const fee = num(o.shipping_cost), sub = num(o.subtotal), vatRate = num(o.vat_rate), vat = Math.round((sub + fee) * vatRate * 100) / 100;
+  const date = fd(o.created_at), terms = location.origin + '/#legal/terms';
+  const shipLine = SHIP_HE[o.ship_method] + (o.ship_method === 'del' && o.address ? ': ' + o.address : '');
+  const wa = 'https://wa.me/972' + BB_PHONE.replace(/\D/g, '').slice(1);
+  const td = (st, inner, extra = '') => `<td ${extra} style="${st}">${inner}</td>`;
+  const rows = items.map(i => { const p = D.PB[i.product_id] || {}; return `<tr>
+      ${td(`padding:12px 0;border-bottom:1px solid ${C.line};font:400 15px/1.5 ${sans};color:${C.ink}`, `${esc(p.name)}<div style="font-size:12px;color:${C.soft}">מק״ט ${ltr(esc(p.sku))} · ${ltr(m(i.unit_price))} לקרטון</div>`, 'align="right"')}
+      ${td(`padding:12px 8px;border-bottom:1px solid ${C.line};font:400 14px/1.5 ${sans};color:${C.soft};white-space:nowrap`, `${num(i.cartons)} ${num(i.cartons) === 1 ? 'קרטון' : 'קרטונים'}<div style="font-size:12px">${num(i.cartons) * num(i.units_per_carton)} יח׳</div>`, 'align="center"')}
+      ${td(`padding:12px 0;border-bottom:1px solid ${C.line};font:400 15px/1.5 ${sans};color:${C.ink}`, ltr(m(i.line_total ?? num(i.cartons) * num(i.unit_price))), 'align="left"')}</tr>`; }).join('');
+  const tot = (label, val, strong) => `<tr>${td(`padding:${strong ? '12px' : '4px'} 0 4px;font:${strong ? 600 : 400} ${strong ? 17 : 14}px/1.5 ${sans};color:${strong ? C.ink : C.soft}`, label, 'colspan="2" align="right"')}${td(`padding:${strong ? '12px' : '4px'} 0 4px;font:${strong ? 600 : 400} ${strong ? 17 : 14}px/1.5 ${sans};color:${strong ? C.ink : C.soft}`, ltr(val), 'align="left"')}</tr>`;
+  const step = (n, t) => `<tr>${td('padding:0 0 12px 0', `<div style="width:26px;height:26px;line-height:26px;border-radius:13px;background:${C.tan};color:#ffffff;text-align:center;font:600 13px/26px ${sans}">${n}</div>`, 'width="38" valign="top" align="right"')}${td(`padding:2px 0 12px;font:400 15px/1.6 ${sans};color:${C.ink}`, t, 'align="right"')}</tr>`;
+  const html = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="background:${C.sand};padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="width:100%;max-width:600px;background:${C.paper};border:1px solid ${C.line};border-radius:6px">
+<tr><td align="center" style="padding:26px 32px 18px;border-bottom:1px solid ${C.line}"><div dir="ltr" style="font:400 30px/1 ${serif};letter-spacing:.02em"><span style="color:${C.tan}">Bisque</span><span style="color:${C.ink}">BOX</span></div></td></tr>
+<tr><td style="padding:30px 32px 8px" align="right">
+  <div style="font:400 13px/1 ${sans};color:${C.tan};letter-spacing:.08em;margin-bottom:10px">הזמנה מס׳ ${esc(o.id)} · ${esc(date)}</div>
+  <h1 style="margin:0 0 14px;font:400 29px/1.25 ${serif};color:${C.ink}">תודה על ההזמנה${name ? ', ' + esc(name) : ''}</h1>
+  <p style="margin:0 0 4px;font:400 16px/1.7 ${sans};color:${C.ink}">קיבלנו את ההזמנה שלכם ואנחנו כבר מטפלים בה. זה מה שהזמנתם:</p></td></tr>
+<tr><td style="padding:10px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl">
+  <tr>${td(`padding:8px 0;border-bottom:2px solid ${C.ink};font:600 12px ${sans};color:${C.soft}`, 'מוצר', 'align="right"')}${td(`padding:8px 8px;border-bottom:2px solid ${C.ink};font:600 12px ${sans};color:${C.soft}`, 'כמות', 'align="center"')}${td(`padding:8px 0;border-bottom:2px solid ${C.ink};font:600 12px ${sans};color:${C.soft}`, 'סכום', 'align="left"')}</tr>
+  ${rows}
+  <tr><td colspan="3" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>
+  ${tot('סכום ביניים', m(sub))}${fee ? tot('משלוח לסטודיו', m(fee)) : ''}${tot(`מע״מ (${Math.round(vatRate * 1000) / 10}%)`, m(vat))}${tot('סה״כ לתשלום', m(num(o.total) || sub + fee + vat), true)}
+</table></td></tr>
+<tr><td style="padding:22px 32px 0" align="right"><div style="font:400 15px/1.6 ${sans};color:${C.ink}"><b style="font-weight:600">איסוף / משלוח:</b> ${esc(shipLine)}</div></td></tr>
+${timing ? `<tr><td style="padding:16px 32px 0"><div style="background:${C.sand};border-right:3px solid ${C.tan};padding:14px 16px;font:400 15px/1.65 ${sans};color:${C.ink}" align="right">${esc(timing).replace(/\n/g, '<br>')}</div></td></tr>` : ''}
+<tr><td style="padding:30px 32px 6px" align="right"><h2 style="margin:0 0 14px;font:400 21px/1.3 ${serif};color:${C.ink}">מה קורה עכשיו</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl">
+  ${step(1, 'נבדוק את ההזמנה ונאשר אותה מולכם.')}
+  ${step(2, 'נשלח אליכם דרישת תשלום. אפשר לשלם בהעברה בנקאית, בביט, בפייבוקס או בכרטיס אשראי.')}
+  ${step(3, 'לאחר התשלום נשלח חשבונית מס / קבלה, ונתאם איתכם איסוף או משלוח.')}</table></td></tr>
+<tr><td style="padding:10px 32px 30px" align="right"><p style="margin:0 0 14px;font:400 15px/1.7 ${sans};color:${C.ink}">יש שאלה, או שרוצים להוסיף משהו להזמנה? פשוט עונים למייל הזה או כותבים לנו.</p>
+  <a href="${wa}" style="display:inline-block;background:${C.ink};color:${C.paper};padding:12px 24px;border-radius:4px;text-decoration:none;font:600 15px/1 ${sans}">כתבו לנו בוואטסאפ</a></td></tr>
+<tr><td style="padding:20px 32px 26px;border-top:1px solid ${C.line}" align="center"><div style="font:400 13px/1.8 ${sans};color:${C.soft}">Bisque BOX · ${ltr(BB_PHONE)} · ${ltr(BB_MAIL)}</div>
+  <div style="font:400 11.5px/1.7 ${sans};color:${C.soft};margin-top:8px">ההזמנה בוצעה באתר Bisque BOX בכפוף ל<a href="${terms}" style="color:${C.soft};text-decoration:underline">תנאי השימוש והרכישה</a>, כפי שאושרו על ידי הלקוח בעת ביצוע ההזמנה.</div></td></tr>
+</table></td></tr></table>`;
+  const lines = [`תודה על ההזמנה${name ? ', ' + name : ''}`, '', `קיבלנו את ההזמנה שלכם (מס׳ ${o.id}, ${date}) ואנחנו כבר מטפלים בה. זה מה שהזמנתם:`, ''];
+  items.forEach(i => { const p = D.PB[i.product_id] || {}; lines.push(`• ${p.name} (${p.sku}) – ${num(i.cartons)} ${num(i.cartons) === 1 ? 'קרטון' : 'קרטונים'} (${num(i.cartons) * num(i.units_per_carton)} יח׳) – ${m(i.line_total ?? num(i.cartons) * num(i.unit_price))}`); });
+  lines.push('', `סכום ביניים: ${m(sub)}`); if (fee) lines.push(`משלוח לסטודיו: ${m(fee)}`);
+  lines.push(`מע״מ (${Math.round(vatRate * 1000) / 10}%): ${m(vat)}`, `סה״כ לתשלום: ${m(num(o.total) || sub + fee + vat)}`, '', `איסוף / משלוח: ${shipLine}`);
+  if (timing) lines.push('', timing);
+  lines.push('', 'מה קורה עכשיו:', '1. נבדוק את ההזמנה ונאשר אותה מולכם.', '2. נשלח אליכם דרישת תשלום (העברה בנקאית, ביט, פייבוקס או כרטיס אשראי).', '3. לאחר התשלום נשלח חשבונית מס / קבלה ונתאם איסוף או משלוח.', '', 'יש שאלה, או שרוצים להוסיף משהו להזמנה? פשוט עונים להודעה הזאת.', '', `Bisque BOX · ${BB_PHONE} · ${BB_MAIL}`, `ההזמנה בוצעה באתר בכפוף לתנאי השימוש והרכישה: ${terms}`);
+  return { subject: `Bisque BOX | אישור קבלת הזמנה מס׳ ${o.id}`, html, plain: lines.join('\n') };
+}
+function emailModal(id) {
+  const o = D.orders.find(x => x.id === id); if (!o) return;
+  const pre = (o.order_items || []).some(i => num((D.PB[i.product_id] || {}).stock_cartons) < 0);
+  EM = { id, preset: pre ? 'pre' : 'stock', date: o.expected_date || '', text: '', name: (o.name || '').trim() };
+  EM.text = EM_PRESETS[EM.preset](EM.date ? fd(EM.date) : '');
+  modal(`Email to customer · order #${o.id}`, `
+    <div class="note" style="margin-bottom:12px">${o.email ? `To: <b dir="ltr">${esc(o.email)}</b>` : 'This order has no email address. Use the WhatsApp button, or copy the email and send it another way.'}</div>
+    <div class="form-grid">
+      ${field('Greeting name', `<input data-em="name" value="${esc(EM.name)}">`)}
+      ${field('Delivery timing', `<select data-em="preset"><option value="stock" ${EM.preset === 'stock' ? 'selected' : ''}>In stock</option><option value="pre" ${EM.preset === 'pre' ? 'selected' : ''}>Pre-order / expected later</option><option value="none">No timing message</option><option value="custom">Custom (type below)</option></select>`)}
+      ${field('Expected arrival (for pre-order)', `<input type="date" data-em="date" value="${esc(EM.date)}">`)}
+      ${field('Timing message (you can edit it)', `<textarea data-em="text" rows="3">${esc(EM.text)}</textarea>`, 'span2')}
+    </div>
+    <div class="sec">Preview</div>
+    <iframe id="emFrame" title="Email preview" style="width:100%;height:560px;border:1px solid var(--border);border-radius:8px;background:#fff"></iframe>
+    <div class="mf" style="flex-wrap:wrap">
+      <button type="button" class="btn btn-secondary" data-act="order-open" data-id="${o.id}">Back</button>
+      <button type="button" class="btn btn-secondary" data-act="em-subject">Copy subject</button>
+      <button type="button" class="btn btn-secondary" data-act="em-wa">WhatsApp (text)</button>
+      <button type="button" class="btn btn-primary" data-act="em-copy">Copy email</button></div>
+    <p class="muted" style="margin-top:10px">“Copy email”, then in Gmail click Compose and paste (Ctrl+V / long-press → Paste). The design stays. Add the subject with “Copy subject”.</p>`, true);
+  emUpdate();
+}
+function emCurrent() { const o = D.orders.find(x => x.id === EM.id); return { o, ...emailParts(o, EM.text, EM.name) }; }
+function emUpdate() { const c = emCurrent(); const f = $('#emFrame'); if (f) f.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0}</style></head><body>${c.html}</body></html>`; }
+function emOnInput(t) {
+  const k = t.dataset.em;
+  if (k === 'name') EM.name = t.value;
+  else if (k === 'text') EM.text = t.value;
+  else if (k === 'date' || k === 'preset') {
+    if (k === 'date') EM.date = t.value; else EM.preset = t.value;
+    if (EM.preset === 'pre' || EM.preset === 'stock') EM.text = EM_PRESETS[EM.preset](EM.date ? fd(EM.date) : '');
+    else if (EM.preset === 'none') EM.text = '';
+    const ta = $('[data-em=text]'); if (ta) ta.value = EM.text;
+  }
+  emUpdate();
+}
+async function emCopy() {
+  const c = emCurrent();
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([c.html], { type: 'text/html' }), 'text/plain': new Blob([c.plain], { type: 'text/plain' })})]);
+    toast('Email copied. Paste it into a new email.');
+  } catch (e) {
+    try {                                              // older browsers: copy what is shown in the preview
+      const d = $('#emFrame').contentDocument; const r = d.createRange(); r.selectNodeContents(d.body); const s = $('#emFrame').contentWindow.getSelection(); s.removeAllRanges(); s.addRange(r);
+      if (!d.execCommand('copy')) throw 0; toast('Email copied. Paste it into a new email.');
+    } catch (e2) { toast('Could not copy automatically. Open the preview, select all and copy.', true); }
+  }
+}
 
 /* ============ PHONE APP: install, sound, auto-refresh, lock, notifications ============ */
 const LS = { get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } } };
